@@ -1,68 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-27T08:46:14.695286+00:00",
-      "eth_price": 2041.73782582449,
-      "block_range": "24747553 \u2014 24747752",
-      "total_findings": 2,
-      "findings": [
-        {
-          "sender": "0x7b2ac36d3d09fe21fb0669d348c319c24ef3267b",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 440,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 10.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "novel_wallet_dump",
-            "high_value",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "novel_wallet_dump": 80,
-            "high_value": 30,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "This is like someone walking into a known money laundering front and handing over a large sum of cash, except it's happening in the crypto world. The person sending the money is using a brand new wallet, which is like a temporary phone number, and they're sending it to a place called Tornado Cash, which is like a secretive laundry service that helps hide where the money came from. It's a major red flag because Tornado Cash has been banned by the U.S. government for helping bad actors launder billions of dollars.",
-          "roast": "Scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big red 'X' marked through your name. And with a score of 100 for mixer_touch, it's clear they're trying to use Tornado Cash to wash their dirty crypto. This sender's wallet is only a day old, which scored 80 for novel_wallet_dump, a classic move of someone trying to stay under the radar. It's like they're trying to sneak into a club with a fake ID, but the bouncer (our AML engine) isn't having it. And let's not forget the high_value score of 30 for moving a whopping 10 ETH, that's like trying to sneak a fat suitcase full of cash into the country.",
-          "risk_verdict": "CRITICAL \u2014 the transaction poses a high risk of money laundering and sanctions evasion due to the involvement of a sanctioned entity and suspicious wallet behavior.",
-          "recommended_action": "Immediately flag this transaction for further review and consider filing a Suspicious Activity Report (SAR) with the Financial Crimes Enforcement Network (FinCEN). Block any further transactions from this sender wallet to prevent potential money laundering and sanctions evasion."
-        },
-        {
-          "sender": "0xd04e9f0945dea8373d882c730e2c93a74b591796",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 400,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 0.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "mixer_contract_call",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "mixer_contract_call": 70,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady store that's known for helping people hide their money, and you find out that store is actually owned by some very bad people. That's basically what happened here, but instead of a store, it's a special kind of online service called Tornado Cash that helps people mix their money to hide where it came from. This service is so notorious that the U.S. government has specifically said it's not allowed to be used, and yet, someone just sent money directly to it.",
-          "roast": "Scored 400 on the AML engine, which is like getting a big fat F on a test of 'are you trying to launder money'. Specifically, this address scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big red flag waving saying 'I'm a bad actor'. And let's not forget the mixer_touch score of 100, which is like a neon sign saying 'I'm trying to hide my money'. Oh, and it looks like they're also trying to avoid regular money exchange rules, which is like trying to sneak into a club without showing your ID.",
-          "risk_verdict": "CRITICAL \u2014 the transaction is directly interacting with a sanctioned entity, posing a significant risk of money laundering and terrorist financing.",
-          "recommended_action": "Immediately freeze any assets associated with the sender's wallet and conduct a thorough investigation into the source of funds and the intent behind the transaction. Consider filing a SAR with FinCEN, citing the relevant AML rules and evidence."
-        }
-      ]
-    },
-    {
       "timestamp": "2026-03-27T09:52:50.771982+00:00",
       "eth_price": 2044.22808983028,
       "block_range": "24747917 \u2014 24748116",
@@ -119062,16 +119000,1494 @@
           "recommended_action": "Flag for manual review."
         }
       ]
+    },
+    {
+      "timestamp": "2026-11-29T06:20:31.049139+00:00",
+      "eth_price": 1649.66,
+      "block_range": "26518845 \u2014 26519044",
+      "total_findings": 71,
+      "findings": [
+        {
+          "sender": "0xa883710b6dbf008a1cc25722c54583e35884a209",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 31,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender\u2019s wallet sent 31 identical, almost\u2011zero\u2011value ETH deposits into a smart contract that handles trade settlements. It\u2019s like a cashier swiping the same $0.00 coupon 31 times in a row\u2014no money changes hands, but the pattern looks suspicious. The wallet is active and has a long history, but the tiny, identical deposits raise red flags.",
+          "roast": "So the guy just dropped 31 packets of zero\u2011eth into the CoW Protocol GPv2Settlement. That\u2019s classic structuring (smurfing) \u2013 the wallet is trying to hide its moves by making a bunch of identical, tiny deposits. Then we see a peel chain linear pattern: 31 sequential, almost\u2011identical moves that look like a layer in a cake you\u2019re trying to hide. Finally, a bridge hop \u2013 the money jumps from one chain to another, like moving a check from a bank in New York to a shell bank in the Bahamas. If you\u2019re looking for a good joke, this is the kind of crypto comedy that makes auditors blush.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag the wallet for enhanced due diligence, review its broader transaction history for a source of funds, and consider freezing the account pending further investigation."
+        },
+        {
+          "sender": "0xb5e5ba15a5aa58df03d91549496d8cd67a15f858",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 112,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 195.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xa7842153fde380a864726d0e91f14f6ffab7d46c",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 85,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender made 85 identical micro\u2011deposits of 0.0000 ETH to a CoW Protocol settlement contract. Think of it like dropping empty packets into a vending machine\u2014no money, but a pattern that could be used to hide real funds. The wallet was active and still holds nearly 1 ETH, so it isn\u2019t a dead address.",
+          "roast": "Looks like someone tried to smurf a billion dollars by dropping zero\u2011eth packets into the CoW slot\u2014because who doesn't love a good \u2018empty\u2019 deposit? The structuring (meaning repeated identical deposits to avoid detection) score of 70 is like a school report card for copying the same homework 85 times. Peel_chain_linear (meaning a linear chain of similar deposits that layers funds) gave 60, so this is a straight\u2011line ladder of empties. Bridge_hop (meaning the funds moved across a bridge to another chain or protocol) scored 65, so they even hopped across chains like a caffeinated kangaroo. Bottom line: this is a classic \u2018I have nothing to hide, but I have 85 identical deposits\u2019 scenario.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag the sender wallet for enhanced due diligence, request source of funds documentation, and monitor for subsequent suspicious activity across all connected protocols."
+        },
+        {
+          "sender": "0x38e59dcce64ea3ddece4d98f77e70990fc8f430c",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 12,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet that has been active for 47 days sent 12 identical, zero\u2011value transfers to a DeFi settlement contract. Think of it like someone dropping a dozen empty envelopes into a mailbox\u2014no money, but the pattern looks suspicious. The transfers all happened in the same block range, so it seems intentional rather than random.",
+          "roast": "This guy\u2019s trying to do the crypto equivalent of a magic trick: 12 empty coins and nobody knows where they came from (scoring 70 on structuring, meaning he\u2019s splitting a big pizza into 12 slices of zero size). He\u2019s also doing a peel chain (score 60), which is just a fancy way of saying he\u2019s layering identical moves like a bad dance routine. And on top of that, he\u2019s hopping through a bridge (score 65) to a fancy settlement contract\u2014like using a fancy playground to hide his snack stash. In short, he\u2019s got more layers than a lasagna and still can\u2019t get a decent pizza.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag the wallet for manual review, request source\u2011of\u2011funds documentation, and monitor for any related activity or further transfers."
+        },
+        {
+          "sender": "0x80a68197d96f832ec658847510b231bc1f9375f9",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 20,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The wallet sent 20 identical tiny deposits of zero ETH to a settlement contract, which is like dropping 20 empty envelopes into a mailbox that hides who sent them\u2014no actual money was transferred, but the pattern looks like someone is trying to obfuscate activity.",
+          "roast": "So this account decided to play a game of 'I\u2019m gonna send nothing but it looks suspicious' and hit 20 times. Scored 70 on structuring (meaning the wallet is sending the same tiny amount over and over, like a kid trying to slip pennies into a piggy bank to avoid adult notice). Then a 60 on peel_chain_linear (a peel chain is basically a series of similar steps that look like a chain of people passing money). And a 65 on bridge_hop, meaning the tiny zero deposits landed in the CoW Protocol GPv2Settlement, which is a cross-chain bridge. In plain English: it\u2019s a spammy, invisible\u2011money\u2011relay that would make even a bored librarian raise an eyebrow.",
+          "risk_verdict": "CRITICAL \u2014 the combination of structuring, peel chain, and bridge hop indicates a high-risk layering scheme.",
+          "recommended_action": "Flag the transaction set for manual review. Investigate the purpose of the zero-value deposits and trace any subsequent movements of funds that may originate from or pass through this wallet."
+        },
+        {
+          "sender": "0x5ed864e8f37dcb4f79c5172a815d1b3a9147eaab",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 15,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet made 15 tiny deposits of 0 ETH to a settlement contract. It's like dropping a bunch of empty envelopes into a mailbox, hoping the postal service will ignore them. The sender hasn't moved any real money in those 15 transactions, but the pattern looks suspicious because the amounts are identical and the timing is very close together.",
+          "roast": "This guy decided to play the 'zeroeth' game, sending 15 identical 0 ETH packets to a settlement contract. Think of it as a magician who keeps pulling empty coins out of a hat\u2014structuring (splitting a single transaction into many tiny ones to dodge detection) in full force. The peel_chain_linear (a linear chain of similar deposits that looks like a breadcrumb trail) adds another layer of drama. And let's not forget the bridge_hop (moving through a cross-chain bridge) that turns this into a full-on circus act.",
+          "risk_verdict": "CRITICAL \u2014 the combined structuring, peel chain, and bridge hop patterns indicate a high risk of layering activity.",
+          "recommended_action": "Flag the wallet for manual AML review and monitor for further activity; consider adding it to the watchlist for future transactions."
+        },
+        {
+          "sender": "0xa60ded4c899e7560dc4ca56b57fbab25c90addeb",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 5,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet sent five tiny, identical amounts (basically zero) to a settlement contract on the CoW Protocol. It\u2019s like someone repeatedly dropping empty bottles into a recycling bin that hides who actually tossed them. The total value was $0, so no money moved, but the pattern looks suspicious.",
+          "roast": "Looks like the sender was trying to make a bank teller think they were just sending a single 0.0000\u202fETH. The structuring rule (meaning many identical small transactions that look like a smurfing tactic) flagged this because it\u2019s textbook smurfing. Then peel_chain_linear (meaning a series of similar transactions that look like a peel chain, a layering technique) tells us the moves are too smooth, like peeling a banana in one go. Finally, bridge_hop (meaning a cross\u2011chain transfer, like moving money from one blockchain to another to hide its origin) points out the user hopped into the CoW Protocol, which is basically a crypto version of a passport to avoid customs. The engine gave a composite score of 195 \u2013 the crypto equivalent of a red flag on a police blotter.",
+          "risk_verdict": "CRITICAL \u2014 the combined structuring, peel chain, and cross\u2011chain activity indicates a high likelihood of layering and obfuscation.",
+          "recommended_action": "Flag the transaction for manual review, investigate the source of the wallet\u2019s funds, confirm a legitimate purpose, and consider reporting to relevant authorities if further suspicious activity is identified."
+        },
+        {
+          "sender": "0x62cef54503869413073b1999d69fb44883e042d5",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 8,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 195.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x1b2e668df159c7e06fec46bfc5949d0f7029ec04",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 3,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender sent three identical, zero-value transfers of 0 ETH to a DeFi settlement contract, essentially like dropping three empty boxes into a slot that hides who sent them.",
+          "roast": "Looks like the sender is playing a game of \"Who can send the smallest amount?\" and the rule engine says, \"Nope, still smurfing.\" Those three 0 ETH transfers are as unique as a copy\u2011paste job, so the engine flagged structuring like a teacher spotting homework copies. The peel chain pattern is basically the same thing repeated over and over\u2014like a bad karaoke chorus. And that bridge hop to CoW Protocol is the cross\u2011chain equivalent of sending a pizza delivery to a different city just to confuse the police. The engine gave it a composite score of 195, higher than most coffee shops' latte art.",
+          "risk_verdict": "CRITICAL \u2014 the combination of structuring, peel chain layering, and bridge hop to a DeFi protocol indicates a high\u2011risk transaction pattern requiring immediate human review.",
+          "recommended_action": "Flag the transaction for manual AML review and request additional context from the sender, such as the purpose of the 0 ETH transfers and any associated off\u2011chain activity. Monitor the wallet for subsequent activity that could corroborate a layering or obfuscation scheme."
+        },
+        {
+          "sender": "0xf3a3ab25347de13b6955868a88c4b25da6007a1f",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 7,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender sent seven tiny, identical payments of zero ETH to a settlement contract, like a kid dropping seven identical paper cranes into a box that hides who gave them. It looks like someone is trying to layer the flow of funds while keeping the trail fuzzy, even though nothing actually changed hands.",
+          "roast": "So we have a wallet that\u2019s 25 days old but already got 2,535 transactions\u2014talk about a busy teenager! The pattern is pure textbook structuring (all seven deposits are 0.0000 ETH, which is like trying to hide your snack by stuffing it in a bunch of empty wrappers). Then the peel chain linear rule flags a peel chain\u2014seven identical moves, as if the person is peeling an onion but keeping the layers the same size. And the bridge hop? Yeah, they\u2019re hopping onto the CoW Protocol settlement like a bad actor doing a quick cross-chain dance. Bottom line: this looks like someone trying to smudge the ledger, but with the precision of a copy\u2011cat who\u2019s never seen a bank statement.",
+          "risk_verdict": "CRITICAL \u2013 the composite score of 195 and the combination of structuring, peel chain, and bridge hop patterns warrant immediate manual review.",
+          "recommended_action": "Flag the transaction set for detailed compliance investigation, request additional source\u2011of\u2011funds documentation, and consider placing a temporary hold on the wallet pending further analysis."
+        },
+        {
+          "sender": "0x95480d3f27658e73b2785d30beb0c847d78294c7",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 3,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 195.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x49406f6d3690957ad15461bcd9befa6ac9a91862",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 6,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender sent six tiny, identical amounts of ETH (each essentially zero) to a smart contract that helps people swap tokens. It\u2019s like dropping six empty envelopes into the same mail slot over a short period\u2014no real money moves, just a pattern that looks suspicious.",
+          "roast": "Looks like someone\u2019s playing a game of \u2018copy\u2011paste\u2019 with their ETH, hoping the blockchain will think it\u2019s just a glitch. With a structuring score of 70, peel_chain_linear at 60, and bridge_hop at 65, they\u2019re basically lining up a row of empty pizza boxes and hoping the pizza delivery guy will swallow them. If you\u2019re trying to hide money, you might as well just send a pizza for the pizza delivery guy to swallow. This is the kind of pattern that makes compliance teams say, \u2018Nice try, but we\u2019re onto you.\u2019",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag the wallet for enhanced due diligence, request source\u2011of\u2011funds documentation, and consider freezing pending transactions pending further investigation."
+        },
+        {
+          "sender": "0xea2a89d70aeac024ed9a8eeba36d3af298d2abc7",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 150,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 100.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "whale_transfer",
+            "mixer_touch"
+          ],
+          "rule_scores": {
+            "whale_transfer": 50,
+            "mixer_touch": 100
+          },
+          "what_happened": "A person sent 100 ETH (about $165,000) straight into the Tornado Cash mixer, which is like dropping a package into a box that hides who sent it. The sender\u2019s wallet is empty now, so all the money disappeared into the mixer and then went to someone else. There were no other tokens involved\u2014just pure ETH.",
+          "roast": "Looks like someone decided to play hide\u2011and\u2011seek with 100 ETH, because why pay a friend when you can send it to a mixer that pretends to be a black hole? The address 0xea2a89d\u2026 is basically a ghost town now that it\u2019s empty, but the 100 ETH is gone into the Tornado Cash Router, which is like a vending machine that takes your money and spits it out somewhere else without a receipt. With a composite score of 150, it\u2019s basically a red flag for both whale transfer (big cash move) and mixer touch (the classic \u2018I don\u2019t know where this came from\u2019 trick).",
+          "risk_verdict": "CRITICAL \u2014 the transaction involves a large amount and direct mixer usage, indicating high risk.",
+          "recommended_action": "Conduct a manual review of the source of funds, trace subsequent flows from the mixer, and consider freezing the receiver address if further suspicious activity is confirmed."
+        },
+        {
+          "sender": "0x98ac5b90e4562baee0ed3989fc587dfe3ca7d9b5",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 130,
+          "risk_level": "HIGH",
+          "tx_count": 83,
+          "total_eth": 0,
+          "total_token_usd": 21715.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 130
+          },
+          "what_happened": "A single wallet sent 83 stablecoins totaling about $21,715 to a smart contract that handles trades. The amounts were mostly round numbers like 200 or 250, and the transactions were all in quick succession. This looks like someone is trying to hide where the money came from by moving it through many small, identical steps.",
+          "roast": "Look, this wallet has more stablecoin moves than a toddler has toys, all in neat 200-dollar increments. It's basically a digital version of a laundromat that spins money around until it forgets its identity. The CoW Protocol GPv2Settlement (meaning the contract that settles trades on the CoW protocol) is like the bank's front desk, and this guy is using it as a middleman to shuffle cash. The engine gave it a 130, which is the same score you'd get for a suspicious pizza order that keeps coming back. If this was a real person, they'd probably be the world's most organized thief.",
+          "risk_verdict": "HIGH \u2014 the volume and denomination layering of 83 stablecoin transfers to a settlement contract trigger high-risk criteria for potential mixing.",
+          "recommended_action": "Initiate a manual review of the sender's transaction history and source of funds, and consider flagging the transaction for further compliance investigation. If additional suspicious patterns emerge, coordinate with legal and law enforcement as appropriate."
+        },
+        {
+          "sender": "0x31205b39a74b5c9ead677c5994976b80735b9702",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 130,
+          "risk_level": "HIGH",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 11000.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 130
+          },
+          "what_happened": "A single wallet sent two batches of USDT (a type of digital dollar) to a decentralized trading protocol. One batch was a tidy 10,000 USDT and the other was 1,000 USDT, making a total of $11,000. It's like someone dropping two identical envelopes into a slot that hides who mailed them.",
+          "roast": "So this guy decided to play a game of \"Who's got the money?\" with a smart contract that\u2019s basically a digital vending machine. Two neat round numbers (10,000 and 1,000) \u2013 like a magician\u2019s trick of denomination layering. The AML engine gave it a solid 130, which is basically the equivalent of a red flag on a speedometer that says, \u201cHey, you\u2019re going fast!\u201d",
+          "risk_verdict": "HIGH \u2013 composite score of 130 indicates a strong likelihood of mixing activity and denomination layering, warranting immediate human review.",
+          "recommended_action": "Flag the wallet for enhanced due diligence. Request source\u2011of\u2011funds documentation and conduct a deeper investigation into the origin of the USDT before allowing further transactions."
+        },
+        {
+          "sender": "0xb5378cf59f35e6e8bf5679ec6c22d1c5ff912433",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 75,
+          "total_eth": 0,
+          "total_token_usd": 21538.569681999998,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A single wallet sent 75 tiny amounts of stablecoin (digital money that tracks the U.S. dollar) to a DeFi settlement contract, adding up to about $21,500. Think of it like someone dropping dozens of small packages into a mail slot that hides who mailed them. The sender\u2019s balance is zero, so it looks like a one\u2011off dump of funds to a smart\u2011contract address that mixes them with others.",
+          "roast": "So this guy decided to play hide\u2011and\u2011seek with his $21K by splashing it across 75 tiny packets\u2014like a magician turning one big coin into a hundred invisible coins. He\u2019s basically doing the crypto version of a cash\u2011drop on a street corner, hoping the police will miss the trail. The engine gave him a 110 on the stablecoin_mixing radar, which is basically saying, \"Hey, you\u2019re trying to make your money look like it came from a different place.\" He might think he\u2019s a blockchain Houdini, but we\u2019ve got the evidence that he\u2019s just a very enthusiastic party planner for money mixers.",
+          "risk_verdict": "HIGH (rule score 110)",
+          "recommended_action": "Flag the wallet for manual review, request source\u2011of\u2011funds documentation from the owner, and monitor for any subsequent large outbound transfers to other jurisdictions."
+        },
+        {
+          "sender": "0x1a6a47f4080eaa48ee66aaa8893c3ae9edd0553d",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 65,
+          "total_eth": 0,
+          "total_token_usd": 15699.429629878667,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A single wallet sent a bundle of USDC, DAI, and USDT tokens to a decentralized trading protocol's settlement contract. The total value was almost $16,000 and the transfer was split into many small chunks, like a courier dropping off a stack of envelopes into a mailbox that hides who sent them.",
+          "roast": "HIGH (rule score 110) The wallet sent 65 tiny packets of USDC, DAI, and USDT to the CoW Protocol, which is basically a fancy vending machine for crypto trades. The engine flagged it with a stablecoin_mixing score of 110, meaning the algorithm thinks this is more suspicious than a toddler's finger paint. The only thing more confusing is that the wallet has a zero ETH balance, so it's like a cashier with a full wallet but no cash.",
+          "risk_verdict": "HIGH \u2014 the composite score of 110 for stablecoin_mixing exceeds the high\u2011risk threshold and the volume and fragmentation of transfers suggest potential layering.",
+          "recommended_action": "Flag the wallet for manual investigation, review the entire transaction chain, and monitor for any subsequent suspicious activity. Consider placing a temporary hold or watchlist on related addresses until further analysis."
+        },
+        {
+          "sender": "0x3cda13cdab0c80339980721822689d998eca761a",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 15159.861062,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A user sent about $15,160 worth of USDC (a digital dollar) to a DeFi protocol that settles trades. The funds were split into two transfers of roughly $2,450 and $12,710. This looks like the user is moving money through a protocol that could hide the origin of the funds.",
+          "roast": "So this guy just dropped $15k into a DeFi 'settlement' contract like it's a secret Santa gift to himself. He used two transfers\u2014like sending the same pizza in two boxes so the pizza delivery guy can\u2019t see the whole order. The engine gave him a 110 on stablecoin_mixing, meaning the system thinks he's playing hide\u2011and\u2011seek with the money (rule: stablecoin_mixing means multiple stablecoin moves to obscure source). He might be using CoW Protocol to mix his coins, but hey, at least he's not using the same box twice. If he wanted to stay under the radar, he could have split it into a dozen smaller slices\u2014just a little less obvious.",
+          "risk_verdict": "HIGH risk due to the stablecoin_mixing pattern and lack of sender activity history.",
+          "recommended_action": "Flag this transaction for manual review by the compliance team. Request additional source of funds documentation and consider placing a hold until further investigation."
+        },
+        {
+          "sender": "0xdcf7612fca2093a607e797238f47f804eca25728",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 10623.060807,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "Imagine someone drops three different packages into a mysterious slot that only knows how to sort them, but you can\u2019t see who put them in or where they end up. That\u2019s what happened here: a single wallet sent three separate stablecoin payments (USDC and USDT) to a decentralized trading protocol that immediately routes the funds elsewhere, making it hard to track the original sender.",
+          "roast": "So, the sender decided to play a game of \"Where\u2019s Wal\u2011do?\" with $10,623 in stablecoins, scattering the cash like a toddler with a sugar rush. HIGH (rule score 110) The CoW Protocol GPv2Settlement is basically the Swiss\u2011Army knife of DeFi that can turn your coins into a different flavor in a flash, and that\u2019s exactly why the engine flags it. If you\u2019re wondering why this is a red flag, think of it as someone buying a ticket to a carnival ride that takes you to a different country, but you never see the ticket buyer.",
+          "risk_verdict": "HIGH \u2014 the consolidation of multiple stablecoin transfers into a single settlement via a mixing protocol signals a high risk of layering and source obfuscation.",
+          "recommended_action": "Flag the transaction for manual review by compliance, investigate the origin of the stablecoins, and consider freezing the associated wallet pending further investigation."
+        },
+        {
+          "sender": "0x7411f667ceb2c7049f38c2b4dd78a9ec3f757cbe",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 8,
+          "total_eth": 0,
+          "total_token_usd": 64766.370410999996,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 110.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "HIGH (rule score 110)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xe1baeb65617cad39d23d5d80c50ae3d734ba6fdc",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 7,
+          "total_eth": 0,
+          "total_token_usd": 55365.486461,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A single wallet sent 7 separate payments of roughly $7,900 each, all of which ended up at a CoW Protocol settlement address. Think of it like someone dropping a bunch of identical envelopes into the same slot so no one can tell who sent which. The total adds up to about $55,365 worth of stablecoins (USDC and USDT).",
+          "roast": "Looks like someone tried to hide their money by sending the same amount over and over like a bored cashier at a vending machine. HIGH (rule score 110) The total of $55,365 in one go is like dropping a small fortune into a black hole\u2014except the black hole is a protocol that just swaps coins. HIGH (rule score 110)",
+          "risk_verdict": "HIGH \u2014 the pattern of identical stablecoin transfers to a settlement contract indicates a high risk of mixing activity.",
+          "recommended_action": "Flag the transaction for manual review by the compliance team. Monitor the sender and receiver addresses for future activity and consider requesting source\u2011of\u2011funds documentation if the sender is identified."
+        },
+        {
+          "sender": "0x793f3431d1fe3c430851ce87c9b3450a20be714e",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 21916.611786,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A person sent about $22,000 worth of USDT to a decentralized trading protocol\u2019s settlement contract. It\u2019s like dropping a bag of cash into a vending machine that forwards it to a secret shop, making it hard to trace where the money came from.",
+          "roast": "Looks like someone decided to play hide\u2011and\u2011seek with their USDT, sending it straight into CoW Protocol\u2019s settlement contract (think of it as the crypto equivalent of a cash\u2011only ATM that just gives you a receipt). With a score of 110 on the stablecoin_mixing rule, this is basically the crypto version of a mystery shopper\u2019s tip that says, \u2018I don\u2019t know where this money came from, but it might be shady.\u2019 The engine flagged this like a red\u2011flagged pizza order: \u2018Hey, someone just dropped $21,917 into a smart contract\u2014good luck tracking that pizza\u2019s origin!\u2019",
+          "risk_verdict": "HIGH \u2014 the high stablecoin_mixing score indicates possible mixing activity that obscures the source of funds.",
+          "recommended_action": "Flag the transaction for manual review, gather additional context on the sender\u2019s transaction history, and consider cross\u2011referencing with other on\u2011chain intelligence feeds."
+        },
+        {
+          "sender": "0x9bad92ad101c1f5736008a12bf84e6a19dfcfac4",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 4,
+          "total_eth": 0,
+          "total_token_usd": 18795.216678447818,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 110.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "HIGH (rule score 110)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xda0c1131cbfea2194ae5a64c41cb990170094482",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 5,
+          "total_eth": 0,
+          "total_token_usd": 47009.069110000004,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A single wallet sent five chunks of almost exactly $9,400 each to a smart contract that handles trade settlements. The amounts were split between two stablecoins (USDT and USDC) and all went to the same destination, which is a bit like a cashier putting the same amount of cash into five separate envelopes before dropping them into a blind-box machine.",
+          "roast": "Looks like someone tried to play the \"five\u2011fold mystery\u201d game with their crypto. The wallet sent five near\u2011identical packets of stablecoins to the CoW Protocol settlement contract \u2013 basically a one\u2011stop shop for mixing money. HIGH (rule score 110) HIGH (rule score 110)",
+          "risk_verdict": "HIGH \u2014 the repeated, identical stablecoin transfers to a single settlement contract constitute a classic mixing pattern, raising substantial suspicion.",
+          "recommended_action": "Flag the transaction for manual review and request additional context on the sender\u2019s source of funds and the purpose of the settlement. HIGH (rule score 110)"
+        },
+        {
+          "sender": "0x57281d1045b459e738393bfdfc17b8e961965474",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 100,
+          "risk_level": "HIGH",
+          "tx_count": 53,
+          "total_eth": 0,
+          "total_token_usd": 8665.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 100
+          },
+          "what_happened": "A single wallet sent 53 small amounts of stablecoins (USDT and USDC) to a decentralized exchange settlement contract. The transfers total $8,665 and look like someone is moving money around to hide where it came from, like sending many tiny packages through a courier that doesn\u2019t keep a record of the sender.",
+          "roast": "So this guy decided to play the crypto version of \"Hide & Seek\" with his $8,665. He sent 53 packets of USDT and USDC to a CoW Protocol settlement contract, which is basically a fancy vending machine for swapping tokens. It\u2019s like dropping a pizza delivery into a bag and hoping the GPS tracker forgets the address. The engine flagged it as a stablecoin mixing spree (meaning he tried to layer his money in 25 round\u2011number denominations). If you think this is just a harmless game, remember the rule says \"stablecoin_mixing\" and gives it a perfect 100\u2014like a perfect score on a test for suspicious activity.",
+          "risk_verdict": "HIGH \u2014 the activity matches a known stablecoin mixing pattern with high score and lacks legitimate business context.",
+          "recommended_action": "Flag the transaction for manual review; consider contacting the wallet owner for clarification and cross\u2011reference with other on\u2011chain activity. Monitor for additional related transfers to or from the same address."
+        },
+        {
+          "sender": "0xe29771d17e879beae9be4b7127f3d5c7bbd50a36",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 100,
+          "risk_level": "HIGH",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 300.105719,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 100
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 100.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "HIGH (rule score 100)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x1074526386cf34da62ffe4b06b47f0f560d58f17",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 13,
+          "total_eth": 0,
+          "total_token_usd": 2198.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x51c72848c68a965f66fa7a88855f9f7784502a7f",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 8,
+          "total_eth": 0,
+          "total_token_usd": 13567.019441950695,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xa34230e7602273888ac4fcd84d1961876510a4b1",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 7761.941366999999,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xc7bbec68d12a0d1830360f8ec58fa599ba1b0e9b",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 880.1936069999999,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xd35d7fb17ee3061ee6ef5f6856a3cef70d5a1cf1",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 5,
+          "total_eth": 0,
+          "total_token_usd": 850.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xc4d50263c1e89b65b63c830ff93fadc957064fa4",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 8510.283896151952,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xc49df09b7cbadf457493569c5a7618050b879813",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 358.769564,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xebef2aed95a5219ad2da2942ad27df26c68620df",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 7,
+          "total_eth": 0,
+          "total_token_usd": 2815.239153,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x71682059541451173dbd9918081c62bcb2d4f067",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 547.7801320207159,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x70fbd3b6f82bd3b244e18e5a4beff89c842e60ea",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 1308.5179077474884,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x96115c0a8133eddf9e3f8cff02ef5cdd28e4fb6d",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 4,
+          "total_eth": 0,
+          "total_token_usd": 5332.619974,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x66a9893cc07d91d95644aedd05d03f95e1dba8af",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 146.233005,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x9472316eaa81114b38ba35c0b3cd8d162ac687a8",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 5756.487141886761,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 4,
+          "total_eth": 0,
+          "total_token_usd": 9925.369359003478,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x8d4dbe6dfcd42015e58d8856109f579f27e76a31",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 8,
+          "total_eth": 0,
+          "total_token_usd": 1500.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x0407fc2433406f3da0ae0548624585fe7b2bdb52",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 60.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xcfd293045fcc3e1ae95a359583aa0c3fe1f8a936",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1000.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xe0554a476a092703abdb3ef35c80e0d76d32939f",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 7,
+          "total_eth": 0,
+          "total_token_usd": 1952.1645020270498,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x9fca79fb30aa631a82312a7a34d0f05359c626ad",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 42.244313,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x32f022be0c05799507dc9fdf9082e7ff3a4c77e7",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 2.035631,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x66d41c3650a6fd41aa5980fab7c1545de36f2112",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 6,
+          "total_eth": 0,
+          "total_token_usd": 815.6030999999999,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x43f3c2464359f30025fa0374a0f080a7e24aafa8",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 500.801958,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xa4ad63e9b5967474b620adfd8e73e0e978e964a7",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 5,
+          "total_eth": 0,
+          "total_token_usd": 716.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x4f493b7de8aac7d55f71853688b1f7c8f0243c85",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 99.925905,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x51db2fdd8a6ac3a9a1f3726a586199bac6c7fe8e",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 100.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x85481229790428860b8284af79a42e095c928c45",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 4000.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xb78cbc0d52eb89fc36806fd28204eafee1ed186b",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 726.5041404071367,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xaef2ad7abb651945e6d24276715f25bded0ad41e",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 9397.649047,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xb777c453b8a3e47df03de4d36408a5014f74f3ba",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 10,
+          "total_eth": 0,
+          "total_token_usd": 660.8644560683481,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xf6e72db5454dd049d0788e411b06cfaf16853042",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 4,
+          "total_eth": 0,
+          "total_token_usd": 1320.7661679999999,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x00000000000014aa86c5d3c41765bb24e11bd701",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 830.004693,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xe3d41d19564922c9952f692c5dd0563030f5f2ef",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 9,
+          "total_eth": 0,
+          "total_token_usd": 3142.347718,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x85504f704f4e0dc19da86d243842e5a08904f4fd",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 100.071998,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x0bd43047da61afc9514eb1d24cdd49de6f02207e",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1310.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xfa874dc288233588addbec7968ed0c7c17e0e1e2",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 319.937849,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x5680c0bee7985a37769bd3181c7d5f93ca5cf5e3",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 343.769206,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x4714ce6d8609f4cf8740f79c72d1947b90d108a8",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 6,
+          "total_eth": 0,
+          "total_token_usd": 0.817316,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xb0829450d0f811dff6ed9c73d95b597d8e560567",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 329.695764,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x2872f636cc9ef8a698bb99849f145e27b10c8543",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 170.518262,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x0223b3452bc68ba5d9268c2030d16ac7212ac79e",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 330.075358,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x7249c6f7434dd3d884a2e1eb19b57076d5af6f67",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 500.451194,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x664eeb033d68e13d2ad6933a496a62ce9a3060be",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x3980daa7eaad0b7e0c53cfc5c2760037270da54d",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x5c3593481cba011737e36ded62f1797c9f6afce1",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x4c5213672f972ae8e3d39d7e3e83d47d39e2f739",
+          "receiver": "0x9008d19f58aabd9ed0d60971565aa8510560ab41",
+          "receiver_label": "CoW Protocol GPv2Settlement (intent settlement)",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 5460,
-    "unique_senders": 4067,
+    "total_findings": 5529,
+    "unique_senders": 4088,
     "highest_score": 660,
-    "critical_count": 1262,
-    "high_count": 557,
-    "first_scan": "2026-03-27T08:46:14.695286+00:00",
-    "last_scan": "2026-11-28T19:55:53.384681+00:00"
+    "critical_count": 1273,
+    "high_count": 570,
+    "first_scan": "2026-03-27T09:52:50.771982+00:00",
+    "last_scan": "2026-11-29T06:20:31.049139+00:00"
   }
 }

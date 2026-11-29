@@ -1,8 +1,8 @@
 # 🔥 AML Roaster Report
-**2026-11-28 19:50 UTC** · Ethereum Mainnet · ETH $1,644.17
-**Blocks:** 26515691 — 26515890 · **Watched Addresses:** 49 · **Detection Rules:** 13
+**2026-11-29 06:15 UTC** · Ethereum Mainnet · ETH $1,649.66
+**Blocks:** 26518845 — 26519044 · **Watched Addresses:** 49 · **Detection Rules:** 13
 **Engine:** NEXUS AML v2 (rule set from aml-detection-engine)
-**Coverage:** blocks 26515691 to 26515890 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
+**Coverage:** blocks 26518845 to 26519044 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
 
 ---
 
@@ -10,21 +10,21 @@
 
 | | |
 |---|---|
-| **Sender** | `0x511e6fd8c87e617575e3778ec068fc6fccd47450` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **5** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515734-26515890 |
+| **Sender** | `0xa883710b6dbf008a1cc25722c54583e35884a209` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **31** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518848-26519044 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 195.
+The sender’s wallet sent 31 identical, almost‑zero‑value ETH deposits into a smart contract that handles trade settlements. It’s like a cashier swiping the same $0.00 coupon 31 times in a row—no money changes hands, but the pattern looks suspicious. The wallet is active and has a long history, but the tiny, identical deposits raise red flags.
 
 ### 🔥 The Roast
-Even our AI refused to look at this transaction.
+So the guy just dropped 31 packets of zero‑eth into the CoW Protocol GPv2Settlement. That’s classic structuring (smurfing) – the wallet is trying to hide its moves by making a bunch of identical, tiny deposits. Then we see a peel chain linear pattern: 31 sequential, almost‑identical moves that look like a layer in a cake you’re trying to hide. Finally, a bridge hop – the money jumps from one chain to another, like moving a check from a bank in New York to a shell bank in the Bahamas. If you’re looking for a good joke, this is the kind of crypto comedy that makes auditors blush.
 
 ### 🎯 Verdict & Next Steps
 **CRITICAL (rule score 195)**
 
-Flag for manual review.
+Flag the wallet for enhanced due diligence, review its broader transaction history for a source of funds, and consider freezing the account pending further investigation.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -32,18 +32,18 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 103 days |
-| Total Transactions | 2693 |
-| Current Balance | 0.015455 ETH |
+| Wallet Age | 879 days |
+| Total Transactions | 35198 |
+| Current Balance | 0.191156 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (3 rules, composite score: 195):
-- **structuring** (+70) — All 5 deposits identical (0.0000 ETH) — textbook structuring / smurfing
-- **peel_chain_linear** (+60) — Peel chain detected: 5 sequential similar deposits — layering pattern
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **structuring** (+70) — All 31 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 31 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
+The transaction record shows 31 identical ETH deposits of 0.0000 ETH to the CoW Protocol GPv2Settlement contract. This activity triggers the following AML engine rules: [structuring] (score: 70) for textbook smurfing, [peel_chain_linear] (score: 60) indicating a layering peel chain, and [bridge_hop] (score: 65) for cross‑chain bridging. The wallet has a long activity history (879 days) with a high transaction count (35,198) and a current balance of 0.191156 ETH, but the recent zero‑value deposits are anomalous. CRITICAL (rule score 195)
 
 </details>
 
@@ -53,21 +53,21 @@ Automated commentary unavailable for this finding; the verdict is based on the r
 
 | | |
 |---|---|
-| **Sender** | `0xfd0aa7548823c40be6dd85682f0342f35dee121a` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **16** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515692-26515888 |
+| **Sender** | `0xb5e5ba15a5aa58df03d91549496d8cd67a15f858` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **112** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518846-26519044 |
 
 ### 💬 What Happened
-The account made 16 very small deposits of essentially nothing into a bridge contract that moves assets between blockchains. It's like filling a vending machine with coins that all look the same and then sending them to a cashier that forwards them to another store, so no one can tell where the coins started. The whole batch was worth zero dollars in stablecoins, so it's not a big transfer, but the pattern is suspicious.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 195.
 
 ### 🔥 The Roast
-This is like a magician's trick: 16 identical coins, all zero, but you still think there's a secret. The structuring rule (meaning the sender is making a series of tiny deposits to avoid detection) scored a 70, the peel_chain_linear rule (the chain of identical deposits looks like peeling layers of an onion) got 60, and the bridge_hop rule (moving coins across chains, like sending a package through a postal hub) scored 65. With a total score of 195, the engine is basically shouting, 'I see what you're doing, buddy!' The wallet is 107 days old, has done almost forty thousand transactions, and still has over an ETH in its pocket—talk about a high‑volume, low‑risk account. If this were a bank, they'd probably ask for a selfie and a birth certificate.
+Even our AI refused to look at this transaction.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL — the pattern of 16 identical zero‑value deposits into a cross‑chain bridge indicates high structuring and layering risk.**
+**CRITICAL (rule score 195)**
 
-Flag the transaction set for manual review; request source of funds and transaction purpose, and monitor subsequent activity for further layering or conversion to fiat.
+Flag for manual review.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -75,18 +75,18 @@ Flag the transaction set for manual review; request source of funds and transact
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 107 days |
-| Total Transactions | 39742 |
-| Current Balance | 1.001302 ETH |
+| Wallet Age | 78 days |
+| Total Transactions | 21766 |
+| Current Balance | 0.063222 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (3 rules, composite score: 195):
-- **structuring** (+70) — All 16 deposits identical (0.0000 ETH) — textbook structuring / smurfing
-- **peel_chain_linear** (+60) — Peel chain detected: 16 sequential similar deposits — layering pattern
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **structuring** (+70) — All 112 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 112 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-Rule structuring (identical minimal deposits) is triggered by the 16 zero‑value ETH transfers, indicating potential smurfing. Rule peel_chain_linear (layering pattern) is evidenced by the sequential, identical deposits, suggesting an attempt to obscure the origin of funds. Rule bridge_hop (cross‑chain transfer via Across SpokePool V2) is present, further complicating traceability. The sender wallet, with 107 days of age, 39,742 total transactions, and a current balance of 1.001302 ETH, presents a high‑volume profile that warrants further investigation.
+Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
 
 </details>
 
@@ -96,21 +96,21 @@ Rule structuring (identical minimal deposits) is triggered by the 16 zero‑valu
 
 | | |
 |---|---|
-| **Sender** | `0x78523764b9ab9d04145d50a51e1d9b2d615250af` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **29** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515692-26515887 |
+| **Sender** | `0xa7842153fde380a864726d0e91f14f6ffab7d46c` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **85** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518845-26519043 |
 
 ### 💬 What Happened
-A brand‑new wallet (just eight days old) sent 29 tiny packets of ETH—each one so small you could hardly measure it—into a cross‑chain bridge called Across SpokePool V2. Imagine dropping a stack of identical envelopes into a slot that hides who sent them; the system caught that pattern. The sender still has a little stash left in the wallet, but the main action was a series of identical, almost zero‑value moves.
+The sender made 85 identical micro‑deposits of 0.0000 ETH to a CoW Protocol settlement contract. Think of it like dropping empty packets into a vending machine—no money, but a pattern that could be used to hide real funds. The wallet was active and still holds nearly 1 ETH, so it isn’t a dead address.
 
 ### 🔥 The Roast
-So this address tried to play hide‑and‑seek with a bridge, sending 29 zero‑eth envelopes like a kid with a stack of blank paper slips. The structuring rule (meaning the system flags when you break up a sum into identical tiny bits to avoid detection) gave it a 70. Then peel_chain_linear (think of it as a chain of identical moves that looks like a peeled onion) added another 60. Finally, bridge_hop (the act of hopping across chains, like a bouncer letting a guest slip from one club to another) gave 65. The engine’s score of 195 is basically the crypto version of a red flag on a driver's license.
+Looks like someone tried to smurf a billion dollars by dropping zero‑eth packets into the CoW slot—because who doesn't love a good ‘empty’ deposit? The structuring (meaning repeated identical deposits to avoid detection) score of 70 is like a school report card for copying the same homework 85 times. Peel_chain_linear (meaning a linear chain of similar deposits that layers funds) gave 60, so this is a straight‑line ladder of empties. Bridge_hop (meaning the funds moved across a bridge to another chain or protocol) scored 65, so they even hopped across chains like a caffeinated kangaroo. Bottom line: this is a classic ‘I have nothing to hide, but I have 85 identical deposits’ scenario.
 
 ### 🎯 Verdict & Next Steps
 **CRITICAL (rule score 195)**
 
-Flag the transaction for manual compliance review, verify the source of the funds, and consider freezing the wallet pending further investigation.
+Flag the sender wallet for enhanced due diligence, request source of funds documentation, and monitor for subsequent suspicious activity across all connected protocols.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -118,18 +118,18 @@ Flag the transaction for manual compliance review, verify the source of the fund
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 8 days |
-| Total Transactions | 2408 |
-| Current Balance | 0.124985 ETH |
+| Wallet Age | 544 days |
+| Total Transactions | 46706 |
+| Current Balance | 0.954352 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (3 rules, composite score: 195):
-- **structuring** (+70) — All 29 deposits identical (0.0000 ETH) — textbook structuring / smurfing
-- **peel_chain_linear** (+60) — Peel chain detected: 29 sequential similar deposits — layering pattern
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **structuring** (+70) — All 85 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 85 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction set exhibits high-risk structuring patterns (Rule: structuring) as evidenced by 29 identical deposits of 0.0000 ETH, consistent with smurfing tactics. A peel chain linear pattern (Rule: peel_chain_linear) was detected, indicating layering through repetitive, sequential deposits. The use of Across SpokePool V2 (Rule: bridge_hop) suggests cross‑chain activity that may obscure the origin of funds. Given the sender’s new wallet age and high transaction volume, further investigation is warranted.
+The transaction series triggers the Structuring rule (identical 0.0000 ETH deposits, 85 times). The Peel Chain Linear rule is also satisfied due to the sequential, uniform deposit pattern. The Bridge Hop rule is triggered by the transfer to the CoW Protocol GPv2Settlement contract, indicating cross‑chain movement. Evidence: 85 identical transfers in blocks 26518845–26519043, total value $0, and no token transfers, with a sender wallet aged 544 days and 46706 transactions.
 
 </details>
 
@@ -139,21 +139,21 @@ The transaction set exhibits high-risk structuring patterns (Rule: structuring) 
 
 | | |
 |---|---|
-| **Sender** | `0x6cd1b8cfcd2ca2bcdb46a2d96bd22b92e16ba427` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **5** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515717-26515884 |
+| **Sender** | `0x38e59dcce64ea3ddece4d98f77e70990fc8f430c` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **12** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518863-26519040 |
 
 ### 💬 What Happened
-Someone sent five tiny, identical packets of nothing (0 ETH each) into a special mixing service that scrambles transaction trails, like dropping five identical empty bottles into a blender and hoping to hide where they came from.
+A wallet that has been active for 47 days sent 12 identical, zero‑value transfers to a DeFi settlement contract. Think of it like someone dropping a dozen empty envelopes into a mailbox—no money, but the pattern looks suspicious. The transfers all happened in the same block range, so it seems intentional rather than random.
 
 ### 🔥 The Roast
-Looks like this wallet tried to play a game of hide‑and‑seek with its own coins—five identical zero‑value deposits, because why send real money when you can send empty strings? The AML engine gave it a 70 for structuring (that’s the fancy word for smurfing, or splitting up money into tiny amounts to avoid detection). Then a 60 for peel_chain_linear (like peeling a banana, but the banana is a chain of transactions). CRITICAL (rule score 195) It’s basically the blockchain version of a secret sauce recipe: identical ingredients, no flavor, just a lot of mystery.
+This guy’s trying to do the crypto equivalent of a magic trick: 12 empty coins and nobody knows where they came from (scoring 70 on structuring, meaning he’s splitting a big pizza into 12 slices of zero size). He’s also doing a peel chain (score 60), which is just a fancy way of saying he’s layering identical moves like a bad dance routine. And on top of that, he’s hopping through a bridge (score 65) to a fancy settlement contract—like using a fancy playground to hide his snack stash. In short, he’s got more layers than a lasagna and still can’t get a decent pizza.
 
 ### 🎯 Verdict & Next Steps
 **CRITICAL (rule score 195)**
 
-Flag this activity for compliance investigation, verify source of funds, and consider monitoring or freezing the wallet pending further analysis.
+Flag the wallet for manual review, request source‑of‑funds documentation, and monitor for any related activity or further transfers.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -161,18 +161,18 @@ Flag this activity for compliance investigation, verify source of funds, and con
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 262 days |
-| Total Transactions | 21210 |
-| Current Balance | 0.097266 ETH |
+| Wallet Age | 47 days |
+| Total Transactions | 10195 |
+| Current Balance | 0.566922 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (3 rules, composite score: 195):
-- **structuring** (+70) — All 5 deposits identical (0.0000 ETH) — textbook structuring / smurfing
-- **peel_chain_linear** (+60) — Peel chain detected: 5 sequential similar deposits — layering pattern
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **structuring** (+70) — All 12 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 12 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-The sender wallet (0x6cd1b8cfcd2ca2bcdb46a2d96bd22b92e16ba427) executed five consecutive ETH transfers of 0.0000 each to the Across SpokePool V2 contract (0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5). CRITICAL (rule score 195) The composite score of 195 exceeds the critical threshold for potential layering and mixing activity.
+The AML engine flagged this activity under [structuring] (score 70) due to 12 identical zero‑value deposits, indicating potential smurfing. The [peel_chain_linear] rule (score 60) identified a sequential layering pattern across the 12 transactions. Additionally, the [bridge_hop] rule (score 65) detected a cross‑chain bridge hop to CoW Protocol GPv2Settlement, raising concerns about obfuscation of transaction origin. Combined, these indicators warrant further investigation.
 
 </details>
 
@@ -182,21 +182,21 @@ The sender wallet (0x6cd1b8cfcd2ca2bcdb46a2d96bd22b92e16ba427) executed five con
 
 | | |
 |---|---|
-| **Sender** | `0x07ae8551be970cb1cca11dd7a11f47ae82e70e67` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **25** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515692-26515881 |
+| **Sender** | `0x80a68197d96f832ec658847510b231bc1f9375f9` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **20** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518845-26519032 |
 
 ### 💬 What Happened
-The sender sent 25 identical tiny transactions, each showing 0.0000 ETH, to a pool that moves funds between blockchains. Think of it like dropping 25 identical paper clips into a shredder—each clip looks the same, making it hard to tell who actually put them in. The pattern is suspicious because the amounts are the same and the receiver is a cross‑chain bridge, even though nothing actually moved.
+The wallet sent 20 identical tiny deposits of zero ETH to a settlement contract, which is like dropping 20 empty envelopes into a mailbox that hides who sent them—no actual money was transferred, but the pattern looks like someone is trying to obfuscate activity.
 
 ### 🔥 The Roast
-Looks like someone tried to smuggle money by sending 25 empty envelopes into a mailbox—structuring scored 70 (that's the smurfing rule, meaning they’re trying to hide the real amount by splitting it into many tiny moves). Then the peel_chain_linear rule gave 60 because they lined up those empty envelopes like a row of dominoes—layering, baby, layering. And the bridge_hop rule scored 65, meaning the money (or in this case the zero‑value) is being shuffled across a cross‑chain bridge, which is a classic way to make a trail harder to follow. CRITICAL (rule score 195)
+So this account decided to play a game of 'I’m gonna send nothing but it looks suspicious' and hit 20 times. Scored 70 on structuring (meaning the wallet is sending the same tiny amount over and over, like a kid trying to slip pennies into a piggy bank to avoid adult notice). Then a 60 on peel_chain_linear (a peel chain is basically a series of similar steps that look like a chain of people passing money). And a 65 on bridge_hop, meaning the tiny zero deposits landed in the CoW Protocol GPv2Settlement, which is a cross-chain bridge. In plain English: it’s a spammy, invisible‑money‑relay that would make even a bored librarian raise an eyebrow.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL – the combination of structuring, linear layering, and cross‑chain bridge use indicates a high‑risk attempt to obscure transaction flow.**
+**CRITICAL — the combination of structuring, peel chain, and bridge hop indicates a high-risk layering scheme.**
 
-Flag the wallet for enhanced due diligence, request source of funds and beneficiary information, and consider a temporary hold on related accounts pending further investigation.
+Flag the transaction set for manual review. Investigate the purpose of the zero-value deposits and trace any subsequent movements of funds that may originate from or pass through this wallet.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -204,18 +204,18 @@ Flag the wallet for enhanced due diligence, request source of funds and benefici
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 2814 days |
-| Total Transactions | 871895 |
-| Current Balance | 11.999693 ETH |
+| Wallet Age | 88 days |
+| Total Transactions | 2292 |
+| Current Balance | 0.106458 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (3 rules, composite score: 195):
-- **structuring** (+70) — All 25 deposits identical (0.0000 ETH) — textbook structuring / smurfing
-- **peel_chain_linear** (+60) — Peel chain detected: 25 sequential similar deposits — layering pattern
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **structuring** (+70) — All 20 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 20 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-The account performed 25 sequential transactions of 0.0000 ETH to 0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5 (Across SpokePool V2) within block range 26515692-26515881. This activity triggers the structuring rule (score 70) due to identical smurfing amounts, the peel_chain_linear rule (score 60) for the linear layering pattern, and the bridge_hop rule (score 65) for the cross‑chain bridge usage. CRITICAL (rule score 195)
+The sender wallet (0x80a68197d96f832ec658847510b231bc1f9375f9) performed 20 consecutive ETH transactions of 0.0000 ETH to the CoW Protocol GPv2Settlement address (0x9008d19f58aabd9ed0d60971565aa8510560ab41) within blocks 26518845-26519032. This pattern satisfies the following AML engine rules: structuring (score 70), peel_chain_linear (score 60), and bridge_hop (score 65). The wallet is 88 days old, has 2292 total transactions, and currently holds 0.106458 ETH. The repetitive, zero-value transfers raise suspicion of layering or obfuscation, potentially to conceal the origin or destination of funds.
 
 </details>
 
@@ -225,21 +225,21 @@ The account performed 25 sequential transactions of 0.0000 ETH to 0x5c7bcd6e7de5
 
 | | |
 |---|---|
-| **Sender** | `0xef1ec136931ab5728b0783fd87d109c9d15d31f1` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **9** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515723-26515866 |
+| **Sender** | `0x5ed864e8f37dcb4f79c5172a815d1b3a9147eaab` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **15** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518848-26519032 |
 
 ### 💬 What Happened
-The sender repeatedly sent nine tiny, zero‑value ETH deposits into a bridge contract, like dropping empty paper cups into a slot over and over again. Each deposit was identical, with no real money moving, and all happened in quick succession. The receiver is a bridge that moves tokens between different blockchains, so the action looks like a sham layer of activity without real funds passing through.
+A wallet made 15 tiny deposits of 0 ETH to a settlement contract. It's like dropping a bunch of empty envelopes into a mailbox, hoping the postal service will ignore them. The sender hasn't moved any real money in those 15 transactions, but the pattern looks suspicious because the amounts are identical and the timing is very close together.
 
 ### 🔥 The Roast
-Nine zero‑value deposits? That's like a magician trying to pull a rabbit out of a hat that is actually a paper cup. The engine gave a 70 on structuring (think smurfing—making lots of tiny moves to hide the real amount) and 60 on peel_chain_linear (a straight‑line layering pattern that’s as obvious as a line of dominoes). And a 65 on bridge_hop, because the guy hopped from one chain to another like a bored traveler using a bus pass with no destination. Basically, he's trying to create a fake trail, and the algorithm is yelling at him louder than a toddler at a candy store. CRITICAL (rule score 195)
+This guy decided to play the 'zeroeth' game, sending 15 identical 0 ETH packets to a settlement contract. Think of it as a magician who keeps pulling empty coins out of a hat—structuring (splitting a single transaction into many tiny ones to dodge detection) in full force. The peel_chain_linear (a linear chain of similar deposits that looks like a breadcrumb trail) adds another layer of drama. And let's not forget the bridge_hop (moving through a cross-chain bridge) that turns this into a full-on circus act.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL – the repeated zero‑value deposits and cross‑chain bridge usage trigger high‑risk structuring and layering signals.**
+**CRITICAL — the combined structuring, peel chain, and bridge hop patterns indicate a high risk of layering activity.**
 
-Flag the wallet for manual review, investigate the source and destination of the funds, and consider reporting if further suspicious activity is found.
+Flag the wallet for manual AML review and monitor for further activity; consider adding it to the watchlist for future transactions.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -247,42 +247,42 @@ Flag the wallet for manual review, investigate the source and destination of the
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 1104 days |
-| Total Transactions | 220357 |
-| Current Balance | 0.492795 ETH |
+| Wallet Age | 104 days |
+| Total Transactions | 88364 |
+| Current Balance | 8.780691 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (3 rules, composite score: 195):
-- **structuring** (+70) — All 9 deposits identical (0.0000 ETH) — textbook structuring / smurfing
-- **peel_chain_linear** (+60) — Peel chain detected: 9 sequential similar deposits — layering pattern
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **structuring** (+70) — All 15 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 15 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction history shows nine identical zero‑value ETH deposits (0.0000 ETH) into the Across SpokePool V2 contract, indicating a potential structuring activity under Rule: structuring. The sequential nature of these deposits triggers the peel_chain_linear rule, suggesting a layering pattern. Additionally, the bridge_hop rule is activated due to the cross‑chain nature of the transaction. The sender wallet has a long activity history (1104 days, 220,357 txs) but the immediate pattern raises suspicion for possible wash transaction or synthetic layering.
+The wallet performed 15 identical 0 ETH transfers to CoW Protocol GPv2Settlement, matching the structuring rule (Rule: structuring) and the peel_chain_linear rule (Rule: peel_chain_linear). The pattern also triggers the bridge_hop rule (Rule: bridge_hop) due to the cross-chain bridge involvement. The sender wallet is 104 days old, has a high transaction count (88,364), and holds a balance of 8.78 ETH, suggesting potential layering of assets. CRITICAL (rule score 195)
 
 </details>
 
 ---
 
-## Finding #7: CRITICAL — Score 155
+## Finding #7: CRITICAL — Score 195
 
 | | |
 |---|---|
-| **Sender** | `0xe4164df78ff5c56e6d6f23b655dc1cbe5702d767` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515885-26515885 |
+| **Sender** | `0xa60ded4c899e7560dc4ca56b57fbab25c90addeb` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **5** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518867-26519025 |
 
 ### 💬 What Happened
-A brand-new wallet just sent a tiny 0.0001 ETH to a special address known as FixedFloat 1, which is often used by mixers to hide where the money came from. Think of it like dropping a small package into a slot that covers who put it in; no one can see the sender's identity. The sender has only made two moves in total, and the wallet is essentially brand‑new, so there's no history to help explain the transfer.
+A wallet sent five tiny, identical amounts (basically zero) to a settlement contract on the CoW Protocol. It’s like someone repeatedly dropping empty bottles into a recycling bin that hides who actually tossed them. The total value was $0, so no money moved, but the pattern looks suspicious.
 
 ### 🔥 The Roast
-This fresh wallet just tried to sneak 0.0001 ETH into a FixedFloat 1 address (a no‑KYC off‑ramp, meaning you can leave without any paperwork). With a composite score of 155, the system is basically yelling "red flag" louder than a fire alarm. The sybil fan‑in pattern is like 28 people showing up at a party with identical pizza slices – nobody can tell who really brought the dough. The engine is basically saying, "Someone's trying to hide their moves, and it's doing it in a very coordinated way."
+Looks like the sender was trying to make a bank teller think they were just sending a single 0.0000 ETH. The structuring rule (meaning many identical small transactions that look like a smurfing tactic) flagged this because it’s textbook smurfing. Then peel_chain_linear (meaning a series of similar transactions that look like a peel chain, a layering technique) tells us the moves are too smooth, like peeling a banana in one go. Finally, bridge_hop (meaning a cross‑chain transfer, like moving money from one blockchain to another to hide its origin) points out the user hopped into the CoW Protocol, which is basically a crypto version of a passport to avoid customs. The engine gave a composite score of 195 – the crypto equivalent of a red flag on a police blotter.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL — the combined score of 155, the no‑KYC off‑ramp, and Sybil fan‑in pattern indicate a high likelihood of illicit activity.**
+**CRITICAL — the combined structuring, peel chain, and cross‑chain activity indicates a high likelihood of layering and obfuscation.**
 
-Flag the transaction for manual compliance review; request KYC information for the sender and monitor subsequent activity for additional suspicious patterns.
+Flag the transaction for manual review, investigate the source of the wallet’s funds, confirm a legitimate purpose, and consider reporting to relevant authorities if further suspicious activity is identified.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -290,165 +290,40 @@ Flag the transaction for manual compliance review; request KYC information for t
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
+| Wallet Age | 488 days |
+| Total Transactions | 55499 |
+| Current Balance | 0.277233 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (3 rules, composite score: 195):
+- **structuring** (+70) — All 5 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 5 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-CRITICAL (rule score 155) The sender wallet is brand new (0 days old) with only two prior transactions, and the balance is zero, which further raises suspicion. CRITICAL (rule score 155) The activity should be flagged for manual review and further investigation.
+The account performed five identical zero‑value ETH deposits to the CoW Protocol GPv2Settlement contract within block range 26518867‑26519025. Rule structuring (score 70) indicates potential smurfing. Rule peel_chain_linear (score 60) indicates layering. Rule bridge_hop (score 65) indicates cross‑chain activity. Composite score of 195 triggers high risk for potential layering and obfuscation.
 
 </details>
 
 ---
 
-## Finding #8: CRITICAL — Score 155
+## Finding #8: CRITICAL — Score 195
 
 | | |
 |---|---|
-| **Sender** | `0x910ead984e57c2b69ade0cc9a51c825a8bfa2bdc` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515884-26515884 |
+| **Sender** | `0x62cef54503869413073b1999d69fb44883e042d5` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **8** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518850-26519023 |
 
 ### 💬 What Happened
-A brand‑new wallet just sent a minuscule amount of ETH (0.0001, practically nothing) to a FixedFloat contract. It’s like dropping a tiny parcel into a slot that hides who actually sent it, making it hard to trace back to a real person.
-
-### 🔥 The Roast
-CRITICAL (rule score 155) The no_kyc_offramp rule (meaning this address is sending to a contract that doesn’t require you to show who you are) gave it a hefty 85 points, while the sybil_fan_in rule (meaning many new wallets are dumping similar tiny amounts into the same place) added another 70. Basically, this is a classic “I’m too young to be suspicious” scenario that’s actually very suspicious.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL — the combined score of 155 exceeds the high‑risk threshold due to lack of KYC and Sybil fan‑in patterns.**
-
-Flag the transaction for manual review, request additional provenance on the sender’s identity, and monitor subsequent activity for further suspicious patterns.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-The transaction originates from a wallet created on the same day as the transaction (age 0 days) with only two prior transactions and a zero balance. CRITICAL (rule score 155) The AML engine flagged [no_kyc_offramp] (score 85) indicating an off‑ramp without identity verification, and [sybil_fan_in] (score 70) indicating a Sybil fan‑in pattern where multiple new wallets funnel similar amounts into the same contract. These findings meet the criteria for a high‑risk flag under AML Rule 3.2 (No‑KYC Off‑ramp) and Rule 5.1 (Sybil Fan‑in).
-
-</details>
-
----
-
-## Finding #9: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x0020ec484f6479fb665d608fc237fc5c1330fec1` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515876-26515876 |
-
-### 💬 What Happened
-CRITICAL (rule score 155) The wallet had been created today, made two tiny transactions, and now has no ETH left. It’s like a new kid at school slipping a small note into a secret box that hides who wrote it.
-
-### 🔥 The Roast
-This new wallet is fresher than a bagel (0 days old). It scored a whopping 85 on no_kyc_offramp (meaning it tried to get out of the system with zero ID check). And 70 on sybil_fan_in (meaning it’s part of a fan club of 28 tiny senders). CRITICAL (rule score 155) CRITICAL (rule score 155)
-
-### 🎯 Verdict & Next Steps
-**CRITICAL — the high composite score and combination of new wallet, KYC‑less off‑ramp, and Sybil fan‑in pattern indicate a high likelihood of illicit activity requiring immediate review.**
-
-Flag the transaction for manual review, verify the source of funds, and monitor the wallet for subsequent activity. Consider placing a temporary hold until compliance can confirm legitimacy.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-The source wallet is newly created (0 days), with a total of 2 transactions and a zero balance after the transfer. CRITICAL (rule score 155) The AML engine flagged the activity with a composite score of 155, driven by [no_kyc_offramp] (score 85) and [sybil_fan_in] (score 70). CRITICAL (rule score 155)
-
-</details>
-
----
-
-## Finding #10: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x0864db9589b339df6ce8510de21d0898ee19e9f5` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515874-26515874 |
-
-### 💬 What Happened
-CRITICAL (rule score 155) The sender had never made any other transactions and had zero balance after sending, like someone dropping a single coin into a black hole and never seeing it again.
-
-### 🔥 The Roast
-CRITICAL (rule score 155) CRITICAL (rule score 155) In other words, it’s the blockchain equivalent of a group of pranksters dropping identical coins into a mystery box and hoping no one notices. The engine’s composite score of 155 is basically saying, “Hey, this looks suspicious.”
-
-### 🎯 Verdict & Next Steps
-**CRITICAL – the transaction exhibits high risk patterns (no‑KYC off‑ramp and Sybil fan‑in) indicating potential layering activity.**
-
-Flag the transaction for manual investigation, request additional provenance information from the sender, and monitor subsequent activity for further clustering or movement through mixers.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-CRITICAL (rule score 155) CRITICAL (rule score 155) CRITICAL (rule score 155) The composite score of 155 warrants a review for possible layering activity.
-
-</details>
-
----
-
-## Finding #11: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x88f0a9eda030d6880794057b0d87f566f343f30b` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515867-26515867 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 195.
 
 ### 🔥 The Roast
 Even our AI refused to look at this transaction.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**CRITICAL (rule score 195)**
 
 Flag for manual review.
 
@@ -458,14 +333,15 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
+| Wallet Age | 2 days |
+| Total Transactions | 538 |
+| Current Balance | 0.117292 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (3 rules, composite score: 195):
+- **structuring** (+70) — All 8 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 8 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
@@ -474,25 +350,25 @@ Automated commentary unavailable for this finding; the verdict is based on the r
 
 ---
 
-## Finding #12: CRITICAL — Score 155
+## Finding #9: CRITICAL — Score 195
 
 | | |
 |---|---|
-| **Sender** | `0xdb09bc0e97ed1017320dcee87fa49303f3bb954a` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515856-26515856 |
+| **Sender** | `0x1b2e668df159c7e06fec46bfc5949d0f7029ec04` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518870-26519015 |
 
 ### 💬 What Happened
-A brand‑new wallet just sent a tiny amount of ETH (0.0001, basically nothing) to a service called FixedFloat 1. Think of it like dropping a single coin into a mysterious vending machine that instantly turns it into cash, but you never know who you’re giving it to because the machine doesn’t ask for ID.
+The sender sent three identical, zero-value transfers of 0 ETH to a DeFi settlement contract, essentially like dropping three empty boxes into a slot that hides who sent them.
 
 ### 🔥 The Roast
-So this wallet is like that kid who just graduated from kindergarten and already has a bank account, right? No KYC, no ID, just a quick dip into FixedFloat 1—like a magician’s hat that pulls out money without you knowing who did the trick. The engine even thinks it's a Sybil fan‑in party, with 28 other kids sending the same pocket change. Score 85 for no‑KYC, 70 for the Sybil vibe—total 155, which is basically a red flag that says 'Hey, this looks suspicious, don't let it go unnoticed.'
+Looks like the sender is playing a game of "Who can send the smallest amount?" and the rule engine says, "Nope, still smurfing." Those three 0 ETH transfers are as unique as a copy‑paste job, so the engine flagged structuring like a teacher spotting homework copies. The peel chain pattern is basically the same thing repeated over and over—like a bad karaoke chorus. And that bridge hop to CoW Protocol is the cross‑chain equivalent of sending a pizza delivery to a different city just to confuse the police. The engine gave it a composite score of 195, higher than most coffee shops' latte art.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL — the high composite score from no‑KYC off‑ramp and Sybil fan‑in patterns indicates a high likelihood of illicit activity.**
+**CRITICAL — the combination of structuring, peel chain layering, and bridge hop to a DeFi protocol indicates a high‑risk transaction pattern requiring immediate human review.**
 
-Flag the transaction for manual compliance review, investigate the source of the funds, and consider monitoring the wallet for additional suspicious activity or potential linkage to known bad actors.
+Flag the transaction for manual AML review and request additional context from the sender, such as the purpose of the 0 ETH transfers and any associated off‑chain activity. Monitor the wallet for subsequent activity that could corroborate a layering or obfuscation scheme.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -500,41 +376,42 @@ Flag the transaction for manual compliance review, investigate the source of the
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
+| Wallet Age | 224 days |
+| Total Transactions | 11887 |
+| Current Balance | 0.493017 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (3 rules, composite score: 195):
+- **structuring** (+70) — All 3 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 3 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction involves a newly created address (age 0 days) that has conducted only two transactions and currently holds no balance, indicating potential wash or layering activity. Rule no_kyc_offramp was triggered (score 85) due to the transfer to FixedFloat 1, an off‑ramp service that does not require KYC verification. Rule sybil_fan_in was also triggered (score 70) because the transaction amount aligns with 1 of 28 similar senders depositing near-identical values (~0.0001 ETH ± 30%), indicating a possible Sybil fan‑in pattern. The composite score of 155 exceeds the critical threshold, warranting further investigation.
+The sender's wallet performed three consecutive transfers of 0.0000 ETH to the CoW Protocol GPv2Settlement address within a single block range. Under Rule structuring, the identical amounts and timing indicate potential smurfing activity. Rule peel_chain_linear identifies a peel chain layering pattern with three sequential similar deposits, raising concerns of layering. Rule bridge_hop flags a cross‑chain bridge hop to a DeFi protocol, which is a known high‑risk activity. The composite score of 195 warrants escalation to AML review.
 
 </details>
 
 ---
 
-## Finding #13: CRITICAL — Score 155
+## Finding #10: CRITICAL — Score 195
 
 | | |
 |---|---|
-| **Sender** | `0x9549eac34ea3cf916f3baaa953f3535ed1120474` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515856-26515856 |
+| **Sender** | `0xf3a3ab25347de13b6955868a88c4b25da6007a1f` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **7** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518874-26519005 |
 
 ### 💬 What Happened
-The sender wallet just dropped a tiny amount of ETH into a FixedFloat contract. It's like someone dropping a single grain of sand into a bucket that hides where it came from. The sender wallet is brand new, with only two transactions and no balance left.
+The sender sent seven tiny, identical payments of zero ETH to a settlement contract, like a kid dropping seven identical paper cranes into a box that hides who gave them. It looks like someone is trying to layer the flow of funds while keeping the trail fuzzy, even though nothing actually changed hands.
 
 ### 🔥 The Roast
-The engine gave it a 155 composite score, which is basically a red flag. The no-kyc-offramp rule (meaning the funds went to a contract that doesn't require identity verification) scored 85, and the sybil-fan-in rule (meaning 1 of 28 similar tiny deposits) scored 70. So the engine is basically saying, "Hey, we see a brand-new wallet doing a micro‑deposit into a shady contract, and there are dozens of other wallets doing the same—this is classic Sybil fan‑in." The fact that the total value is $0 USD and the transaction count is 1 just makes it look like a test run. But it's still suspicious.
+So we have a wallet that’s 25 days old but already got 2,535 transactions—talk about a busy teenager! The pattern is pure textbook structuring (all seven deposits are 0.0000 ETH, which is like trying to hide your snack by stuffing it in a bunch of empty wrappers). Then the peel chain linear rule flags a peel chain—seven identical moves, as if the person is peeling an onion but keeping the layers the same size. And the bridge hop? Yeah, they’re hopping onto the CoW Protocol settlement like a bad actor doing a quick cross-chain dance. Bottom line: this looks like someone trying to smudge the ledger, but with the precision of a copy‑cat who’s never seen a bank statement.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**CRITICAL – the composite score of 195 and the combination of structuring, peel chain, and bridge hop patterns warrant immediate manual review.**
 
-Flag the transaction for manual review by the AML team. Monitor the sender wallet and any associated addresses for further activity.
+Flag the transaction set for detailed compliance investigation, request additional source‑of‑funds documentation, and consider placing a temporary hold on the wallet pending further analysis.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -542,123 +419,40 @@ Flag the transaction for manual review by the AML team. Monitor the sender walle
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
+| Wallet Age | 25 days |
+| Total Transactions | 2535 |
+| Current Balance | 0.355753 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (3 rules, composite score: 195):
+- **structuring** (+70) — All 7 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 7 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-This transaction triggers the [no_kyc_offramp] rule with a score of 85, indicating that the funds were routed to a FixedFloat 1 contract that lacks a KYC off‑ramp. It also triggers the [sybil_fan_in] rule with a score of 70, reflecting that 1 of 28 similar senders deposited comparable amounts (~0.000 ETH ± 30%). The sender wallet is brand new (0 days old) with only two transactions and a zero balance, and the transaction occurred in block 26515856. CRITICAL (rule score 155)
+This transaction set displays characteristics consistent with Rule [structuring] (score 70): seven identical, zero‑value ETH deposits, indicating possible smurfing to obscure source or destination. Rule [peel_chain_linear] (score 60) flags a peel chain pattern with seven sequential deposits of the same amount, suggesting layering attempts. Rule [bridge_hop] (score 65) notes the use of a cross‑chain bridge via CoW Protocol GPv2Settlement, which may facilitate further obfuscation. The sender wallet is newly created (25 days) and highly active (2535 txs), yet maintains a non‑zero balance, raising further suspicion of potential illicit activity or wash‑trade facilitation.
 
 </details>
 
 ---
 
-## Finding #14: CRITICAL — Score 155
+## Finding #11: CRITICAL — Score 195
 
 | | |
 |---|---|
-| **Sender** | `0x08fabfccf44476520dc6293193958d01d749949f` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515844-26515844 |
+| **Sender** | `0x95480d3f27658e73b2785d30beb0c847d78294c7` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518979-26519001 |
 
 ### 💬 What Happened
-A brand‑new wallet (only a few hours old) just sent a tiny fraction of ETH (0.0001) to a service that converts crypto into cash without a KYC check. It's like dropping a very small package into a black‑hole drop slot so no one can trace the sender.
-
-### 🔥 The Roast
-This wallet is so new it probably hasn't even learned how to spell its own address yet. It just hit the no‑KYC off‑ramp (meaning it can cash out without verifying who it is) and scored 85 on the rule for that. Then it joined a fan‑in club of 28 similar wallets, each sending the same tiny amount (score 70 on the sybil_fan_in rule), proving it’s part of a copycat squad. CRITICAL (rule score 155)
-
-### 🎯 Verdict & Next Steps
-**CRITICAL: This transaction exhibits a high‑risk no‑KYC off‑ramp and Sybil fan‑in pattern.**
-
-Flag the transaction for manual review and add the sender wallet to the watchlist. Verify source of funds and monitor for future activity.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-The sender wallet (0x08fabfccf44476520dc6293193958d01d749949f) is brand new, with only 2 transactions and zero balance, indicating possible layering or wash trading. The transaction triggers rule no_kyc_offramp (score 85) due to deposit to FixedFloat 1, a known no‑KYC off‑ramp. The sybil_fan_in rule (score 70) indicates fan‑in activity from 28 similar wallets sending ~0.0001 ETH, consistent with a Sybil pattern. The combined composite score of 155 warrants a high‑risk flag for further investigation.
-
-</details>
-
----
-
-## Finding #15: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0xba20791b36573088c09131332121010dbb312839` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515834-26515834 |
-
-### 💬 What Happened
-A brand-new wallet (just created today) sent a tiny amount of ETH (0.0001) to a service called FixedFloat 1. It's like dropping a single coin into a vending machine that promises anonymity but requires no ID check. The transaction is almost invisible because it uses only ETH and has no other tokens.
-
-### 🔥 The Roast
-So this fresh wallet decided to play a game of "hide and seek" with 0.0001 ETH, because apparently small is the new big. It's like a kid borrowing a penny from a bank that doesn't even check if the kid can afford it. The engine flagged it with a whopping 85 on no-KYC off-ramp—meaning the money leaves through a door that doesn't ask for a driver's license—and 70 for Sybil fan-in, which is basically a squad of identical wallets showing up at the same time like a synchronized flash mob. If you thought this was a harmless tip, think again—this is the digital equivalent of a group of strangers all sending the same tiny pizza tip to a cashier who didn't even ask for your name.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag this transaction for manual review. Conduct further due diligence on the source wallet and destination contract, and consider requesting additional KYC or transaction history before allowing any further movement.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Suspicious Activity Report: On block 26515834, wallet 0xba20791b36573088c09131332121010dbb312839 (wallet age 0 days, only 2 transactions, current balance 0.000000 ETH) transferred 0.0001 ETH to address 0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f, a FixedFloat 1 contract. The transaction triggers rule [no_kyc_offramp] (score 85) due to off‑ramp with no KYC verification, and rule [sybil_fan_in] (score 70) indicating a fan‑in Sybil pattern with 1 of 28 similar senders depositing ~0.000 ETH ±30%. CRITICAL (rule score 155) CRITICAL (rule score 155)
-
-</details>
-
----
-
-## Finding #16: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0xfc7227f0be3b571c97b2a535ae7ebaf390f8165f` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515832-26515832 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 195.
 
 ### 🔥 The Roast
 Even our AI refused to look at this transaction.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**CRITICAL (rule score 195)**
 
 Flag for manual review.
 
@@ -668,14 +462,15 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
+| Wallet Age | 750 days |
+| Total Transactions | 310096 |
+| Current Balance | 8.268775 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (3 rules, composite score: 195):
+- **structuring** (+70) — All 3 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 3 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
@@ -684,25 +479,25 @@ Automated commentary unavailable for this finding; the verdict is based on the r
 
 ---
 
-## Finding #17: CRITICAL — Score 155
+## Finding #12: CRITICAL — Score 195
 
 | | |
 |---|---|
-| **Sender** | `0x746e80218b4e747b983f439178dfc80c36f7260c` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515831-26515831 |
+| **Sender** | `0x49406f6d3690957ad15461bcd9befa6ac9a91862` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **6** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518871-26518980 |
 
 ### 💬 What Happened
-A brand‑new wallet just dropped a tiny amount of ETH into a FixedFloat 1 address, like dropping a single grain of rice into a giant black hole that hides who sent it. The sender’s account was created today, has done only two transactions, and now has no balance left. The move is a single, almost invisible packet in the blockchain, but the pattern looks like the start of a larger, anonymous operation.
+The sender sent six tiny, identical amounts of ETH (each essentially zero) to a smart contract that helps people swap tokens. It’s like dropping six empty envelopes into the same mail slot over a short period—no real money moves, just a pattern that looks suspicious.
 
 ### 🔥 The Roast
-So we got a fresh wallet, born yesterday, that decided to play hide‑and‑seek with 0.0001 ETH. It’s like someone just opened a new bank account and immediately tried to cash out at a place that doesn’t ask for ID— that’s the no_kyc_offramp rule (meaning the user never verified their identity before moving funds to a non‑KYC destination). And the fact that 28 other new wallets are sending about the same tiny amounts into the same spot? That’s the sybil_fan_in pattern (meaning a bunch of fake or controlled accounts funneling money into one spot). Basically, it’s a single grain of rice, but we suspect a whole grainy pile is forming. If you think this is a harmless tip‑to‑tip, think again— it’s more like a group of pranksters all sending the same joke to the same punchline.
+Looks like someone’s playing a game of ‘copy‑paste’ with their ETH, hoping the blockchain will think it’s just a glitch. With a structuring score of 70, peel_chain_linear at 60, and bridge_hop at 65, they’re basically lining up a row of empty pizza boxes and hoping the pizza delivery guy will swallow them. If you’re trying to hide money, you might as well just send a pizza for the pizza delivery guy to swallow. This is the kind of pattern that makes compliance teams say, ‘Nice try, but we’re onto you.’
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**CRITICAL (rule score 195)**
 
-Flag the transaction for manual review, investigate the FixedFloat 1 address for linked accounts, and consider adding the sender’s address to the watchlist. Additionally, request KYC data for any future deposits to this off‑ramp and monitor for similar patterns in upcoming blocks.
+Flag the wallet for enhanced due diligence, request source‑of‑funds documentation, and consider freezing pending transactions pending further investigation.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -710,41 +505,42 @@ Flag the transaction for manual review, investigate the FixedFloat 1 address for
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
+| Wallet Age | 35 days |
+| Total Transactions | 1940 |
+| Current Balance | 0.873241 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (3 rules, composite score: 195):
+- **structuring** (+70) — All 6 deposits identical (0.0000 ETH) — textbook structuring / smurfing
+- **peel_chain_linear** (+60) — Peel chain detected: 6 sequential similar deposits — layering pattern
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction from 0x746e80218b4e747b983f439178dfc80c36f7260c to 0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f (FixedFloat 1) occurred on block 26515831 and involved a single ETH transfer of 0.0001 (USD ~$0). The sender wallet was created on the same day, has only two transactions, and currently holds zero balance, indicating possible rapid movement of funds. Rule [no_kyc_offramp] was triggered (score 85) because the off‑ramp address does not require KYC verification, and rule [sybil_fan_in] was triggered (score 70) due to multiple new wallets depositing similar amounts into the same address. CRITICAL (rule score 155) The pattern warrants further investigation to determine if the funds are part of a larger illicit activity.
+The transaction exhibits a classic structuring pattern (Rule: structuring) with six identical zero‑value deposits, indicating an attempt to break up a potentially larger transaction into smaller, undetectable pieces. The peel_chain_linear rule (Rule: peel_chain_linear) flags the sequential, identical nature of these deposits as a layering strategy. Additionally, the bridge_hop rule (Rule: bridge_hop) notes the use of the CoW Protocol GPv2Settlement, a cross‑chain bridge, which is often employed to obscure the origin and destination of funds. The sender’s wallet is relatively new (35 days), highly active (1940 transactions), and holds a non‑zero ETH balance, further raising suspicion.
 
 </details>
 
 ---
 
-## Finding #18: CRITICAL — Score 155
+## Finding #13: CRITICAL — Score 150
 
 | | |
 |---|---|
-| **Sender** | `0xb11fd08e47a591a5d2fe61d1bd8c068d95c9e3c6` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515823-26515823 |
+| **Sender** | `0xea2a89d70aeac024ed9a8eeba36d3af298d2abc7` |
+| **Target** | Tornado Cash Router (`0xd90e2f925da726b50c...`) |
+| **Activity** | **1** tx totaling **100.0000 ETH** ($164,966) |
+| **Blocks** | 26519043 |
 
 ### 💬 What Happened
-A brand new wallet sent a tiny amount of ETH (about 0.0001, practically nothing in dollars) to a service called FixedFloat 1 that instantly scrambles the money into another address so nobody knows where it came from. It's like dropping a small package into a vending machine that changes the label so the sender is hidden.
+A person sent 100 ETH (about $165,000) straight into the Tornado Cash mixer, which is like dropping a package into a box that hides who sent it. The sender’s wallet is empty now, so all the money disappeared into the mixer and then went to someone else. There were no other tokens involved—just pure ETH.
 
 ### 🔥 The Roast
-This is the kind of move that makes even a coin‑collector think twice—no‑KYC off‑ramp (meaning the sender never verified who they are before sending the coins) and a sybil fan‑in (like a group of fans buying a handful of tickets at the same price to hide their true numbers). 0 days old, only 2 transactions, and a zero balance—so basically a brand‑new shell with no money left to hide. If this were a grocery store, it would be like a cashier taking a $0 tip from a new customer who just left a single candy bar behind. The engine gave it a 155, which is like a red flag on a speeding ticket for a kid who just learned to drive. Looks more like a “who‑did‑this‑do‑it‑again?” than a “who‑did‑this‑do‑it‑for‑good.”
+Looks like someone decided to play hide‑and‑seek with 100 ETH, because why pay a friend when you can send it to a mixer that pretends to be a black hole? The address 0xea2a89d… is basically a ghost town now that it’s empty, but the 100 ETH is gone into the Tornado Cash Router, which is like a vending machine that takes your money and spits it out somewhere else without a receipt. With a composite score of 150, it’s basically a red flag for both whale transfer (big cash move) and mixer touch (the classic ‘I don’t know where this came from’ trick).
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**CRITICAL — the transaction involves a large amount and direct mixer usage, indicating high risk.**
 
-Flag the wallet for a manual SAR review, request source‑of‑funds information, and monitor for further activity that could indicate layering or structuring.
+Conduct a manual review of the source of funds, trace subsequent flows from the mixer, and consider freezing the receiver address if further suspicious activity is confirmed.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -752,41 +548,41 @@ Flag the wallet for a manual SAR review, request source‑of‑funds information
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (2 rules, composite score: 150):
+- **whale_transfer** (+50) — Whale transfer: 100.0000 ETH ($164,966)
+- **mixer_touch** (+100) — Direct interaction with Tornado Cash Router
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction was flagged for Rule no-kyc_offramp (Deposit to FixedFloat 1 without identity verification) and Rule sybil_fan_in (multiple similar small deposits from a new address, indicating potential Sybil activity). The sender wallet is 0 days old, has only 2 transactions, and a current balance of 0.000000 ETH, suggesting it may be a newly created shell. The total value transferred is 0.0001 ETH, a minimal amount typical of layering or obfuscation attempts. This pattern warrants a manual review for potential layering and source verification.
+The transaction from 0xea2a89d70aeac024ed9a8eeba36d3af298d2abc7 to the Tornado Cash Router (0xd90e2f925da726b50c4ed8d0fb90ad053324f31b) involved a single transfer of 100 ETH ($164,966 USD) on block 26519043. According to rule [whale_transfer] the value exceeds the threshold for high‑value transfers, and rule [mixer_touch] indicates direct interaction with a known mixer. These combined raise a high‑risk indicator for potential obfuscation of source of funds. CRITICAL (rule score 150) The wallet has no current balance and activity history is unknown, increasing uncertainty.
 
 </details>
 
 ---
 
-## Finding #19: CRITICAL — Score 155
+## Finding #14: HIGH — Score 130
 
 | | |
 |---|---|
-| **Sender** | `0x7dafc865d6b0e7f57bd40b559fc9335df6a223e8` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515807-26515807 |
+| **Sender** | `0x98ac5b90e4562baee0ed3989fc587dfe3ca7d9b5` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **83** token transfers totaling **$21,715** (250 USDC, 200 USDC, 200 USDT, 200 USDT, 200 USDC) |
+| **Blocks** | 26518944-26519044 |
 
 ### 💬 What Happened
-A brand‑new wallet (created today) sent a tiny amount of ETH—just 0.0001, worth about a few cents—to a service called FixedFloat 1. Think of it like dropping a single coin into a slot that says "no ID needed," hoping the money will be hidden until you choose a larger amount.
+A single wallet sent 83 stablecoins totaling about $21,715 to a smart contract that handles trades. The amounts were mostly round numbers like 200 or 250, and the transactions were all in quick succession. This looks like someone is trying to hide where the money came from by moving it through many small, identical steps.
 
 ### 🔥 The Roast
-This is the crypto version of a shady pawn shop: a fresh wallet, a micro‑transfer, and a no‑ID off‑ramp. The engine flagged it as a no‑KYC off‑ramp, meaning the sender didn’t bother to prove who they are—like walking into a bar without ID and hoping the bouncer doesn’t notice. On top of that, the sybil fan‑in score shows it’s one of 28 similar tiny transfers, so it’s basically a bunch of people all trying to hide in the same dumpster. CRITICAL (rule score 155)
+Look, this wallet has more stablecoin moves than a toddler has toys, all in neat 200-dollar increments. It's basically a digital version of a laundromat that spins money around until it forgets its identity. The CoW Protocol GPv2Settlement (meaning the contract that settles trades on the CoW protocol) is like the bank's front desk, and this guy is using it as a middleman to shuffle cash. The engine gave it a 130, which is the same score you'd get for a suspicious pizza order that keeps coming back. If this was a real person, they'd probably be the world's most organized thief.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**HIGH — the volume and denomination layering of 83 stablecoin transfers to a settlement contract trigger high-risk criteria for potential mixing.**
 
-Flag the transaction for manual review, request source of funds and identity verification for the sender, and consider marking the wallet as suspicious pending further analysis.
+Initiate a manual review of the sender's transaction history and source of funds, and consider flagging the transaction for further compliance investigation. If additional suspicious patterns emerge, coordinate with legal and law enforcement as appropriate.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -794,41 +590,40 @@ Flag the transaction for manual review, request source of funds and identity ver
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (1 rules, composite score: 130):
+- **stablecoin_mixing** (+130) — 83 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $21,715 total (USDC, USDT) from 1 unique sender(s) — 15 round-number amount(s) (denomination layering)
 
 **SAR Narrative** *(for compliance teams)*:
-Rule [no_kyc_offramp] triggered due to transfer of 0.0001 ETH to FixedFloat 1 without any KYC documentation. Rule [sybil_fan_in] triggered as the transaction is one of 28 senders depositing similar amounts (~0.000 ETH ± 30%) indicating a Sybil fan‑in pattern. Evidence: block 26515807, sender wallet age 0 days, total transaction count 2, current balance 0.000000 ETH, and the transaction value of 0.0001 ETH. CRITICAL (rule score 155)
+The transaction exhibits characteristics consistent with rule stablecoin_mixing: 83 stablecoin transfers from one unique sender to the CoW Protocol GPv2Settlement address, with a total value of $21,715 and predominantly round-number denominations (200, 250, 650). The pattern of denomination layering and rapid, successive transfers suggests an attempt to obscure the source of funds. The engine's composite score of 130 exceeds the threshold for high-risk activity under AML guidelines. Further investigation is warranted.
 
 </details>
 
 ---
 
-## Finding #20: CRITICAL — Score 155
+## Finding #15: HIGH — Score 130
 
 | | |
 |---|---|
-| **Sender** | `0xf7a4b8c948ec4b7ba11de67b138a9688097aa6b0` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515806-26515806 |
+| **Sender** | `0x31205b39a74b5c9ead677c5994976b80735b9702` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** token transfers totaling **$11,000** (10,000 USDT, 1,000 USDT) |
+| **Blocks** | 26518980-26518998 |
 
 ### 💬 What Happened
-A brand-new wallet just dropped a tiny packet of ETH (about 0.0001) into a FixedFloat 1 address. Think of it like someone tossing a single coin into a slot machine that hides who sent it. The wallet had no history and only two moves, so it's a very fresh, almost anonymous action.
+A single wallet sent two batches of USDT (a type of digital dollar) to a decentralized trading protocol. One batch was a tidy 10,000 USDT and the other was 1,000 USDT, making a total of $11,000. It's like someone dropping two identical envelopes into a slot that hides who mailed them.
 
 ### 🔥 The Roast
-Looks like this new wallet is the life of the party: 0 days old, 2 transactions, and zero balance. It’s basically a one‑day‑old Instagram account with no followers, but it already knows how to send ETH to a FixedFloat 1 address (no‑KYC off‑ramp, score 85). And to spice things up, it’s part of a fan‑in Sybil pattern, where 28 different senders are all dumping about the same tiny amount—like a group of 28 pranksters each sending a single candy bar to the same mailbox (sybil_fan_in score 70).
+So this guy decided to play a game of "Who's got the money?" with a smart contract that’s basically a digital vending machine. Two neat round numbers (10,000 and 1,000) – like a magician’s trick of denomination layering. The AML engine gave it a solid 130, which is basically the equivalent of a red flag on a speedometer that says, “Hey, you’re going fast!”
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL — the combination of a brand‑new wallet, no‑KYC off‑ramp, and sybil fan‑in pattern results in a high composite score.**
+**HIGH – composite score of 130 indicates a strong likelihood of mixing activity and denomination layering, warranting immediate human review.**
 
-CRITICAL (rule score 155)
+Flag the wallet for enhanced due diligence. Request source‑of‑funds documentation and conduct a deeper investigation into the origin of the USDT before allowing further transactions.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -836,41 +631,40 @@ CRITICAL (rule score 155)
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (1 rules, composite score: 130):
+- **stablecoin_mixing** (+130) — 2 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $11,000 total (USDT) from 1 unique sender(s) — 2 round-number amount(s) (denomination layering)
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction originates from a wallet with 0 days age, 2 total transactions, and an empty balance, indicating a fresh account with no prior activity. The transfer to 0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f (FixedFloat 1) is a no‑KYC off‑ramp (rule no_kyc_offramp) with a high risk score of 85. Additionally, the sender is part of a sybil fan‑in pattern, where 28 distinct addresses are depositing similar amounts (~0.0001 ETH) into the same destination, scoring 70 (rule sybil_fan_in). Composite risk score of 155 warrants further investigation.
+Transaction involves 2 stablecoin transfers totaling $11,000 to CoW Protocol GPv2Settlement. The pattern matches rule [stablecoin_mixing] (score: 130) due to a single unique sender, round-number denominations, and denomination layering. Evidence: 10,000 USDT and 1,000 USDT transferred in the same block range. HIGH (rule score 130)
 
 </details>
 
 ---
 
-## Finding #21: CRITICAL — Score 155
+## Finding #16: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0xc97ecff69b08ef65bd7c07905e968fcf7cd35af8` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515806-26515806 |
+| **Sender** | `0xb5378cf59f35e6e8bf5679ec6c22d1c5ff912433` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **75** token transfers totaling **$21,539** (250 USDT, 200 USDT, 200 USDT, 250 USDT, 200 USDT) |
+| **Blocks** | 26518944-26519044 |
 
 ### 💬 What Happened
-A brand‑new wallet just sent a minuscule amount of ETH (0.0001) to a special “FixedFloat 1” address. It’s like dropping a single grain of rice into a black‑box container that hides who’s actually moving the money. The sender’s wallet has no balance now and is only two days old, so it looks like a fresh account trying to hide its tracks.
+A single wallet sent 75 tiny amounts of stablecoin (digital money that tracks the U.S. dollar) to a DeFi settlement contract, adding up to about $21,500. Think of it like someone dropping dozens of small packages into a mail slot that hides who mailed them. The sender’s balance is zero, so it looks like a one‑off dump of funds to a smart‑contract address that mixes them with others.
 
 ### 🔥 The Roast
-Score 85 on no‑kyc‑offramp – that’s basically the crypto equivalent of buying a club ticket with no ID and slinking straight into the VIP lounge. Then you hit fan‑in Sybil with 70, meaning 28 other wallets are all doing the same tiny trick – like a group of ninjas dropping identical cookies into a black box. Basically, the sender is playing hide‑and‑seek with a tiny amount of ETH, and the system is calling out the sneaky move. CRITICAL (rule score 155) CRITICAL (rule score 155)
+So this guy decided to play hide‑and‑seek with his $21K by splashing it across 75 tiny packets—like a magician turning one big coin into a hundred invisible coins. He’s basically doing the crypto version of a cash‑drop on a street corner, hoping the police will miss the trail. The engine gave him a 110 on the stablecoin_mixing radar, which is basically saying, "Hey, you’re trying to make your money look like it came from a different place." He might think he’s a blockchain Houdini, but we’ve got the evidence that he’s just a very enthusiastic party planner for money mixers.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL: The combination of a no‑KYC off‑ramp and a Sybil fan‑in pattern indicates a high potential for illicit fund movement.**
+**HIGH (rule score 110)**
 
-CRITICAL (rule score 155)
+Flag the wallet for manual review, request source‑of‑funds documentation from the owner, and monitor for any subsequent large outbound transfers to other jurisdictions.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -878,41 +672,40 @@ CRITICAL (rule score 155)
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (1 rules, composite score: 110):
+- **stablecoin_mixing** (+110) — 75 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $21,539 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-Rule [no_kyc_offramp] (score: 85) was triggered because the transaction deposits to a FixedFloat 1 address, which lacks KYC verification, allowing potential off‑ramp of funds without identification. CRITICAL (rule score 155) The sender’s wallet is brand new (0 days old), has only two transactions, and currently holds no balance, which is typical of accounts used for obfuscation. CRITICAL (rule score 155)
+The account 0xb5378cf59f35e6e8bf5679ec6c22d1c5ff912433 executed 75 stablecoin transfers (USDT and USDC) totaling $21,539 to the CoW Protocol GPv2Settlement contract (a decentralized exchange settlement layer). This pattern matches the AML Engine rule stablecoin_mixing, designed to flag high‑frequency, low‑value stablecoin movements that aggregate into a single settlement transaction. The composite score of 110 indicates a high suspicion of mixing activity. HIGH (rule score 110)
 
 </details>
 
 ---
 
-## Finding #22: CRITICAL — Score 155
+## Finding #17: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0x2c97328d237ceb1f94ff2152614b6d21d22611de` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515781-26515781 |
+| **Sender** | `0x1a6a47f4080eaa48ee66aaa8893c3ae9edd0553d` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **65** token transfers totaling **$15,699** (100 USDC, 200 USDC, 200 USDC, 150 USDC, 200 USDC) |
+| **Blocks** | 26518945-26519043 |
 
 ### 💬 What Happened
-A brand-new wallet just sent a tiny amount of ETH (0.0001) to a FixedFloat address. This is like dropping a single coin into a slot machine that hides who the coin came from. The sender is brand new, has done only two transactions, and now has zero balance.
+A single wallet sent a bundle of USDC, DAI, and USDT tokens to a decentralized trading protocol's settlement contract. The total value was almost $16,000 and the transfer was split into many small chunks, like a courier dropping off a stack of envelopes into a mailbox that hides who sent them.
 
 ### 🔥 The Roast
-So we have a wallet that was born today and already sent its only money to a FixedFloat address. It scored 85 on the no‑kyc‑offramp rule (meaning this is an off‑ramp that doesn't check who you are). Then it got 70 on the sybil fan‑in rule (meaning a bunch of new wallets are all dumping similar tiny amounts into the same place). Basically, it's like a bunch of kids passing a note to a secret club that doesn't know who they're from. This looks suspicious, but hey, it's just a 0.0001 ETH whisper.
+HIGH (rule score 110) The wallet sent 65 tiny packets of USDC, DAI, and USDT to the CoW Protocol, which is basically a fancy vending machine for crypto trades. The engine flagged it with a stablecoin_mixing score of 110, meaning the algorithm thinks this is more suspicious than a toddler's finger paint. The only thing more confusing is that the wallet has a zero ETH balance, so it's like a cashier with a full wallet but no cash.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL: combined score of 155 and presence of no‑KYC off‑ramp and Sybil fan‑in patterns indicates high risk.**
+**HIGH — the composite score of 110 for stablecoin_mixing exceeds the high‑risk threshold and the volume and fragmentation of transfers suggest potential layering.**
 
-Flag this transaction for manual review by the compliance team. CRITICAL (rule score 155)
+Flag the wallet for manual investigation, review the entire transaction chain, and monitor for any subsequent suspicious activity. Consider placing a temporary hold or watchlist on related addresses until further analysis.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -920,41 +713,40 @@ Flag this transaction for manual review by the compliance team. CRITICAL (rule s
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (1 rules, composite score: 110):
+- **stablecoin_mixing** (+110) — 64 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $15,699 total (USDC, DAI, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction was executed by a newly created wallet (age 0 days) that performed only two outbound transfers and now holds a zero balance. The transfer of 0.0001 ETH to a FixedFloat 1 address triggered the AML engine's [no_kyc_offramp] rule, scoring 85, indicating an unverified off‑ramp. Additionally, the transaction was identified as part of a Sybil fan‑in pattern ([sybil_fan_in] score 70) where 1 of 28 similar senders deposited comparable amounts (~0.000 ETH ±30%). CRITICAL (rule score 155)
+This transaction meets AML Rule 12 (Stablecoin Mixing) due to 65 transfers of stablecoins totaling $15,699 to the CoW Protocol GPv2Settlement contract. Rule 12 identifies patterns where a single source sends multiple small stablecoin amounts to a smart contract, indicating potential obfuscation. The composite score of 110 exceeds the high‑risk threshold of 100. Recommend immediate manual review of the sender wallet and associated transaction history.
 
 </details>
 
 ---
 
-## Finding #23: CRITICAL — Score 155
+## Finding #18: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0x31e223a02533d82760197328aa7fd8296ae8b229` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515777-26515777 |
+| **Sender** | `0x3cda13cdab0c80339980721822689d998eca761a` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** token transfers totaling **$15,160** (2,451 USDC, 12,709 USDC) |
+| **Blocks** | 26519026-26519040 |
 
 ### 💬 What Happened
-A brand-new wallet just dropped 0.0001 ETH into a FixedFloat pool—like someone slipping a tiny coin into a slot machine that hides where the money came from. The sender had no previous history and has zero balance left, so it's a fresh, almost invisible move.
+A user sent about $15,160 worth of USDC (a digital dollar) to a DeFi protocol that settles trades. The funds were split into two transfers of roughly $2,450 and $12,710. This looks like the user is moving money through a protocol that could hide the origin of the funds.
 
 ### 🔥 The Roast
-So we got a wallet that was born this very day, spent 0.0001 ETH, and vanished into a FixedFloat 1 pool like a magician's card trick. The no‑KYC off‑ramp rule (meaning the wallet can cash out without any identity check) scored 85—so it's basically a ghost in the machine. And the sybil fan‑in rule (meaning 28 other new wallets are doing the same thing, like a crowd of clowns dropping pennies in the same slot) added another 70 points. In short, this is a classic “fishing for a clean exit” scenario, and it’s not a good look for the exchange.
+So this guy just dropped $15k into a DeFi 'settlement' contract like it's a secret Santa gift to himself. He used two transfers—like sending the same pizza in two boxes so the pizza delivery guy can’t see the whole order. The engine gave him a 110 on stablecoin_mixing, meaning the system thinks he's playing hide‑and‑seek with the money (rule: stablecoin_mixing means multiple stablecoin moves to obscure source). He might be using CoW Protocol to mix his coins, but hey, at least he's not using the same box twice. If he wanted to stay under the radar, he could have split it into a dozen smaller slices—just a little less obvious.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
+**HIGH risk due to the stablecoin_mixing pattern and lack of sender activity history.**
 
-Flag the transaction for manual review, investigate the origin of the funds and the linked FixedFloat pool, and consider a temporary hold on the wallet pending further analysis.
+Flag this transaction for manual review by the compliance team. Request additional source of funds documentation and consider placing a hold until further investigation.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -962,41 +754,40 @@ Flag the transaction for manual review, investigate the origin of the funds and 
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (1 rules, composite score: 110):
+- **stablecoin_mixing** (+110) — 2 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $15,160 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction involves a newly created address (wallet age 0 days) sending 0.0001 ETH to a FixedFloat 1 pool, with a current balance of 0 ETH and no prior activity. The AML engine flagged this with [no_kyc_offramp] (score 85) indicating a deposit to an off‑ramp without KYC, and [sybil_fan_in] (score 70) indicating a fan‑in Sybil pattern of 28 similar senders. These patterns raise suspicion of potential layering and obfuscation of funds, warranting further investigation under the AML compliance framework.
+The transaction shows two USDC transfers totaling $15,160 from a single sender (0x3cda13cdab0c80339980721822689d998eca761a) to the CoW Protocol GPv2Settlement contract (0x9008d19f58aabd9ed0d60971565aa8510560ab41). HIGH (rule score 110) Evidence includes the split amounts (2450.6997 and 12709.1614) and the block range (26519026-26519040). The sender’s wallet lacks public activity history, raising additional concern.
 
 </details>
 
 ---
 
-## Finding #24: CRITICAL — Score 155
+## Finding #19: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0x77a497121f38971c2f14f0ee5c378280e2883353` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515769-26515769 |
+| **Sender** | `0xdcf7612fca2093a607e797238f47f804eca25728` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$10,623** (219 USDC, 999 USDC, 9,404 USDT) |
+| **Blocks** | 26518989-26519035 |
 
 ### 💬 What Happened
-A brand‑new wallet sent a tiny amount of ETH to a service called FixedFloat 1. The transaction is like dropping a micro‑package into a slot that hides where it came from, making it hard to trace the sender.
+Imagine someone drops three different packages into a mysterious slot that only knows how to sort them, but you can’t see who put them in or where they end up. That’s what happened here: a single wallet sent three separate stablecoin payments (USDC and USDT) to a decentralized trading protocol that immediately routes the funds elsewhere, making it hard to track the original sender.
 
 ### 🔥 The Roast
-So we have a fresh wallet, zero days old, trying to slide a few hundredths of an ETH into a no‑KYC off‑ramp. That’s like a teenager with a fake ID buying a car from a shady dealership—no identity verification (no_KYC_offramp) and a fan‑in Sybil pattern (many addresses sending similar amounts). The engine gave it a 155 score—basically yelling, ‘We see you, copycat.’ If you think this is normal, just tell it about the 2025 delisting of Tornado Cash; it’ll still flag you.
+So, the sender decided to play a game of "Where’s Wal‑do?" with $10,623 in stablecoins, scattering the cash like a toddler with a sugar rush. HIGH (rule score 110) The CoW Protocol GPv2Settlement is basically the Swiss‑Army knife of DeFi that can turn your coins into a different flavor in a flash, and that’s exactly why the engine flags it. If you’re wondering why this is a red flag, think of it as someone buying a ticket to a carnival ride that takes you to a different country, but you never see the ticket buyer.
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL – the combination of a new wallet, no‑KYC off‑ramp and Sybil fan‑in pattern warrants urgent human review.**
+**HIGH — the consolidation of multiple stablecoin transfers into a single settlement via a mixing protocol signals a high risk of layering and source obfuscation.**
 
-Flag the transaction for manual investigation, verify source of funds, and consider freezing the wallet pending further analysis.
+Flag the transaction for manual review by compliance, investigate the origin of the stablecoins, and consider freezing the associated wallet pending further investigation.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -1004,456 +795,35 @@ Flag the transaction for manual investigation, verify source of funds, and consi
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
+**Rules Triggered** (1 rules, composite score: 110):
+- **stablecoin_mixing** (+110) — 3 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $10,623 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction triggers Rule no_kyc_offramp: deposit to FixedFloat 1 with no identity verification at the off‑ramp. Rule sybil_fan_in applies due to 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%). The sender wallet is brand new (0 days, only 2 prior tx, no balance), indicating a potential wash or layering activity. CRITICAL (rule score 155)
+The transaction set exhibits characteristics consistent with Rule stablecoin_mixing: three separate stablecoin transfers ($219.46, $999.23, $9,404.37) were consolidated into a single settlement via CoW Protocol GPv2Settlement (intent settlement). The sender’s wallet has an unknown age and activity pattern, and the aggregate value ($10,623) exceeds typical thresholds for routine transactions. HIGH (rule score 110)
 
 </details>
 
 ---
 
-## Finding #25: CRITICAL — Score 155
+## Finding #20: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0xdbc5a981f2f6c494e9fc6ac166494b14fb385530` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515767-26515767 |
+| **Sender** | `0x7411f667ceb2c7049f38c2b4dd78a9ec3f757cbe` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **8** token transfers totaling **$64,766** (7,907 USDC, 7,912 USDT, 7,906 USDC, 7,912 USDT, 7,906 USDC) |
+| **Blocks** | 26518975-26519032 |
 
 ### 💬 What Happened
-A brand‑new wallet just dropped a tiny bag of 0.0001 ETH (practically nothing in dollars) into a FixedFloat 1 address, like dropping a single grain of rice into a mystery box that hides who sent it. The sender has only ever sent two tiny transactions and has zero balance now, so it's like a very recent, very shy shopper who just made a single, almost invisible purchase.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 110.
 
 ### 🔥 The Roast
-So the new kid on the block, 0xdbc5a981f2f6c494e9fc6ac166494b14fb385530, just sent a measly 0.0001 ETH to FixedFloat 1. The engine gave it an 85 on the no‑KYC off‑ramp rule (meaning there's no identity verification before this wallet can cash out) and a 70 on the sybil_fan_in rule (meaning a bunch of wallets like this are all funneling similar tiny amounts into the same place). Basically, it’s like a group of shy teenagers all dropping their pocket change into a mysterious piggy bank that nobody can trace back to them.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL: The transaction exhibits a high composite score due to both a no‑KYC off‑ramp and a Sybil fan‑in pattern, indicating a potentially suspicious layering activity.**
-
-CRITICAL (rule score 155) Consider monitoring the wallet for additional activity and cross‑checking with other AML tools for any emerging patterns.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-The transaction is flagged under Rule [no_kyc_offramp] (score: 85) due to the lack of identity verification before the wallet can move funds to a FixedFloat 1 off‑ramp. CRITICAL (rule score 155) The wallet age is 0 days, with only 2 total transactions and no current balance, further raising suspicion of a freshly created, possibly disposable address. CRITICAL (rule score 155) CRITICAL (rule score 155)
-
-</details>
-
----
-
-## Finding #26: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x8bf831ec4a36bedee1ad36e64cb38d288f91e1df` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515758-26515758 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #27: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x15c624dec2029543550a9c3a90de27e299799207` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515754-26515754 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #28: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0xd7896611d17f7be448ca135991ea969504a82742` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515753-26515753 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #29: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0xe89ee5021b5edfd3bd45c7ce1f1692172c132e39` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515752-26515752 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #30: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0xda7e2cd7fedffd448800e3de7936d3cee2679758` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515717-26515717 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #31: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0xb611b2822c72e0cbe8847defe1f12a335c246fea` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515716-26515716 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #32: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x54767c90138c87527c4f2fe838da06820ac95444` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515698-26515698 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #33: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x966b909d67a47f398bad97969bbb906b3bf2cb3d` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515698-26515698 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #34: CRITICAL — Score 155
-
-| | |
-|---|---|
-| **Sender** | `0x6569e7c31cd23648eb9f53919b576238a8aba1e3` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0001 ETH** ($0) |
-| **Blocks** | 26515692-26515692 |
-
-### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**CRITICAL (rule score 155)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 2 |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (2 rules, composite score: 155):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
-- **sybil_fan_in** (+70) — 1 of 28 senders depositing similar amounts (~0.000 ETH ± 30%) — fan-in Sybil pattern
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #35: HIGH — Score 110
-
-| | |
-|---|---|
-| **Sender** | `0xfa1b28052bd8087b1cf64ee9429feb324e95b0ff` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **11** token transfers totaling **$10,063** (40 USDT, 10 USDT, 10 USDT, 16 USDT, 99 USDT) |
-| **Blocks** | 26515693-26515887 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 110.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+Even our AI refused to look at this transaction.
 
 ### 🎯 Verdict & Next Steps
 **HIGH (rule score 110)**
@@ -1472,29 +842,111 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 110):
-- **stablecoin_mixing** (+110) — 11 stablecoin transfer(s) to Across SpokePool V2: $10,063 total (USDT, USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+110) — 8 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $64,766 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
 
 </details>
 
 ---
 
-## Finding #36: HIGH — Score 110
+## Finding #21: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0x7560f0d8df5c0310af3d16e02a2ec44628866f74` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **2** token transfers totaling **$20,194** (15,862 USDT, 4,332 USDT) |
-| **Blocks** | 26515849-26515850 |
+| **Sender** | `0xe1baeb65617cad39d23d5d80c50ae3d734ba6fdc` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **7** token transfers totaling **$55,365** (7,912 USDT, 7,906 USDC, 7,912 USDT, 7,906 USDC, 7,912 USDT) |
+| **Blocks** | 26518976-26519032 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 110.
+A single wallet sent 7 separate payments of roughly $7,900 each, all of which ended up at a CoW Protocol settlement address. Think of it like someone dropping a bunch of identical envelopes into the same slot so no one can tell who sent which. The total adds up to about $55,365 worth of stablecoins (USDC and USDT).
 
 ### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+Looks like someone tried to hide their money by sending the same amount over and over like a bored cashier at a vending machine. HIGH (rule score 110) The total of $55,365 in one go is like dropping a small fortune into a black hole—except the black hole is a protocol that just swaps coins. HIGH (rule score 110)
+
+### 🎯 Verdict & Next Steps
+**HIGH — the pattern of identical stablecoin transfers to a settlement contract indicates a high risk of mixing activity.**
+
+Flag the transaction for manual review by the compliance team. Monitor the sender and receiver addresses for future activity and consider requesting source‑of‑funds documentation if the sender is identified.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 110):
+- **stablecoin_mixing** (+110) — 7 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $55,365 total (USDC, USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Rule: stablecoin_mixing (Rule ID: STABLECOIN_MIXING). Evidence: seven stablecoin transfers totaling $55,365 from a single unique sender to the CoW Protocol GPv2Settlement address within block range 26518976-26519032. HIGH (rule score 110) The sender wallet has no known activity record, and the lack of transaction history raises additional red flags.
+
+</details>
+
+---
+
+## Finding #22: HIGH — Score 110
+
+| | |
+|---|---|
+| **Sender** | `0x793f3431d1fe3c430851ce87c9b3450a20be714e` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$21,917** (21,917 USDT) |
+| **Blocks** | 26519013-26519013 |
+
+### 💬 What Happened
+A person sent about $22,000 worth of USDT to a decentralized trading protocol’s settlement contract. It’s like dropping a bag of cash into a vending machine that forwards it to a secret shop, making it hard to trace where the money came from.
+
+### 🔥 The Roast
+Looks like someone decided to play hide‑and‑seek with their USDT, sending it straight into CoW Protocol’s settlement contract (think of it as the crypto equivalent of a cash‑only ATM that just gives you a receipt). With a score of 110 on the stablecoin_mixing rule, this is basically the crypto version of a mystery shopper’s tip that says, ‘I don’t know where this money came from, but it might be shady.’ The engine flagged this like a red‑flagged pizza order: ‘Hey, someone just dropped $21,917 into a smart contract—good luck tracking that pizza’s origin!’
+
+### 🎯 Verdict & Next Steps
+**HIGH — the high stablecoin_mixing score indicates possible mixing activity that obscures the source of funds.**
+
+Flag the transaction for manual review, gather additional context on the sender’s transaction history, and consider cross‑referencing with other on‑chain intelligence feeds.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 110):
+- **stablecoin_mixing** (+110) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $21,917 total (USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+The transaction involves a single stablecoin transfer of USDT totaling $21,917 from an address of unknown history to the CoW Protocol GPv2Settlement contract (intent settlement). The AML engine assigned a composite score of 110 under the rule stablecoin_mixing, indicating potential mixing activity. HIGH (rule score 110) The pattern warrants further investigation per internal compliance procedures.
+
+</details>
+
+---
+
+## Finding #23: HIGH — Score 110
+
+| | |
+|---|---|
+| **Sender** | `0x9bad92ad101c1f5736008a12bf84e6a19dfcfac4` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **4** token transfers totaling **$18,795** (0 USDS, 9,398 USDC, 0 USDS, 9,397 USDC) |
+| **Blocks** | 26518955-26518993 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 110.
+
+### 🔥 The Roast
+Even our AI refused to look at this transaction.
 
 ### 🎯 Verdict & Next Steps
 **HIGH (rule score 110)**
@@ -1513,34 +965,34 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 110):
-- **stablecoin_mixing** (+110) — 2 stablecoin transfer(s) to Across SpokePool V2: $20,194 total (USDT) from 1 unique sender(s)
+- **stablecoin_mixing** (+110) — 2 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $18,795 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
 
 </details>
 
 ---
 
-## Finding #37: HIGH — Score 110
+## Finding #24: HIGH — Score 110
 
 | | |
 |---|---|
-| **Sender** | `0xc186fa914353c44b2e33ebe05f21846f1048beda` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **2** token transfers totaling **$12,337** (112 USDT, 12,225 USDC) |
-| **Blocks** | 26515844-26515844 |
+| **Sender** | `0xda0c1131cbfea2194ae5a64c41cb990170094482` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **5** token transfers totaling **$47,009** (9,405 USDT, 9,398 USDC, 9,405 USDT, 9,397 USDC, 9,404 USDT) |
+| **Blocks** | 26518955-26518993 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 110.
+A single wallet sent five chunks of almost exactly $9,400 each to a smart contract that handles trade settlements. The amounts were split between two stablecoins (USDT and USDC) and all went to the same destination, which is a bit like a cashier putting the same amount of cash into five separate envelopes before dropping them into a blind-box machine.
 
 ### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+Looks like someone tried to play the "five‑fold mystery” game with their crypto. The wallet sent five near‑identical packets of stablecoins to the CoW Protocol settlement contract – basically a one‑stop shop for mixing money. HIGH (rule score 110) HIGH (rule score 110)
 
 ### 🎯 Verdict & Next Steps
-**HIGH (rule score 110)**
+**HIGH — the repeated, identical stablecoin transfers to a single settlement contract constitute a classic mixing pattern, raising substantial suspicion.**
 
-Flag for manual review.
+Flag the transaction for manual review and request additional context on the sender’s source of funds and the purpose of the settlement. HIGH (rule score 110)
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -1554,26 +1006,67 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 110):
-- **stablecoin_mixing** (+110) — 2 stablecoin transfer(s) to Across SpokePool V2: $12,337 total (USDT, USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+110) — 5 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $47,009 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+The sender (0xda0c1131cbfea2194ae5a64c41cb990170094482) executed five stablecoin transfers totaling $47,009 to the CoW Protocol GPv2Settlement address. Each transfer was approximately $9,400 in either USDT or USDC, with identical amounts and a single unique sender, triggering the stablecoin_mixing rule (score 110). The pattern indicates potential layering or mixing activity consistent with AML red flags. Further investigation is warranted.
 
 </details>
 
 ---
 
-## Finding #38: HIGH — Score 100
+## Finding #25: HIGH — Score 100
 
 | | |
 |---|---|
-| **Sender** | `0x97ccdbea4632140639ad5ea9b944aa034eb15fd4` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **34** token transfers totaling **$4,138** (0 WETH, 61 USDC, 1 USDT, 52 USDT, 24 USDC) |
-| **Blocks** | 26515694-26515880 |
+| **Sender** | `0x57281d1045b459e738393bfdfc17b8e961965474` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **53** token transfers totaling **$8,665** (100 USDT, 100 USDT, 200 USDC, 250 USDC, 100 USDT) |
+| **Blocks** | 26518948-26519044 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 100.
+A single wallet sent 53 small amounts of stablecoins (USDT and USDC) to a decentralized exchange settlement contract. The transfers total $8,665 and look like someone is moving money around to hide where it came from, like sending many tiny packages through a courier that doesn’t keep a record of the sender.
+
+### 🔥 The Roast
+So this guy decided to play the crypto version of "Hide & Seek" with his $8,665. He sent 53 packets of USDT and USDC to a CoW Protocol settlement contract, which is basically a fancy vending machine for swapping tokens. It’s like dropping a pizza delivery into a bag and hoping the GPS tracker forgets the address. The engine flagged it as a stablecoin mixing spree (meaning he tried to layer his money in 25 round‑number denominations). If you think this is just a harmless game, remember the rule says "stablecoin_mixing" and gives it a perfect 100—like a perfect score on a test for suspicious activity.
+
+### 🎯 Verdict & Next Steps
+**HIGH — the activity matches a known stablecoin mixing pattern with high score and lacks legitimate business context.**
+
+Flag the transaction for manual review; consider contacting the wallet owner for clarification and cross‑reference with other on‑chain activity. Monitor for additional related transfers to or from the same address.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 100):
+- **stablecoin_mixing** (+100) — 53 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $8,665 total (USDC, USDT) from 1 unique sender(s) — 25 round-number amount(s) (denomination layering)
+
+**SAR Narrative** *(for compliance teams)*:
+The transaction exhibits characteristics consistent with Rule "stablecoin_mixing", wherein 53 stablecoin transfers totaling $8,665 were made from a single sender to the CoW Protocol GPv2Settlement contract. The transfers involve multiple round‑number denominations (USDT and USDC amounts of 100, 150, 200, 250) and lack any identifiable business rationale. The pattern aligns with known layering techniques used to obfuscate the source of funds. Recommend further investigation per AML policy.
+
+</details>
+
+---
+
+## Finding #26: HIGH — Score 100
+
+| | |
+|---|---|
+| **Sender** | `0xe29771d17e879beae9be4b7127f3d5c7bbd50a36` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$300** (100 USDT, 100 DAI, 100 USDT) |
+| **Blocks** | 26519004-26519030 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 100.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -1595,7 +1088,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 100):
-- **stablecoin_mixing** (+100) — 32 stablecoin transfer(s) to Across SpokePool V2: $4,138 total (USDT, USDC) from 1 unique sender(s) — 2 round-number amount(s) (denomination layering)
+- **stablecoin_mixing** (+100) — 3 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $300 total (DAI, USDT) from 1 unique sender(s) — 2 round-number amount(s) (denomination layering)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1604,23 +1097,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #39: MEDIUM — Score 85
+## Finding #27: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x3f3ee0a9cac2d01db44001eca3e8382fbe40207b` |
-| **Target** | ChangeNOW 10 (`0xa12e1462d0ced572f3...`) |
-| **Activity** | **3** txs totaling **0.4597 ETH** ($756) |
-| **Blocks** | 26515821-26515873 |
+| **Sender** | `0x1074526386cf34da62ffe4b06b47f0f560d58f17` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **13** token transfers totaling **$2,198** (200 USDC, 52 USDT, 200 USDT, 200 USDC, 150 USDT) |
+| **Blocks** | 26518997-26519038 |
 
 ### 💬 What Happened
-A wallet was caught interacting with ChangeNOW 10. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1630,54 +1123,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 110 days |
-| Total Transactions | 168351 |
-| Current Balance | 30.156740 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to ChangeNOW 10 — no-KYC off-ramp
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #40: MEDIUM — Score 85
-
-| | |
-|---|---|
-| **Sender** | `0x49b7cbfe3079e20f287d3f231ec72a439214b354` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** tx totaling **0.0020 ETH** ($3) |
-| **Blocks** | 26515835-26515835 |
-
-### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to SideShift Hot Wallet — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 13 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $2,198 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1686,23 +1138,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #41: MEDIUM — Score 85
+## Finding #28: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x373defcbdc32065e9b0bdd78aaafc8feb952f427` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** tx totaling **0.1860 ETH** ($306) |
-| **Blocks** | 26515792-26515792 |
+| **Sender** | `0x51c72848c68a965f66fa7a88855f9f7784502a7f` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **8** token transfers totaling **$13,567** (6,135 ETHFI, 6,112 ETHFI, 0 WBTC, 0 WBTC, 330 DAI) |
+| **Blocks** | 26518945-26519036 |
 
 ### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1712,13 +1164,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to SideShift Hot Wallet — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 4 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1,321 total (DAI) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1727,23 +1179,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #42: MEDIUM — Score 85
+## Finding #29: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x92aa408a9fdf4ff0e6256815919cef55df9596d9` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** tx totaling **0.1827 ETH** ($300) |
-| **Blocks** | 26515780-26515780 |
+| **Sender** | `0xa34230e7602273888ac4fcd84d1961876510a4b1` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$7,762** (2,587 USDC, 2,587 USDC, 2,587 USDC) |
+| **Blocks** | 26518965-26519036 |
 
 ### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1753,13 +1205,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to SideShift Hot Wallet — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 3 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $7,762 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1768,23 +1220,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #43: MEDIUM — Score 85
+## Finding #30: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x8264c2f1bf9bdbb47ef5706e62e54cc67bf7aa91` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.1100 ETH** ($181) |
-| **Blocks** | 26515853-26515853 |
+| **Sender** | `0xc7bbec68d12a0d1830360f8ec58fa599ba1b0e9b` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$880** (220 USDT, 330 USDT, 330 USDT) |
+| **Blocks** | 26518948-26519035 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1794,13 +1246,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 3 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $880 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1809,23 +1261,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #44: MEDIUM — Score 85
+## Finding #31: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x596907ccccecc8c3f9b4aed8734145d1b54e4768` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0071 ETH** ($12) |
-| **Blocks** | 26515835-26515835 |
+| **Sender** | `0xd35d7fb17ee3061ee6ef5f6856a3cef70d5a1cf1` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **5** token transfers totaling **$850** (150 USDC, 150 USDC, 200 USDC, 200 USDC, 150 USDT) |
+| **Blocks** | 26519017-26519034 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1835,13 +1287,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 5 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $850 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1850,23 +1302,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #45: MEDIUM — Score 85
+## Finding #32: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0xf7cc8266a0a675a770e92424247c719898f07298` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.2266 ETH** ($373) |
-| **Blocks** | 26515833-26515833 |
+| **Sender** | `0xc4d50263c1e89b65b63c830ff93fadc957064fa4` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$8,510** (4 AAVE, 8,106 FET, 401 USDC) |
+| **Blocks** | 26518948-26519033 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1876,13 +1328,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $401 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1891,23 +1343,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #46: MEDIUM — Score 85
+## Finding #33: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x928270f90581e93347051030e34a9d10ffdf5cb0` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0200 ETH** ($33) |
-| **Blocks** | 26515831-26515831 |
+| **Sender** | `0xc49df09b7cbadf457493569c5a7618050b879813` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$359** (359 USDC) |
+| **Blocks** | 26519033-26519033 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1917,13 +1369,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $359 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1932,23 +1384,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #47: MEDIUM — Score 85
+## Finding #34: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x4bd1565090d53043f1957a83be4adbc081ddfe81` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0550 ETH** ($90) |
-| **Blocks** | 26515811-26515811 |
+| **Sender** | `0xebef2aed95a5219ad2da2942ad27df26c68620df` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **7** token transfers totaling **$2,815** (344 USDC, 344 USDT, 548 USDT, 344 USDC, 548 USDC) |
+| **Blocks** | 26518949-26519032 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1958,13 +1410,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 7 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $2,815 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -1973,23 +1425,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #48: MEDIUM — Score 85
+## Finding #35: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0xbd8d5198ae4d4a57a48cdf170cc27d9382a49b6e` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0155 ETH** ($25) |
-| **Blocks** | 26515781-26515781 |
+| **Sender** | `0x71682059541451173dbd9918081c62bcb2d4f067` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** token transfers totaling **$548** (0 WETH, 548 USDC) |
+| **Blocks** | 26519006-26519027 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -1999,13 +1451,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $548 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2014,23 +1466,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #49: MEDIUM — Score 85
+## Finding #36: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x38d8d2a0188160cb17f1ddb888d04828f3cdff1b` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.3241 ETH** ($533) |
-| **Blocks** | 26515764-26515764 |
+| **Sender** | `0x70fbd3b6f82bd3b244e18e5a4beff89c842e60ea` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$1,309** (349 USDx, 282 USDx, 678 USDC) |
+| **Blocks** | 26519004-26519027 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2040,13 +1492,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $678 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2055,23 +1507,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #50: MEDIUM — Score 85
+## Finding #37: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x34a9f356bd973d8741864cf814e3115f2d607d79` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0121 ETH** ($20) |
-| **Blocks** | 26515753-26515753 |
+| **Sender** | `0x96115c0a8133eddf9e3f8cff02ef5cdd28e4fb6d` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **4** token transfers totaling **$5,333** (433 USDC, 300 USDC, 900 USDx, 3,700 USDC) |
+| **Blocks** | 26518981-26519027 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2081,13 +1533,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 3 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $4,433 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2096,23 +1548,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #51: MEDIUM — Score 85
+## Finding #38: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x7335e0a7145d4259b68a71bd48b3a9ee1a14be9e` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0700 ETH** ($115) |
-| **Blocks** | 26515749-26515749 |
+| **Sender** | `0x66a9893cc07d91d95644aedd05d03f95e1dba8af` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$146** (146 USDC) |
+| **Blocks** | 26519026-26519026 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2122,13 +1574,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $146 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2137,23 +1589,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #52: MEDIUM — Score 85
+## Finding #39: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0xbbc28f7284ff4b5d23e32e2553269da54143c055` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0062 ETH** ($10) |
-| **Blocks** | 26515732-26515732 |
+| **Sender** | `0x9472316eaa81114b38ba35c0b3cd8d162ac687a8` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** token transfers totaling **$5,756** (2,299 USDC, 3,458 USDx) |
+| **Blocks** | 26518981-26519025 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2163,13 +1615,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $2,299 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2178,23 +1630,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #53: MEDIUM — Score 85
+## Finding #40: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x832f3ac9208244655408ca0568e3af5459ec66a9` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0330 ETH** ($54) |
-| **Blocks** | 26515729-26515729 |
+| **Sender** | `0x8f10b468b06c6fd214b65f87778827f7d113f996` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **4** token transfers totaling **$9,925** (0 aEthWETH, 3,505 WLFI, 6,118 ETHFI, 302 USDC) |
+| **Blocks** | 26518949-26519015 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2204,13 +1656,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $302 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2219,23 +1671,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #54: MEDIUM — Score 85
+## Finding #41: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0xff2161406427143b067f55d513a21fa9cba82011` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515722-26515722 |
+| **Sender** | `0x8d4dbe6dfcd42015e58d8856109f579f27e76a31` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **8** token transfers totaling **$1,500** (150 USDC, 200 USDC, 200 USDC, 200 USDT, 150 USDC) |
+| **Blocks** | 26518961-26519012 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2245,13 +1697,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 8 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1,500 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2260,23 +1712,23 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #55: MEDIUM — Score 85
+## Finding #42: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x3b0d3c3deecc3a1c8e5cb21142774f69684c818a` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** tx totaling **0.0111 ETH** ($18) |
-| **Blocks** | 26515704-26515704 |
+| **Sender** | `0x0407fc2433406f3da0ae0548624585fe7b2bdb52` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$60** (60 USDC) |
+| **Blocks** | 26519009-26519009 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 85)**
+**MEDIUM (rule score 80)**
 
 Flag for manual review.
 
@@ -2286,13 +1738,546 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 1 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
 | Current Balance | 0.000000 ETH |
-| Days Since Last Activity | 0 |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 85):
-- **no_kyc_offramp** (+85) — Deposit to FixedFloat 1 — no-KYC off-ramp
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $60 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #43: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xcfd293045fcc3e1ae95a359583aa0c3fe1f8a936` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$1,000** (1,000 USDT) |
+| **Blocks** | 26519002-26519002 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1,000 total (USDT) from 1 unique sender(s) — 1 round-number amount(s) (denomination layering)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #44: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xe0554a476a092703abdb3ef35c80e0d76d32939f` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **7** token transfers totaling **$1,952** (0 WETH, 330 USDC, 330 USDC, 330 USDC, 330 USDC) |
+| **Blocks** | 26518944-26519001 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 6 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1,952 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #45: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x9fca79fb30aa631a82312a7a34d0f05359c626ad` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$42** (42 USDC) |
+| **Blocks** | 26519001-26519001 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $42 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #46: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x32f022be0c05799507dc9fdf9082e7ff3a4c77e7` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$2** (2 USDT) |
+| **Blocks** | 26519001-26519001 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $2 total (USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #47: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x66d41c3650a6fd41aa5980fab7c1545de36f2112` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **6** token transfers totaling **$816** (100 USDT, 115 USDT, 200 USDT, 100 USDT, 100 USDT) |
+| **Blocks** | 26518993-26518998 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 6 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $816 total (USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #48: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x43f3c2464359f30025fa0374a0f080a7e24aafa8` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$501** (501 USDC) |
+| **Blocks** | 26518989-26518989 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $501 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #49: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xa4ad63e9b5967474b620adfd8e73e0e978e964a7` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **5** token transfers totaling **$716** (112 USDC, 141 DAI, 154 USDC, 155 DAI, 154 USDC) |
+| **Blocks** | 26518945-26518985 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 5 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $716 total (USDC, DAI) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #50: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x4f493b7de8aac7d55f71853688b1f7c8f0243c85` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$100** (100 USDC) |
+| **Blocks** | 26518983-26518983 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $100 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #51: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x51db2fdd8a6ac3a9a1f3726a586199bac6c7fe8e` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$100** (100 USDT) |
+| **Blocks** | 26518983-26518983 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $100 total (USDT) from 1 unique sender(s) — 1 round-number amount(s) (denomination layering)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #52: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x85481229790428860b8284af79a42e095c928c45` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** token transfers totaling **$4,000** (2,000 USDT, 2,000 USDT) |
+| **Blocks** | 26518971-26518982 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 2 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $4,000 total (USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #53: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xb78cbc0d52eb89fc36806fd28204eafee1ed186b` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** token transfers totaling **$727** (141 USDC, 586 HYPER) |
+| **Blocks** | 26518967-26518979 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $141 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #54: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xaef2ad7abb651945e6d24276715f25bded0ad41e` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$9,398** (9,398 USDC) |
+| **Blocks** | 26518978-26518978 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $9,398 total (USDC) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
+
+</details>
+
+---
+
+## Finding #55: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xb777c453b8a3e47df03de4d36408a5014f74f3ba` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **10** token transfers totaling **$661** (0 DAI, 330 USDT, 0 USDT, 330 USDT, 0 USDT) |
+| **Blocks** | 26518944-26518952 |
+
+### 💬 What Happened
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
+
+### 🔥 The Roast
+No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag for manual review.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 10 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $661 total (DAI, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2305,13 +2290,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0xa36db3be151ac6f1c4ffaaefd2f6e73a67453475` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** token transfer totaling **$9** (9 USDT) |
-| **Blocks** | 26515814-26515814 |
+| **Sender** | `0xf6e72db5454dd049d0788e411b06cfaf16853042` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **4** token transfers totaling **$1,321** (330 DAI, 330 DAI, 330 DAI, 330 DAI) |
+| **Blocks** | 26518944-26518952 |
 
 ### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2333,7 +2318,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $9 total (USDT) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 4 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1,321 total (DAI) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2346,13 +2331,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x6758dc06f53729490e7feee6c14772d8c979c612` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** token transfer totaling **$25** (25 USDC) |
-| **Blocks** | 26515802-26515802 |
+| **Sender** | `0x00000000000014aa86c5d3c41765bb24e11bd701` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **3** token transfers totaling **$830** (170 USDC, 330 USDT, 330 USDT) |
+| **Blocks** | 26518944-26518952 |
 
 ### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2374,7 +2359,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $25 total (USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 3 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $830 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2387,13 +2372,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0xa1d4eacd4c31f74f2674424b66c14284b55051a1` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** token transfer totaling **$200** (200 USDT) |
-| **Blocks** | 26515774-26515774 |
+| **Sender** | `0xe3d41d19564922c9952f692c5dd0563030f5f2ef` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **9** token transfers totaling **$3,142** (330 USDT, 330 USDT, 330 USDC, 330 USDT, 330 USDT) |
+| **Blocks** | 26518944-26518951 |
 
 ### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2415,7 +2400,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $200 total (USDT) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 9 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $3,142 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2428,13 +2413,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x2546ae565fd7437f914f7576664e54f1cc237393` |
-| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
-| **Activity** | **1** token transfer totaling **$500** (500 USDT) |
-| **Blocks** | 26515758-26515758 |
+| **Sender** | `0x85504f704f4e0dc19da86d243842e5a08904f4fd` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$100** (100 USDT) |
+| **Blocks** | 26518950-26518950 |
 
 ### 💬 What Happened
-A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2456,7 +2441,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $500 total (USDT) from 1 unique sender(s) — 1 round-number amount(s) (denomination layering)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $100 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2469,13 +2454,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0xd09b1dd338946c3e3505575e8ec7c4b83cf0ed94` |
-| **Target** | FixedFloat 1 (`0x4e5b2e1dc63f6b91cb...`) |
-| **Activity** | **1** token transfer totaling **$650** (650 USDT) |
-| **Blocks** | 26515887-26515887 |
+| **Sender** | `0x0bd43047da61afc9514eb1d24cdd49de6f02207e` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$1,310** (1,310 USDC) |
+| **Blocks** | 26518950-26518950 |
 
 ### 💬 What Happened
-A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2497,7 +2482,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to FixedFloat 1: $650 total (USDT) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1,310 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2510,13 +2495,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x9a47f3289794e9bbc6a3c571f6d96ad4e7baed16` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **4** token transfers totaling **$71** (70 USDT, 0 WETH, 0 WETH, 1 USDC) |
-| **Blocks** | 26515706-26515881 |
+| **Sender** | `0xfa874dc288233588addbec7968ed0c7c17e0e1e2` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$320** (320 USDC) |
+| **Blocks** | 26518949-26518949 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2538,7 +2523,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 2 stablecoin transfer(s) to Across SpokePool V2: $71 total (USDT, USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $320 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2551,13 +2536,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x9e64d18073cd8ec20e2680124d0551ba1629fa20` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **8** token transfers totaling **$2,268** (0 WETH, 0 WETH, 1,500 USDC, 6 USDC, 569 USDC) |
-| **Blocks** | 26515712-26515880 |
+| **Sender** | `0x5680c0bee7985a37769bd3181c7d5f93ca5cf5e3` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$344** (344 USDT) |
+| **Blocks** | 26518949-26518949 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2579,7 +2564,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 4 stablecoin transfer(s) to Across SpokePool V2: $2,268 total (USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $344 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2592,13 +2577,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **11** token transfers totaling **$4,092** (0 WETH, 1 USDT, 979 USDT, 2,308 USDT, 149 USDT) |
-| **Blocks** | 26515730-26515880 |
+| **Sender** | `0x4714ce6d8609f4cf8740f79c72d1947b90d108a8` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **6** token transfers totaling **$1** (0 USDC, 0 USDT, 0 USDT, 0 USDC, 0 USDT) |
+| **Blocks** | 26518945-26518948 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2620,7 +2605,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 9 stablecoin transfer(s) to Across SpokePool V2: $4,092 total (USDT, USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 6 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $1 total (USDC, USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2633,13 +2618,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x50cfe7c1938db66a1a6d2e86d36f39fbef3d5c4a` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **7** token transfers totaling **$1,333** (0 USDC, 0 USDC, 27 USDC, 285 USDC, 0 WETH) |
-| **Blocks** | 26515708-26515860 |
+| **Sender** | `0xb0829450d0f811dff6ed9c73d95b597d8e560567` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$330** (330 USDT) |
+| **Blocks** | 26518944-26518944 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2661,7 +2646,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 6 stablecoin transfer(s) to Across SpokePool V2: $1,333 total (USDT, USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $330 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2674,13 +2659,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x6f77948ef2ca5df10baea19bfcbb019da6f806b6` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** token transfer totaling **$2,000** (2,000 USDT) |
-| **Blocks** | 26515839-26515839 |
+| **Sender** | `0x2872f636cc9ef8a698bb99849f145e27b10c8543` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$171** (171 USDC) |
+| **Blocks** | 26518944-26518944 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2702,7 +2687,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $2,000 total (USDT) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $171 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2715,13 +2700,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x4510e7beb511b4bb163c79741d8272cd870ea693` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **6** token transfers totaling **$75** (0 WETH, 5 USDC, 0 WETH, 70 USDT, 0 WETH) |
-| **Blocks** | 26515726-26515828 |
+| **Sender** | `0x0223b3452bc68ba5d9268c2030d16ac7212ac79e` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **1** token transfer totaling **$330** (330 USDC) |
+| **Blocks** | 26518944-26518944 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2743,7 +2728,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 2 stablecoin transfer(s) to Across SpokePool V2: $75 total (USDT, USDC) from 1 unique sender(s)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $330 total (USDC) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2756,95 +2741,13 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 | | |
 |---|---|
-| **Sender** | `0x8329f6f6a46c2dba57b259dbedd45a40e0b03d8e` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** token transfer totaling **$659** (659 USDC) |
-| **Blocks** | 26515825-26515825 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 80)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | ? days |
-| Total Transactions | ? |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | ? |
-
-**Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $659 total (USDC) from 1 unique sender(s)
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #68: MEDIUM — Score 80
-
-| | |
-|---|---|
-| **Sender** | `0x69460570c93f9de5e2edbc3052bf10125f0ca22d` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** token transfer totaling **$4,272** (4,272 USDT) |
-| **Blocks** | 26515808-26515808 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 80)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | ? days |
-| Total Transactions | ? |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | ? |
-
-**Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $4,272 total (USDT) from 1 unique sender(s)
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #69: MEDIUM — Score 80
-
-| | |
-|---|---|
-| **Sender** | `0x28a4d41776968c1201a807ec51ffb405362b8882` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
+| **Sender** | `0x7249c6f7434dd3d884a2e1eb19b57076d5af6f67` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
 | **Activity** | **1** token transfer totaling **$500** (500 USDT) |
-| **Blocks** | 26515752-26515752 |
+| **Blocks** | 26518944-26518944 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 80.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -2866,7 +2769,7 @@ Flag for manual review.
 | Days Since Last Activity | ? |
 
 **Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $500 total (USDT) from 1 unique sender(s) — 1 round-number amount(s) (denomination layering)
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to CoW Protocol GPv2Settlement (intent settlement): $500 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -2875,263 +2778,17 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #70: MEDIUM — Score 80
+## Finding #68: MEDIUM — Score 65
 
 | | |
 |---|---|
-| **Sender** | `0xa74c9fb3dadef903044fc5cf1e5923d35837ed80` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** token transfer totaling **$502** (502 USDC) |
-| **Blocks** | 26515718-26515718 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 80)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | ? days |
-| Total Transactions | ? |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | ? |
-
-**Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $502 total (USDC) from 1 unique sender(s)
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #71: MEDIUM — Score 80
-
-| | |
-|---|---|
-| **Sender** | `0x60ac95ec1153aa8199751917ede25d0ca49a36e2` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** token transfer totaling **$1,270** (1,270 USDC) |
-| **Blocks** | 26515705-26515705 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 80)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | ? days |
-| Total Transactions | ? |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | ? |
-
-**Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $1,270 total (USDC) from 1 unique sender(s)
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #72: MEDIUM — Score 80
-
-| | |
-|---|---|
-| **Sender** | `0x53b2643cefa22bf0a4028e040a2fbbbe2e2f7857` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** token transfer totaling **$15** (15 USDC) |
-| **Blocks** | 26515692-26515692 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 80)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | ? days |
-| Total Transactions | ? |
-| Current Balance | 0.000000 ETH |
-| Days Since Last Activity | ? |
-
-**Rules Triggered** (1 rules, composite score: 80):
-- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Across SpokePool V2: $15 total (USDC) from 1 unique sender(s)
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #73: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x80784d8719aeba83b56e8972383c60373502ebde` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0180 ETH** ($30) |
-| **Blocks** | 26515858-26515858 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 1545 days |
-| Total Transactions | 378 |
-| Current Balance | 0.002655 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #74: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x03a06eb6a313eae641c91408f6f7f57cbce55064` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0305 ETH** ($50) |
-| **Blocks** | 26515853-26515853 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 256 days |
-| Total Transactions | 38 |
-| Current Balance | 0.001257 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #75: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x706595779436d0ca44e45083a926120927725760` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0046 ETH** ($8) |
-| **Blocks** | 26515843-26515843 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 259 days |
-| Total Transactions | 402 |
-| Current Balance | 0.000124 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #76: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0xf59cb161f733e9a4ddf8818c4ed1c425599ff207` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
+| **Sender** | `0x664eeb033d68e13d2ad6933a496a62ce9a3060be` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
 | **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515826-26515826 |
+| **Blocks** | 26519027-26519027 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -3147,13 +2804,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 684 days |
-| Total Transactions | 379 |
-| Current Balance | 0.000080 ETH |
+| Wallet Age | 333 days |
+| Total Transactions | 12581 |
+| Current Balance | 0.076337 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -3162,99 +2819,17 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #77: MEDIUM — Score 65
+## Finding #69: MEDIUM — Score 65
 
 | | |
 |---|---|
-| **Sender** | `0x8a41afedf668dc6c6e9cdc5768845a141be24197` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0171 ETH** ($28) |
-| **Blocks** | 26515813-26515813 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 911 days |
-| Total Transactions | 537 |
-| Current Balance | 0.002794 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #78: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x86bd5f025fe95938f20522a67b01930131daa056` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **2** txs totaling **0.3977 ETH** ($654) |
-| **Blocks** | 26515805-26515808 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 32 days |
-| Total Transactions | 28 |
-| Current Balance | 0.006755 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #79: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x92a405dbb1df82500156f7b21c439f5e11fb857c` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
+| **Sender** | `0x3980daa7eaad0b7e0c53cfc5c2760037270da54d` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
 | **Activity** | **2** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515763-26515779 |
+| **Blocks** | 26518910-26519013 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -3270,13 +2845,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 0 days |
-| Total Transactions | 11 |
-| Current Balance | 0.004274 ETH |
+| Wallet Age | 438 days |
+| Total Transactions | 135438 |
+| Current Balance | 38.871775 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -3285,17 +2860,17 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #80: MEDIUM — Score 65
+## Finding #70: MEDIUM — Score 65
 
 | | |
 |---|---|
-| **Sender** | `0x6e8c0901d667b79528f69fea0307f9c1122eb47e` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0081 ETH** ($13) |
-| **Blocks** | 26515774-26515774 |
+| **Sender** | `0x5c3593481cba011737e36ded62f1797c9f6afce1` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
+| **Activity** | **2** txs totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26518865-26518899 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -3311,13 +2886,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 2076 days |
-| Total Transactions | 1365 |
-| Current Balance | 0.000149 ETH |
+| Wallet Age | 236 days |
+| Total Transactions | 71123 |
+| Current Balance | 2.488232 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -3326,17 +2901,17 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ---
 
-## Finding #81: MEDIUM — Score 65
+## Finding #71: MEDIUM — Score 65
 
 | | |
 |---|---|
-| **Sender** | `0x9a553307f7e67bd26a26d9538d4d506b79fdc757` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
+| **Sender** | `0x4c5213672f972ae8e3d39d7e3e83d47d39e2f739` |
+| **Target** | CoW Protocol GPv2Settlement (intent settlement) (`0x9008d19f58aabd9ed0...`) |
 | **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515753-26515753 |
+| **Blocks** | 26518883-26518883 |
 
 ### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
+A wallet was caught interacting with CoW Protocol GPv2Settlement (intent settlement). Our engine flagged it at score 65.
 
 ### 🔥 The Roast
 No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
@@ -3352,95 +2927,13 @@ Flag for manual review.
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 15 days |
-| Total Transactions | 436 |
-| Current Balance | 0.000991 ETH |
+| Wallet Age | 248 days |
+| Total Transactions | 23280 |
+| Current Balance | 0.370815 ETH |
 | Days Since Last Activity | 0 |
 
 **Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #82: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x1302bf18c52827744f473ec01f6d13b22a70f78c` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0300 ETH** ($49) |
-| **Blocks** | 26515752-26515752 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 1904 days |
-| Total Transactions | 238 |
-| Current Balance | 0.001720 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
-
-**SAR Narrative** *(for compliance teams)*:
-Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
-
-</details>
-
----
-
-## Finding #83: MEDIUM — Score 65
-
-| | |
-|---|---|
-| **Sender** | `0x1d20fe8259a0842079a027b2b09aee7e86ce5e2f` |
-| **Target** | Across SpokePool V2 (`0x5c7bcd6e7de5423a25...`) |
-| **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26515735-26515735 |
-
-### 💬 What Happened
-A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.
-
-### 🔥 The Roast
-No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.
-
-### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 65)**
-
-Flag for manual review.
-
-<details>
-<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
-
-**Sender Wallet:**
-| Metric | Value |
-|--------|-------|
-| Wallet Age | 244 days |
-| Total Transactions | 144 |
-| Current Balance | 0.003208 ETH |
-| Days Since Last Activity | 0 |
-
-**Rules Triggered** (1 rules, composite score: 65):
-- **bridge_hop** (+65) — Deposit to Across SpokePool V2 — cross-chain bridge
+- **bridge_hop** (+65) — Deposit to CoW Protocol GPv2Settlement (intent settlement) — cross-chain bridge
 
 **SAR Narrative** *(for compliance teams)*:
 Automated commentary not generated for this finding (per-run analysis cap); the verdict is based on the rule score alone.
@@ -3451,17 +2944,17 @@ Automated commentary not generated for this finding (per-run analysis cap); the 
 
 ## Scan Summary
 
-**83 suspicious findings** detected across 83 unique wallets. Highest risk score: **195**.
+**71 suspicious findings** detected across 71 unique wallets. Highest risk score: **195**.
 
 | | |
 |---|---|
-| 🔴 CRITICAL | 34 |
-| 🟠 HIGH | 4 |
-| Wallets flagged | 83 |
-| Suspicious value | 2.2293 ETH ($3,665) + $65,172 in stablecoins |
-| Blocks scanned | 26515691 — 26515890 |
+| 🔴 CRITICAL | 13 |
+| 🟠 HIGH | 13 |
+| Wallets flagged | 71 |
+| Suspicious value | 100.0000 ETH ($164,966) + $402,784 in stablecoins |
+| Blocks scanned | 26518845 — 26519044 |
 
 ---
 *AML Roaster v2 — NEXUS Engine · 13 detection rules · automated scan*
 
-Automated commentary unavailable for 3 of 25 attempted analyses this run.
+Automated commentary unavailable for 5 of 25 attempted analyses this run.
