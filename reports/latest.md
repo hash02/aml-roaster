@@ -1,8 +1,8 @@
 # 🔥 AML Roaster Report
-**2026-11-29 20:05 UTC** · Ethereum Mainnet · ETH $1,669.13
-**Blocks:** 26522989 — 26523188 · **Watched Addresses:** 49 · **Detection Rules:** 13
+**2026-11-30 06:54 UTC** · Ethereum Mainnet · ETH $1,671.14
+**Blocks:** 26526226 — 26526425 · **Watched Addresses:** 49 · **Detection Rules:** 13
 **Engine:** NEXUS AML v2 (rule set from aml-detection-engine)
-**Coverage:** blocks 26522989 to 26523188 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
+**Coverage:** blocks 26526226 to 26526425 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
 
 ---
 
