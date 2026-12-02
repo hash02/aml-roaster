@@ -1,30 +1,30 @@
 # 🔥 AML Roaster Report
-**2026-12-01 01:24 UTC** · Ethereum Mainnet · ETH $1,658.02
-**Blocks:** 26531754 — 26531953 · **Watched Addresses:** 49 · **Detection Rules:** 13
+**2026-12-02 01:34 UTC** · Ethereum Mainnet · ETH $1,661.39
+**Blocks:** 26538975 — 26539174 · **Watched Addresses:** 49 · **Detection Rules:** 13
 **Engine:** NEXUS AML v2 (rule set from aml-detection-engine)
-**Coverage:** blocks 26531754 to 26531953 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
+**Coverage:** blocks 26538975 to 26539174 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
 
 ---
 
-## Finding #1: CRITICAL — Score 200
+## Finding #1: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0x66621c9432d5205c5f299b8aa5f3c88b6f399999` |
-| **Target** | Tornado Cash Router (`0xd90e2f925da726b50c...`) |
-| **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26531781-26531781 |
+| **Sender** | `0xb1cfd7d828a16a1173d54d888ba27bf9491ddf06` |
+| **Target** | Railgun Treasury (`0xe8a8b458bcd1ececc6...`) |
+| **Activity** | **1** token transfer totaling **$0** (0 USDT) |
+| **Blocks** | 26539024-26539024 |
 
 ### 💬 What Happened
-A user sent a tiny, zero‑value amount of ETH to a known mixer service, which is like dropping a package into a slot that hides who sent it. The wallet was only 28 days old, had already made 121 transactions, and still holds a small balance of about 0.04 ETH. The single transaction was a direct deposit to Tornado Cash's router, followed by a zero‑value contract call that could be a withdrawal relay or a way to hide the transfer.
+MEDIUM (rule score 80) It’s like dropping a single penny into a piggy bank that hides who put it in. The transaction shows no USDT balance change, but the engine flagged a stablecoin mixing pattern.
 
 ### 🔥 The Roast
-Looks like someone tried to play hide‑and‑seek with their crypto. They sent a 0‑ETH tip to Tornado Cash (score 100 on mixer_touch), then did a fancy zero‑value call (70 on mixer_contract_call) like a magician pulling a rabbit out of a hat that never existed. And because they skipped the exchange to dodge KYC (30 on exchange_avoidance), it's as if they’re trying to avoid a polite conversation with a bank. CRITICAL (rule score 200)
+MEDIUM (rule score 80) MEDIUM (rule score 80) That’s like a detective saying, ‘I’ve seen that trick before.’ And the block number 26539024 is the timestamp for this little prank. MEDIUM (rule score 80)
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL — The combination of mixer interaction, zero‑value contract call, and recent wallet activity triggers a high risk flag for potential illicit money movement.**
+**MEDIUM — the transaction triggers a stablecoin mixing rule with a high score but involves no large value, indicating moderate risk.**
 
-Flag the wallet for enhanced due diligence, request source of funds and transaction purpose, and monitor for subsequent activity.
+Initiate a manual review of the sender wallet and trace the source of the stablecoin. Verify whether the address has a history of mixing activity and check for any related suspicious transactions.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -32,42 +32,40 @@ Flag the wallet for enhanced due diligence, request source of funds and transact
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 28 days |
-| Total Transactions | 121 |
-| Current Balance | 0.039711 ETH |
-| Days Since Last Activity | 0 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (3 rules, composite score: 200):
-- **mixer_touch** (+100) — Direct deposit to Tornado Cash Router — known mixer
-- **mixer_contract_call** (+70) — Zero-value contract call to Tornado Cash Router — likely withdrawal relay, governance vote, or obfuscation technique
-- **exchange_avoidance** (+30) — Funds routed to Tornado Cash Router instead of legitimate exchange — avoiding KYC/AML controls
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to Railgun Treasury: $0 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-Rule [mixer_touch] triggered by a direct transfer to the Tornado Cash Router, indicating potential use of a known mixer. Rule [mixer_contract_call] triggered by a subsequent zero‑value contract call, suggestive of withdrawal or obfuscation activity. Rule [exchange_avoidance] triggered by routing funds away from a regulated exchange, implying avoidance of KYC controls. Transaction evidence: single zero‑value ETH transfer, wallet age 28 days, 121 total transactions, current balance 0.039711 ETH, last activity day 0.
+MEDIUM (rule score 80) MEDIUM (rule score 80) The transaction occurred in block 26539024, with no other token transfers recorded. This pattern warrants further investigation to confirm the legitimacy of the source and destination addresses.
 
 </details>
 
 ---
 
-## Finding #2: CRITICAL — Score 200
+## Finding #2: MEDIUM — Score 75
 
 | | |
 |---|---|
-| **Sender** | `0x5555555731006f71f121144534ca7c8799f66aa3` |
-| **Target** | Tornado Cash Router (`0xd90e2f925da726b50c...`) |
+| **Sender** | `0xa77a26016c6b7e8d84d3b48e712a19a3f91c5482` |
+| **Target** | Railgun Relay (`0xfa7093cdd9ee6932b4...`) |
 | **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26531754-26531754 |
+| **Blocks** | 26539093-26539093 |
 
 ### 💬 What Happened
-The wallet sent a transaction that literally transferred zero ETH to the Tornado Cash router, which is a service that scrambles who owns the money. Think of it like dropping an empty envelope into a black box that then hides who dropped it. Even though nothing moved, the action itself raises red flags because the system knows this router is a mixer that people use to hide the trail of funds.
+The sender, a brand-new wallet that just created itself, sent a tiny amount of ETH (about 0.0013) into a Railgun Relay, which is a privacy tool that shuffles coins to hide where they came from. Think of it like dropping a handful of coins into a black‑box that mixes them with other coins so nobody can trace the trail. No other transfers or value were recorded in this block.
 
 ### 🔥 The Roast
-Zero ETH? That's like showing up to a potluck with an empty plate and still bragging about your cooking. The sender got a 100-point hit on the mixer_touch rule (meaning they directly deposited into a known mixer), then a 70-point hit on mixer_contract_call (they called the mixer but didn’t actually send any money—like calling a pizza place and ordering a pizza you never eat). With a 30-point exchange_avoidance score, they’re avoiding the obvious exchange route, which is the crypto equivalent of taking a detour through a shady alley instead of the highway. Bottom line: it’s a classic “I have nothing to hide, but I want to hide where I came from” play, and the system’s laughing at how obvious it is.
+This wallet is younger than a newborn, and it tried to get its ETH to disappear into a Railgun Relay—a privacy protocol that basically says ‘I don’t know where this came from, so I can’t tell you.’ The AML engine gave it a 75 on the privacy_protocol rule, meaning it thinks the user is trying to hide the source of their coins. It’s like a kid using a magic trick to hide money; the system flags it as suspicious but doesn’t know if he’s stealing. If this was a bank, we’d say ‘Sorry, we can’t see who you’re paying.’
 
 ### 🎯 Verdict & Next Steps
-**CRITICAL – the transaction satisfies multiple high-risk mixer indicators, suggesting deliberate obfuscation of ownership.**
+**MEDIUM — the use of a privacy protocol by a newly created wallet with no transaction history signals potential layering activity.**
 
-Flag the wallet for manual review, request additional KYC information from the owner, and monitor subsequent activity for any further suspicious patterns.
+Review the source of the ETH and the subsequent movements of the funds for signs of layering or structuring. If no legitimate source can be identified, consider escalating to a higher‑level AML investigation.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -75,18 +73,57 @@ Flag the wallet for manual review, request additional KYC information from the o
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 1334 days |
-| Total Transactions | 9237 |
-| Current Balance | 23.162118 ETH |
+| Wallet Age | 0 days |
+| Total Transactions | 1 |
+| Current Balance | 0.001255 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (3 rules, composite score: 200):
-- **mixer_touch** (+100) — Direct deposit to Tornado Cash Router — known mixer
-- **mixer_contract_call** (+70) — Zero-value contract call to Tornado Cash Router — likely withdrawal relay, governance vote, or obfuscation technique
-- **exchange_avoidance** (+30) — Funds routed to Tornado Cash Router instead of legitimate exchange — avoiding KYC/AML controls
+**Rules Triggered** (1 rules, composite score: 75):
+- **privacy_protocol** (+75) — Deposit to Railgun Relay — non-Tornado privacy protocol
 
 **SAR Narrative** *(for compliance teams)*:
-This transaction is flagged under [mixer_touch] with a score of 100 due to the direct deposit to the Tornado Cash Router, a known mixer service. Additionally, [mixer_contract_call] scored 70 for the zero-value contract call, indicating potential obfuscation or withdrawal relay activity. The [exchange_avoidance] rule added 30 points by routing funds through a mixer instead of a regulated exchange. The sender’s wallet has been active for 1334 days, with 9237 total transactions and a current balance of 23.162118 ETH, suggesting established activity but with recent zero-value interaction that raises suspicion.
+The sender wallet (0xa77a26016c6b7e8d84d3b48e712a19a3f91c5482) is a brand‑new address with only one transaction, sending 0.001255 ETH to a Railgun Relay (0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9). MEDIUM (rule score 75) MEDIUM (rule score 75) The low volume combined with the use of a privacy protocol by a new wallet raises a medium risk for potential layering or obfuscation activities.
+
+</details>
+
+---
+
+## Finding #3: MEDIUM — Score 75
+
+| | |
+|---|---|
+| **Sender** | `0xb1cfd7d828a16a1173d54d888ba27bf9491ddf06` |
+| **Target** | Railgun Relay (`0xfa7093cdd9ee6932b4...`) |
+| **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
+| **Blocks** | 26539024-26539024 |
+
+### 💬 What Happened
+A brand-new wallet, only three transactions and barely any money, just dropped a tiny amount of ETH into a privacy service called Railgun Relay. Think of it like a courier putting a letter in a sealed box that hides who wrote it, but the letter is empty.
+
+### 🔥 The Roast
+So we have a wallet that was born yesterday, still hasn't earned a coffee, and decided to play hide-and-seek with a privacy protocol. Score 75 on the privacy_protocol rule (meaning the system thinks the transaction uses a service that hides the sender’s address) means the engine flags it as suspicious, but really it's just a kid with a new phone and a new app. MEDIUM (rule score 75) The engine thinks this is a big deal, but the wallet owner might just be trying to keep their balance private from the neighborhood watch.
+
+### 🎯 Verdict & Next Steps
+**MEDIUM — the use of a privacy protocol by a brand-new wallet with no transaction history and a zero-value deposit indicates a potential attempt to obscure origin, warranting review.**
+
+Flag the wallet for additional monitoring and request source of funds verification if the wallet accumulates further activity. Consider placing a temporary hold on subsequent transactions until a compliance review confirms legitimacy.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | 0 days |
+| Total Transactions | 3 |
+| Current Balance | 0.000016 ETH |
+| Days Since Last Activity | 0 |
+
+**Rules Triggered** (1 rules, composite score: 75):
+- **privacy_protocol** (+75) — Deposit to Railgun Relay — non-Tornado privacy protocol
+
+**SAR Narrative** *(for compliance teams)*:
+SAR: The wallet 0xb1cfd7d828a16a1173d54d888ba27bf9491ddf06 is new (age 0 days) and has performed 3 transactions, the most recent being a deposit of 0 ETH into the Railgun Relay address 0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9. MEDIUM (rule score 75) MEDIUM (rule score 75) The transaction occurred in block 26539024 and involves only ETH with no token transfers.
 
 </details>
 
@@ -94,15 +131,15 @@ This transaction is flagged under [mixer_touch] with a score of 100 due to the d
 
 ## Scan Summary
 
-**2 suspicious findings** detected across 2 unique wallets. Highest risk score: **200**.
+**3 suspicious findings** detected across 2 unique wallets. Highest risk score: **80**.
 
 | | |
 |---|---|
-| 🔴 CRITICAL | 2 |
+| 🔴 CRITICAL | 0 |
 | 🟠 HIGH | 0 |
 | Wallets flagged | 2 |
-| Suspicious value | 0.0000 ETH ($0) |
-| Blocks scanned | 26531754 — 26531953 |
+| Suspicious value | 0.0000 ETH ($0) + $0 in stablecoins |
+| Blocks scanned | 26538975 — 26539174 |
 
 ---
 *AML Roaster v2 — NEXUS Engine · 13 detection rules · automated scan*
