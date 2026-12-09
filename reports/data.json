@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-27T22:40:06.474594+00:00",
-      "eth_price": 1981.58226508443,
-      "block_range": "24751689 \u2014 24751888",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-27T23:29:06.411429+00:00",
       "eth_price": 1986.55416228588,
       "block_range": "24751982 \u2014 24752181",
@@ -128676,16 +128669,96 @@
       "block_range": "26586872 \u2014 26587071",
       "total_findings": 0,
       "findings": []
+    },
+    {
+      "timestamp": "2026-12-09T03:26:08.459932+00:00",
+      "eth_price": 1414.75,
+      "block_range": "26589727 \u2014 26589926",
+      "total_findings": 3,
+      "findings": [
+        {
+          "sender": "0x0cbea49c04b4292c1491a0670fe91fb66bcbfc1b",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 240,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 10.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "novel_wallet_dump",
+            "high_value",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "novel_wallet_dump": 80,
+            "high_value": 30,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand-new wallet, only three days old, sent 10 ETH (about $14,148) straight to a service that mixes cryptocurrency, which scrambles the funds to hide where they came from. Think of it like dropping a big cash bundle into a coin machine that re\u2011packages it so nobody can tell who dropped it in. The whole transfer happened in one block, showing a quick, single move into the mixer.",
+          "roast": "Scored a solid 100 on the mixer_touch rule (means they just dropped their cash into a mixer like a kid with a new toy). The wallet is only three days old, dumping 10 ETH \u2013 classic burner pattern (novel_wallet_dump). 10 ETH is a fat pile of change (high_value). They avoided the exchange (exchange_avoidance) like a teenager skipping school to dodge the principal.",
+          "risk_verdict": "CRITICAL \u2014 the combination of a new burner wallet, high-value transfer, and direct deposit into a known mixer indicates a high risk of illicit activity.",
+          "recommended_action": "Flag this transaction for manual review and investigate the source of the 10 ETH. CRITICAL (rule score 240)"
+        },
+        {
+          "sender": "0x4af043aca08bbe1fa2ac78eb205ea353327aa5ce",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The wallet sent a tiny, invisible packet (zero ETH) to the Tornado Cash router, which is like dropping a note into a black box that hides who wrote it. CRITICAL (rule score 200)",
+          "roast": "So our buddy here decided to play hide\u2011and\u2011seek with a zero\u2011eth wallet, calling in the big guns\u2014Tornado Cash, the mixer that\u2019s basically a black\u2011mail box for crypto. The engine gave it a 100 on the mixer_touch score (meaning it went straight to the mixer\u2019s front door), a 70 on mixer_contract_call (so it\u2019s probably trying to pull a stealth withdrawal or just playing with the contract like a bored coder), and an extra 30 on exchange_avoidance (because who wants to go through a legit exchange when you can just slip by the KYC gate?). The composite score of 200 is like a red flag on a fire alarm\u2014time to call in the fire crew.",
+          "risk_verdict": "CRITICAL: The high composite score of 200, driven by mixer interaction and zero\u2011value contract calls, indicates a high\u2011risk pattern that requires immediate human review.",
+          "recommended_action": "Flag the transaction for manual investigation, request source\u2011of\u2011funds documentation, and monitor the wallet for subsequent withdrawals or related mixer activity."
+        },
+        {
+          "sender": "0x797efce6bddd7d64c0663b9edece4797bc1b97c6",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 130,
+          "risk_level": "HIGH",
+          "tx_count": 2,
+          "total_eth": 0.2,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet just dropped 0.2 ETH, split into two 0.1 ETH packets, straight into a crypto mixer called Tornado Cash. Think of it like putting two identical envelopes into a black box that scrambles who sent them, so nobody can trace where the money originally came from.",
+          "roast": "So this fresh wallet, only three days old, decided to play hide\u2011and\u2011seek with 0.2 ETH. It hit the mixer (score 100 on [mixer_touch]\u2014that\u2019s like giving your cash a secret passport) and avoided the usual exchange checkpoints (score 30 on [exchange_avoidance]\u2014basically skipping the KYC line). The only clue? Two equal 0.1 ETH transfers, like sending two identical postcards to the same secret address. If you thought this was a normal transaction, you\u2019re in for a surprise\u2014this is the crypto equivalent of a magician\u2019s trick, but with more money.",
+          "risk_verdict": "HIGH \u2014 the transaction exhibits classic mixer usage and exchange avoidance, raising significant concerns about potential illicit source or destination.",
+          "recommended_action": "Flag the wallet for manual review, investigate potential connections to known suspicious addresses, and consider requesting additional source\u2011of\u2011funds documentation from any linked parties."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 5934,
-    "unique_senders": 4327,
+    "total_findings": 5937,
+    "unique_senders": 4329,
     "highest_score": 660,
-    "critical_count": 1339,
-    "high_count": 650,
-    "first_scan": "2026-03-27T22:40:06.474594+00:00",
-    "last_scan": "2026-12-08T17:50:31.453507+00:00"
+    "critical_count": 1341,
+    "high_count": 651,
+    "first_scan": "2026-03-27T23:29:06.411429+00:00",
+    "last_scan": "2026-12-09T03:26:08.459932+00:00"
   }
 }
