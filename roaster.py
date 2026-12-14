@@ -9,13 +9,16 @@ Detection rules ported from NEXUS-AGENT v1 AML engine (22 rules).
 Author: HASH (hash02) — Bionic Banker
 """
 
+from __future__ import annotations
+
 import json
 import math
 import os
 import re
 import sys
 import time
-from datetime import UTC, datetime
+from datetime import datetime, timezone
+UTC = timezone.utc
 from pathlib import Path
 
 import requests
@@ -963,7 +966,7 @@ def rule_rapid_fire(timestamps: list, eth_values: list) -> dict | None:
     false positives from dust / airdrop spam.
     """
     min_value = THRESHOLDS["rapid_tx_min_value_eth"]
-    paired = [ts for ts, val in zip(timestamps, eth_values, strict=False) if val >= min_value]
+    paired = [ts for ts, val in zip(timestamps, eth_values) if val >= min_value]
     if len(paired) < THRESHOLDS["rapid_tx_count"]:
         return None
 
