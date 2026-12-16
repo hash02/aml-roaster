@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-28T10:28:32.978754+00:00",
-      "eth_price": 1994.88592859606,
-      "block_range": "24755268 \u2014 24755467",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-28T10:59:37.665969+00:00",
       "eth_price": 1995.38503347576,
       "block_range": "24755423 \u2014 24755622",
@@ -136139,16 +136132,184 @@
           "recommended_action": "Flag for manual review."
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-16T16:51:46.805840+00:00",
+      "eth_price": 1311.45,
+      "block_range": "26643989 \u2014 26644188",
+      "total_findings": 6,
+      "findings": [
+        {
+          "sender": "0x051adf3d7631601738b0d30dbf997e5cdb6a712f",
+          "receiver": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+          "receiver_label": "Tornado Cash (1 ETH Pool)",
+          "risk_score": 420,
+          "risk_level": "CRITICAL",
+          "tx_count": 5,
+          "total_eth": 5.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "novel_wallet_dump",
+            "structuring",
+            "peel_chain_linear",
+            "velocity",
+            "exit_rush",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "novel_wallet_dump": 70,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "velocity": 50,
+            "exit_rush": 40,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet sent 5 separate payments of exactly 1 ETH each to a Tornado Cash mixer, all within a single minute, and then nearly emptied its balance. It\u2019s like someone dropping five identical packages into a black\u2011hole slot and then walking away with all the cash.",
+          "roast": "This guy\u2019s wallet is so fresh it\u2019s still in its birth certificate, and he\u2019s already dumping 5 ETH into a mixer like a toddler throwing all their toys into a sandbox. CRITICAL (rule score 420) He hit the mixer_touch rule (meaning the wallet directly deposited into a known mixer) and the structuring rule (identical 1\u2011ETH deposits) like a one\u2011tap combo on a vending machine. Velocity? He sent those payments in less than a minute, so the engine flagged the velocity rule (meaning rapid, automated transactions). Bottom line: he\u2019s trying to hide his tracks faster than a magician with a disappearing act.",
+          "risk_verdict": "CRITICAL \u2013 the transaction pattern satisfies multiple high\u2011risk AML rules, indicating potential layering and structuring activity.",
+          "recommended_action": "Flag the account for manual review, request source\u2011of\u2011funds documentation, and monitor for subsequent activity. If additional suspicious behavior is confirmed, consider reporting to the relevant regulatory authorities."
+        },
+        {
+          "sender": "0x76fe3b6eec70432c8353ecaacccff1246b561271",
+          "receiver": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+          "receiver_label": "Tornado Cash (1 ETH Pool)",
+          "risk_score": 378,
+          "risk_level": "CRITICAL",
+          "tx_count": 4,
+          "total_eth": 4.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "novel_wallet_dump",
+            "structuring",
+            "peel_chain_linear",
+            "velocity",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "novel_wallet_dump": 68,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "velocity": 50,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand-new wallet made four identical payments of 1 ETH each to the Tornado Cash mixer in less than a minute. It's like someone dropping four identical packages into a black box that hides who sent them, all from an account that had never sent anything before.",
+          "roast": "Looks like someone just grabbed a burner wallet, did a four\u2011step shuffle, and dropped the cash straight into Tornado Cash. The mixer touch score of 100 means the wallet hit a known mixer (think of it as sending money to a secret drop\u2011off point). Structuring 70 shows each payment was the same size, like a person sending the same pizza order four times to avoid detection. Velocity 50? That's faster than a pizza delivery guy on a scooter. If you thought this was a normal transaction, maybe you need to check the security of your coffee shop.",
+          "risk_verdict": "CRITICAL \u2014 the combination of a new burner wallet, structured identical deposits, rapid velocity, and direct routing to a known mixer creates a high\u2011risk pattern warranting immediate investigation.",
+          "recommended_action": "Flag the account for manual review, request additional source\u2011of\u2011funds information, and consider adding the address to the watchlist pending further investigation."
+        },
+        {
+          "sender": "0x253de3ae120caf066f0ba98d70c74124f1eea44a",
+          "receiver": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+          "receiver_label": "Tornado Cash (100 ETH Pool)",
+          "risk_score": 330,
+          "risk_level": "CRITICAL",
+          "tx_count": 16,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "structuring",
+            "peel_chain_linear",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The address sent 16 tiny, identical amounts of nothing (zero ETH) to a big mixing pool that scrambles who owns the money. It's like a spammer dropping the same empty envelope into a mailbox over and over to hide who they're mailing to. The whole thing happened in a single block range, so it's a quick, suspicious batch.",
+          "roast": "Score 100 on the mixer_touch rule (meaning the address decided to hit the mixer like a bad Tinder date). Score 70 on mixer_contract_call (a zero\u2011value contract call that could be a withdrawal relay or a political stunt). Structuring got a 70 too \u2013 16 identical zero\u2011ETH deposits, textbook smurfing, as if someone tried to hide their empty pockets. Peel_chain_linear 60 \u2013 a neat chain of 16 similar moves, like a bad magician repeating the same trick. Exchange_avoidance 30 \u2013 they bypassed the KYC gate and went straight to the mixer, because why bother with a legit exchange?",
+          "risk_verdict": "CRITICAL (rule score 330)",
+          "recommended_action": "Flag the sender wallet for manual review, request source\u2011of\u2011funds documentation, and consider adding it to a watchlist pending further investigation."
+        },
+        {
+          "sender": "0x051adf3d7631601738b0d30dbf997e5cdb6a712f",
+          "receiver": "0x12d66f87a04a9e220743712ce6d9bb1b5616b8fc",
+          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
+          "risk_score": 260,
+          "risk_level": "CRITICAL",
+          "tx_count": 9,
+          "total_eth": 0.8999999999999999,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "structuring",
+            "peel_chain_linear",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The sender, a brand\u2011new wallet, dropped nine identical 0.1\u2011ETH packets into the same anonymous mixer (Tornado Cash). Think of it like a toddler throwing ten coins into a black\u2011hole vending machine that hides who sent them. All the coins were sent at once, leaving a clear trail of \u201csmurfing\u201d deposits.",
+          "roast": "This wallet is fresher than a morning coffee and already playing hide\u2011and\u2011seek with regulators. The mixer_touch rule (meaning the address hit a known anonymous mixer) gave it a 100\u2011point boost, while structuring (identical deposits that look like a math homework assignment) added 70 points. peel_chain_linear (a straight\u2011line chain of deposits) scored 60, and exchange_avoidance (routing around KYC\u2011friendly exchanges) gave another 30. 260 points in total? That\u2019s like scoring a perfect game in a casino that\u2019s about to shut down.",
+          "risk_verdict": "CRITICAL \u2014 The combination of new wallet activity, identical deposits into a known mixer, and a composite score of 260 indicates a high probability of layering and structuring for illicit purposes.",
+          "recommended_action": "Flag this transaction for manual review and request source\u2011of\u2011funds documentation. Consider placing a hold on the recipient address until further investigation clarifies the origin of the funds."
+        },
+        {
+          "sender": "0x051adf3d7631601738b0d30dbf997e5cdb6a712f",
+          "receiver": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+          "receiver_label": "Tornado Cash (10 ETH Pool)",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet just dropped a tiny, invisible amount into a big anonymous mixing pool. It\u2019s like putting a single grain of rice into a giant, secret salad bowl that hides who tossed it in.",
+          "roast": "Look at that, a 0\u2011ETH \u2018transaction\u2019 that\u2019s actually a high\u2011score mixer hit! The wallet was born this very day and already thinks it can hide in plain sight by poking a zero\u2011value contract call to Tornado Cash. It\u2019s like sending a note in a sealed envelope with a \u2018no money\u2019 sticker but still hoping the post office will ignore you. And with a score of 200, it\u2019s practically a black\u2011hat performance art piece. Who needs money when you can just be a walking, talking blockchain magician?",
+          "risk_verdict": "CRITICAL \u2014 The composite score of 200, driven by mixer usage and zero\u2011value contract calls, indicates a high likelihood of suspicious layering activity.",
+          "recommended_action": "Flag the transaction for manual review, trace any subsequent movements from the Tornado Cash pool, and consider monitoring the originating wallet for future activity that may connect to other high\u2011risk patterns."
+        },
+        {
+          "sender": "0x623b415c636bb5223d7c5f9d1a23493859c7d305",
+          "receiver": "0x308861a430be4cce5502d0a12724771fc6daf216",
+          "receiver_label": "EtherFi Liquidity Pool (eETH)",
+          "risk_score": 55,
+          "risk_level": "LOW",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "lrt_restaking"
+          ],
+          "rule_scores": {
+            "lrt_restaking": 55
+          },
+          "what_happened": "A wallet that\u2019s been around for 1236 days sent a tiny, almost invisible amount of ETH (less than a penny) into the EtherFi Liquidity Pool, which is a place where people can lock their crypto to earn rewards. Think of it like dropping a single grain of rice into a giant jar\u2014so small you might not even notice it happened. The transaction was a single one, happened right in the middle of a block, and the sender\u2019s account still has a tiny balance left.",
+          "roast": "So, this guy decided to throw a *micro* ETH into the EtherFi pool\u2014like showing up to a potluck with a single grain of rice and calling it a contribution. The AML engine gave it a 55, which is like saying, \u2018You\u2019re a bit suspicious, but probably just a lazy user.\u2019 It\u2019s basically the digital equivalent of someone who\u2019s never been to the gym but still shows up at the gym\u2019s front desk with a smoothie. And the fact that the value is $0? That\u2019s the crypto equivalent of showing up to a pizza party with a single slice of air. LOW (rule score 55)",
+          "risk_verdict": "LOW \u2014 the transaction is negligible in value and shows no other red flags beyond a standard restaking deposit.",
+          "recommended_action": "Mark the transaction for a quick manual review to confirm the sender\u2019s intent, but no immediate action is required."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6292,
-    "unique_senders": 4517,
+    "total_findings": 6298,
+    "unique_senders": 4521,
     "highest_score": 660,
-    "critical_count": 1458,
+    "critical_count": 1463,
     "high_count": 691,
-    "first_scan": "2026-03-28T10:28:32.978754+00:00",
-    "last_scan": "2026-12-16T05:50:12.982889+00:00"
+    "first_scan": "2026-03-28T10:59:37.665969+00:00",
+    "last_scan": "2026-12-16T16:51:46.805840+00:00"
   }
 }
