@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-28T13:48:48.649607+00:00",
-      "eth_price": 2030.13671235195,
-      "block_range": "24756267 \u2014 24756466",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-28T14:29:06.221703+00:00",
       "eth_price": 2023.17833793942,
       "block_range": "24756468 \u2014 24756667",
@@ -136503,16 +136496,248 @@
           "recommended_action": "Flag the wallet for further monitoring, review any additional activity, and consider placing a watchlist on the sender address for future transfers. No immediate enforcement action is warranted, but keep an eye on subsequent transactions."
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-17T21:55:09.527534+00:00",
+      "eth_price": 1490.88,
+      "block_range": "26652673 \u2014 26652872",
+      "total_findings": 11,
+      "findings": [
+        {
+          "sender": "0xec15c20015e72748f03065ed80c41cb882e3fb66",
+          "receiver": "0x6818809eefce719e480a7526d76bd3e561526b46",
+          "receiver_label": "Privacy Pools (0xbow) Entrypoint",
+          "risk_score": 205,
+          "risk_level": "CRITICAL",
+          "tx_count": 3,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "privacy_protocol": 75
+          },
+          "what_happened": "The sender put three tiny, identical amounts of ETH\u2014each worth nothing\u2014into a privacy pool, basically trying to hide the fact that they moved money at all. It\u2019s like dropping three identical empty envelopes into a mystery box, hoping anyone looking will see no trace of what went in. The whole thing happened in a single block range, so the timing was very tight.",
+          "roast": "So the sender decided to play hide\u2011and\u2011seek with ETH, dropping zero\u2011value envelopes into a privacy pool. That\u2019s the kind of move that makes the AML engine shout, \u2018structuring!\u2019 (meaning the sender is smurfing, or making a bunch of tiny deposits to avoid detection) and \u2018peel_chain_linear!\u2019 (a layer of identical moves that look like a peel chain). And because they used a privacy protocol (not even the famous Tornado Cash, but still a privacy pool), the engine gave it a 75/100. Bottom line: this is the crypto equivalent of a magician who keeps pulling zero\u2011candy bags from a hat and hoping no one sees the trick.",
+          "risk_verdict": "CRITICAL (rule score 205)",
+          "recommended_action": "Flag the sender\u2019s wallet for manual compliance review, trace the source of the 0.432492 ETH balance, and monitor subsequent transactions for further suspicious activity."
+        },
+        {
+          "sender": "0x934b689ec753b4c926a27bbf8acad99fde7f392c",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.029454464107915,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A brand\u2011new wallet (zero days old) sent 0.0295 ETH (about $44) to a SideShift hot wallet. It's like dropping a small package into a drop\u2011box that automatically shuffles it into a different address without revealing the sender. There's no record of any previous activity, so the only evidence is this single deposit.",
+          "roast": "This transaction scored a solid 85 on the no_kyc_offramp radar\u2014meaning it hit a hot wallet that doesn't ask for your ID, perfect for the crypto version of a \"no ID\" convenience store. The sender's wallet is brand\u2011new, like a freshly printed check that never got used. With only one tiny transfer, it's basically a \"I just want to hide a few bucks\" scenario. If this were a real person, they'd probably be the kind who thinks mixing money is like mixing paint colors\u2014just to make the art look less suspicious. Bottom line: this is a classic \"I don't want to be found\" move.",
+          "risk_verdict": "MEDIUM risk due to high composite score and lack of KYC on a newly created wallet.",
+          "recommended_action": "MEDIUM (rule score 85)"
+        },
+        {
+          "sender": "0x828671056ad677930fa0a51e152bca3f7eb1b92c",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.015662555298111586,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A brand\u2011new wallet sent 0.0157 ETH (about $23) straight into a SideShift hot wallet, which is like dropping a cash envelope into a slot that hides who gave it to you. MEDIUM (rule score 85)",
+          "roast": "This is the classic \u2018no_kyc_offramp\u2019 scenario (meaning the sender sent money to a service that lets you pull it out without any identity check) and it scored a whopping 85 on the engine. Think of it as a guy showing up at a casino with a fresh chip stack, never having played there before, and immediately betting it all on a slot machine that never asks who he is. The fact that the wallet is brand new and the only move it made was a single ETH deposit into a hot wallet is basically the crypto equivalent of a suspicious one\u2011time trip to the cash\u2011only ATM in the middle of the night. MEDIUM (rule score 85)",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag the transaction for manual review, investigate the source of the sender\u2019s funds, and monitor for any subsequent activity involving the same addresses."
+        },
+        {
+          "sender": "0x1f9f9c788e635d80073b22668a490e4ec33476f1",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0045625986074175,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A brand\u2011new wallet just created on the blockchain sent a tiny amount of ETH (about $7) to a SideShift hot wallet. Think of it like dropping a small cash envelope into a mailbox that doesn't ask for your ID. The sender had no previous activity and the transaction is the only one from that address.",
+          "roast": "Well, look at that, a fresh\u2011out wallet doing the classic \u2018no\u2011KYC off\u2011ramp\u2019 trick. MEDIUM (rule score 85) It\u2019s like sending your money through a door that has no lock, hoping the guard never looks. The amount is tiny, but the pattern screams: \u2018I\u2019m new, I don\u2019t care about paperwork.\u2019",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag the transaction for manual review and request source\u2011of\u2011funds information. Monitor the wallet for additional activity or linkage to other high\u2011risk entities."
+        },
+        {
+          "sender": "0xabdc11b3fb65497fcaca7f999ea813defea51d0f",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0083524951615735,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "MEDIUM (rule score 85) It\u2019s like dropping a small cash tip into a slot that hides who sent it, hoping the money will disappear into the ether of anonymity.",
+          "roast": "Looks like someone just opened a brand\u2011new wallet and tried to sneak 12 bucks into a SideShift Hot Wallet. That\u2019s a classic \"no_kyc_offramp\" move (meaning the wallet sent funds to a hot wallet that doesn\u2019t require identity verification). If this were a real person, they'd be like, \"I found this wallet on a forum and thought I\u2019d play hide\u2011and\u2011seek with my money.\" The engine gave it an 85, which is basically a gold star for \"you\u2019re doing it right, buddy.\"",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual compliance review; monitor the address for future activity and consider linking to other suspicious patterns. If additional suspicious behavior emerges, consider reporting to relevant authorities."
+        },
+        {
+          "sender": "0xb419c2867ab3cbc78921660cb95150d95a94ce86",
+          "receiver": "0x6818809eefce719e480a7526d76bd3e561526b46",
+          "receiver_label": "Privacy Pools (0xbow) Entrypoint",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0,
+          "total_token_usd": 689.80144,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A single wallet sent about $690 worth of USDC (a stablecoin that tracks the US dollar) in two separate chunks to a privacy pool service. Think of it as dropping two packages of cash into a box that then redistributes the money so no one knows who started it.",
+          "roast": "Looks like someone decided to play hide\u2011and\u2011seek with their money, sending 539.8 and 150 USDC into a privacy pool \u2013 basically a \u2018Where\u2019s my money?\u2019 club. The engine slapped it an 80 because it matched the [stablecoin_mixing] rule (meaning it tried to hide the trail). It\u2019s like buying a ticket to the \u2018Anonymous Anonymous\u2019 show and hoping the audience never learns your name. MEDIUM (rule score 80)",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag the wallet for manual review by the compliance team; consider tracing downstream transactions for potential layering or structuring patterns."
+        },
+        {
+          "sender": "0x5120afc8e257a25ee06aa41b7ffff1a240f914c2",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 600.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A user sent $600 worth of USDT (a stablecoin that tracks the US dollar) to a hot wallet that belongs to SideShift, which is a service that mixes coins to hide their origin. Think of it like dropping a package into a slot that hides who sent it and then re\u2011sending it from a new address. MEDIUM (rule score 80)",
+          "roast": "Looks like someone just sent $600 of USDT straight into the SideShift Hot Wallet\u2014like dropping a pizza order into the wrong oven and hoping it still tastes good. MEDIUM (rule score 80) No SDN match here, so it's not a black\u2011list hit\u2014just a plain old 'mix it up' move. MEDIUM (rule score 80) Congrats, you just turned a simple transfer into a detective mystery!",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "MEDIUM (rule score 80) Document findings and consider placing a watchlist alert on the sender address."
+        },
+        {
+          "sender": "0x03bb48a117a495aed15d46467d3112c1a433980c",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 199.65007,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) This is like dropping a package into a slot that hides who sent it, making it harder to trace the origin. The sender's wallet has no obvious activity history, so it's a blank slate.",
+          "roast": "So, you sent 200 USDT to SideShift, the crypto equivalent of a secret Santa gift to a mysterious elf. The engine gave it a stablecoin_mixing score of 80\u2014like a 4.5-star rating for 'I don't know where this came from' service. MEDIUM (rule score 80) The rule flagged it because mixing is like a smelly casserole that everyone warns against. If this was a pizza place, you'd get a warning about undercooked dough.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Initiate a detailed review of the sender and receiver addresses, trace subsequent transactions for layering, and consider flagging the transaction for additional AML scrutiny. If the wallet remains unverified after investigation, request additional source of funds documentation."
+        },
+        {
+          "sender": "0xc814bc80d971f90da76dd0350cf65d4a25ea77c4",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 185.437698,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A single USDT payment of $185 was sent from an unknown wallet to a hot wallet that belongs to a service that mixes coins (SideShift). This is like someone dropping a cash envelope into a black\u2011box machine that scrambles the origin before sending it to a new address.",
+          "roast": "MEDIUM (rule score 80) MEDIUM (rule score 80) The sender wallet has zero ETH and no recorded history, so it\u2019s basically a ghost account. Bottom line: you\u2019ve got a suspicious transaction, but no black\u2011list hits yet.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag the transaction for manual review, investigate the sender's history, and monitor for additional activity to the same hot wallet or related addresses."
+        },
+        {
+          "sender": "0x8f10b468b06c6fd214b65f87778827f7d113f996",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 8.495168,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A person sent about $8 worth of USDC to a service called SideShift, which is known for mixing crypto to hide the source. It's like dropping a small pizza into a food truck\u2019s cash register that then sells it as if it came from a different kitchen.",
+          "roast": "MEDIUM (rule score 80) SideShift is basically the \"laundry service\" of crypto\u2014 it takes your socks (your coins) and returns them anonymous. The transfer was only about a cup of coffee in value, but the engine thinks it\u2019s a suspicious deposit because it\u2019s a single, clean move to a hot wallet. The sender\u2019s wallet has no history or balance, so it\u2019s like a mystery novel with no author. MEDIUM (rule score 80)",
+          "risk_verdict": "MEDIUM \u2014 the transaction triggers a high score on the stablecoin_mixing rule but is low-value and lacks additional red flags, warranting review.",
+          "recommended_action": "Flag the transaction for manual compliance review. Verify the sender\u2019s source of funds and cross\u2011reference with internal records; if no legitimate source is identified, consider reporting to the AML team."
+        },
+        {
+          "sender": "0x0000000000bbf5c5fd284e657f01bd000933c96d",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 27.094885,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 80.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6308,
-    "unique_senders": 4527,
+    "total_findings": 6319,
+    "unique_senders": 4534,
     "highest_score": 660,
-    "critical_count": 1463,
+    "critical_count": 1464,
     "high_count": 694,
-    "first_scan": "2026-03-28T13:48:48.649607+00:00",
-    "last_scan": "2026-12-17T12:37:39.939689+00:00"
+    "first_scan": "2026-03-28T14:29:06.221703+00:00",
+    "last_scan": "2026-12-17T21:55:09.527534+00:00"
   }
 }
