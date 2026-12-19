@@ -1,30 +1,30 @@
 # 🔥 AML Roaster Report
-**2026-12-19 11:39 UTC** · Ethereum Mainnet · ETH $1,568.32
-**Blocks:** 26663961 — 26664160 · **Watched Addresses:** 49 · **Detection Rules:** 13
+**2026-12-19 16:41 UTC** · Ethereum Mainnet · ETH $1,562.41
+**Blocks:** 26665467 — 26665666 · **Watched Addresses:** 49 · **Detection Rules:** 13
 **Engine:** NEXUS AML v2 (rule set from aml-detection-engine)
-**Coverage:** blocks 26663961 to 26664160 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
+**Coverage:** blocks 26665467 to 26665666 checked (about 40 min). 8 of 49 addresses. Each address is revisited about every 42 hours. Activity outside these windows is not checked. 8 addresses attempted, 8 addresses fully scanned, 0 fetch failures (0 Etherscan rate-limit, 0 other). AI commentary is limited to 25 highest-scoring findings.
 
 ---
 
-## Finding #1: MEDIUM — Score 75
+## Finding #1: MEDIUM — Score 85
 
 | | |
 |---|---|
-| **Sender** | `0x7a2ea6ab500c17fd9e11c5d6f26fd4b2c1afd465` |
-| **Target** | Railgun Relay (`0xfa7093cdd9ee6932b4...`) |
-| **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26664104-26664104 |
+| **Sender** | `0x190a92406d4bddbc5c7a16e6a87c270f2d9e3971` |
+| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
+| **Activity** | **1** tx totaling **0.0058 ETH** ($9) |
+| **Blocks** | 26665625-26665625 |
 
 ### 💬 What Happened
-The sender moved zero ETH into a Railgun Relay, which is like dropping a package into a slot that hides who actually sent it—no money moved, but the action signals the use of a privacy tool.
+MEDIUM (rule score 85) The sender had no previous activity and only one transaction, so it’s like a new person dropping a small package into a mysterious box that hides who sent it.
 
 ### 🔥 The Roast
-So, we have a wallet that’s been around for 361 days and just decided to play hide‑and‑seek with a Railgun Relay. According to the [privacy_protocol] rule (meaning the transaction is using a privacy protocol that’s not Tornado Cash), it got a solid 75 out of 100—so it’s not a complete ghost, but it’s definitely not a clear‑cut deal either. The sender’s balance is still 0.477826 ETH, so it’s like they’re borrowing a library book and never returning it, but the book’s still on the shelf. In short, it’s a neat little “I’m not giving you the address, but I’m not giving you the money either” trick, and the engine’s giving it a moderate warning sign.
+So we have a fresh wallet that just decided to play hide‑and‑seek with 9 bucks worth of crypto. It sent the coins straight to SideShift, the on‑chain version of a shady laundromat. No KYC? That’s like sending cash to a bank that doesn’t even ask for your ID. The engine gave it an 85 because it’s a classic ‘no‑KYC off‑ramp’ pattern – basically the blockchain equivalent of a ‘no‑ID, no‑question’ sign. If you’re looking for drama, this is the kind of move that makes regulators squint.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 75)**
+**MEDIUM – the transaction exhibits a high‑risk no‑KYC off‑ramp pattern with a new wallet and minimal prior activity, but lacks direct evidence of illicit intent.**
 
-Flag the transaction for manual review and monitor the sender’s future activity for additional layering or suspicious patterns. Consider performing a source‑of‑funds check and tracking any subsequent transactions that exit the Railgun Relay.
+Flag the transaction for manual review, verify the source of the 0.0058 ETH, and monitor the receiving SideShift address for subsequent activity.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -32,40 +32,40 @@ Flag the transaction for manual review and monitor the sender’s future activit
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 361 days |
-| Total Transactions | 3169 |
-| Current Balance | 0.477826 ETH |
+| Wallet Age | 0 days |
+| Total Transactions | 1 |
+| Current Balance | 0.000001 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (1 rules, composite score: 75):
-- **privacy_protocol** (+75) — Deposit to Railgun Relay — non-Tornado privacy protocol
+**Rules Triggered** (1 rules, composite score: 85):
+- **no_kyc_offramp** (+85) — Deposit to SideShift Hot Wallet — no-KYC off-ramp
 
 **SAR Narrative** *(for compliance teams)*:
-The transaction was flagged under Rule: privacy_protocol, scoring 75. The sender wallet is 361 days old with 3,169 total transactions and an active balance of 0.477826 ETH, indicating ongoing use of the network. No token transfers or value exchange occurred, but the movement to a Railgun Relay suggests the use of a non‑Tornado privacy protocol. This pattern raises moderate suspicion of potential layering or obfuscation activities requiring further review.
+The wallet address 0x190a92406d4bddbc5c7a16e6a87c270f2d9e3971, created on block 26665625, performed a single outgoing transfer of 0.0058 ETH to the SideShift Hot Wallet (0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2). According to Rule [no_kyc_offramp] (no‑KYC off‑ramp), the transaction matches a known high‑risk pattern for potential illicit asset movement. The wallet has no prior transaction history and holds a negligible balance, further indicating a possible attempt to obfuscate funds. Flag for further investigation.
 
 </details>
 
 ---
 
-## Finding #2: MEDIUM — Score 75
+## Finding #2: MEDIUM — Score 85
 
 | | |
 |---|---|
-| **Sender** | `0x167051ad9f7cc8eb7d48cc5a55028973a30908d7` |
-| **Target** | Railgun Relay (`0xfa7093cdd9ee6932b4...`) |
-| **Activity** | **1** tx totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26664097-26664097 |
+| **Sender** | `0x6f24d910dfd2c9847eba88cde1ac66111ef891ca` |
+| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
+| **Activity** | **1** tx totaling **0.0049 ETH** ($8) |
+| **Blocks** | 26665498-26665498 |
 
 ### 💬 What Happened
-The wallet 0x167051ad9f7cc8eb7d48cc5a55028973a30908d7 sent a tiny, zero‑value packet of ETH to a Railgun Relay address. This is like dropping a note into a mailbox that hides who wrote it, but the note contains nothing at all. The transaction was a single, 0‑value move on the Ethereum blockchain.
+A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.
 
 ### 🔥 The Roast
-So, we have a 45‑day old wallet with only 10 tiny moves, and it decided to play hide‑and‑seek with a Railgun Relay. A score of 75 on the privacy_protocol means it’s not a casual doodle—this is the crypto equivalent of a secret handshake at a club that only accepts VIPs. Even though the ETH amount is zero, the wallet is still showing off its love for privacy like a kid who refuses to share the last cookie. If you thought a 0‑value send was harmless, think again—privacy protocols are the blockchain’s version of a magician’s hat. And 75? That’s like a warning sign that says, “Hey, we’re watching you.”
+Even our AI refused to look at this transaction.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM – the use of a privacy protocol with a low‑value, recent wallet raises a moderate AML risk that merits review.**
+**MEDIUM (rule score 85)**
 
-Flag the transaction for manual investigation, verify the source of the wallet and any linked addresses, and monitor for additional activity involving privacy protocols.
+Flag for manual review.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -73,40 +73,40 @@ Flag the transaction for manual investigation, verify the source of the wallet a
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 45 days |
-| Total Transactions | 10 |
-| Current Balance | 0.000337 ETH |
+| Wallet Age | 0 days |
+| Total Transactions | 1 |
+| Current Balance | 0.000001 ETH |
 | Days Since Last Activity | 0 |
 
-**Rules Triggered** (1 rules, composite score: 75):
-- **privacy_protocol** (+75) — Deposit to Railgun Relay — non-Tornado privacy protocol
+**Rules Triggered** (1 rules, composite score: 85):
+- **no_kyc_offramp** (+85) — Deposit to SideShift Hot Wallet — no-KYC off-ramp
 
 **SAR Narrative** *(for compliance teams)*:
-Transaction 0x167051ad9f7cc8eb7d48cc5a55028973a30908d7 to railgun relay fa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9 on block 26664097 triggers rule privacy_protocol (score 75). Evidence includes a 0‑value ETH transfer to a known privacy protocol address, wallet age of 45 days, 10 total transactions, and no prior balance. MEDIUM (rule score 75) No SDN match is present. The transaction warrants further human review per internal escalation procedures.
+Automated commentary unavailable for this finding; the verdict is based on the rule score alone.
 
 </details>
 
 ---
 
-## Finding #3: MEDIUM — Score 75
+## Finding #3: MEDIUM — Score 80
 
 | | |
 |---|---|
-| **Sender** | `0xce37ff3b1626fefa89ada9639ac21c8c52cfe3f0` |
-| **Target** | Railgun Relay (`0xfa7093cdd9ee6932b4...`) |
-| **Activity** | **2** txs totaling **0.0000 ETH** ($0) |
-| **Blocks** | 26663970-26664079 |
+| **Sender** | `0xb3a583b6fd589eb0e66e2c6496f5af4920e3b94f` |
+| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
+| **Activity** | **1** token transfer totaling **$5** (5 USDT) |
+| **Blocks** | 26665629-26665629 |
 
 ### 💬 What Happened
-A wallet sent zero Ethereum to a Railgun relay, which is like tossing a coin into a black box that hides who it came from. The two tiny transfers add up to nothing, but they still hit a privacy service that scrambles ownership.
+MEDIUM (rule score 80) Think of it like dropping a small parcel into a slot that scrambles its origin so no one can trace who sent it.
 
 ### 🔥 The Roast
-So this person decided to play hide‑and‑seek with their ETH, sending 0.0000 in two separate attempts—like dropping a candy into a slot machine that only shows the jackpot amount. The AML engine gave it a 75 because Railgun is a privacy protocol (meaning the transaction is wrapped in a cryptographic cloak). It's basically the digital equivalent of a 'whoops, I forgot my wallet key' moment. But hey, at least the balance stayed in the wallet, not a black hole.
+So we have a $5 tip for SideShift Hot Wallet. That's like giving your neighbor a $5 pizza bill and hoping the receipt is lost in a laundromat. MEDIUM (rule score 80) MEDIUM (rule score 80) Maybe the sender is trying to hide the fact that they just got a new crypto wallet and forgot their last activity date. Or maybe they’re just playing hide‑and‑seek with their funds.
 
 ### 🎯 Verdict & Next Steps
-**MEDIUM (rule score 75)**
+**MEDIUM — the transaction matches a stablecoin mixing pattern with no additional red flags, indicating a moderate risk of layering but lacking corroborating evidence of illicit activity.**
 
-Review the sender’s prior transaction history for a legitimate source of funds, confirm the purpose of the Railgun deposit, and monitor subsequent activity for patterns of layering or obfuscation.
+Flag the transaction for internal review and monitor the sender wallet for additional transfers. Consider adding the address to a watchlist for future monitoring.
 
 <details>
 <summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
@@ -114,16 +114,98 @@ Review the sender’s prior transaction history for a legitimate source of funds
 **Sender Wallet:**
 | Metric | Value |
 |--------|-------|
-| Wallet Age | 348 days |
-| Total Transactions | 1912 |
-| Current Balance | 0.362097 ETH |
-| Days Since Last Activity | 0 |
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
 
-**Rules Triggered** (1 rules, composite score: 75):
-- **privacy_protocol** (+75) — Deposit to Railgun Relay — non-Tornado privacy protocol
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $5 total (USDT) from 1 unique sender(s)
 
 **SAR Narrative** *(for compliance teams)*:
-The sender (0xce37ff3b1626fefa89ada9639ac21c8c52cfe3f0) executed two zero‑value ETH transfers to the Railgun Relay address (0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9) within blocks 26663970–26664079. According to Rule [privacy_protocol], any transfer to a privacy‑enhancing protocol (e.g., Railgun) is flagged for potential layering or obfuscation. The composite score of 75 indicates a medium‑risk pattern, warranting further investigation. MEDIUM (rule score 75)
+The transaction involves a single stablecoin (USDT) transfer of $5 from address 0xb3a583b6fd589eb0e66e2c6496f5af4920e3b94f to address 0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2 (SideShift Hot Wallet) in block 26665629. This matches rule [stablecoin_mixing], which identifies transfers of stablecoins to addresses known to operate as mixers. The sender’s wallet has no known transaction history and no balance, indicating a new or dormant account. MEDIUM (rule score 80) Further human review is recommended to assess potential layering or structuring activities.
+
+</details>
+
+---
+
+## Finding #4: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0xaea929d8a6aea3a75f0dacc128e760c6b444493d` |
+| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
+| **Activity** | **1** token transfer totaling **$3** (3 USDT) |
+| **Blocks** | 26665538-26665538 |
+
+### 💬 What Happened
+MEDIUM (rule score 80) Think of it as sending a tiny package into a mysterious drop box that hides who actually dropped it. The transaction was simple, just one movement of stablecoin, and the sender’s history is basically a blank slate.
+
+### 🔥 The Roast
+MEDIUM (rule score 80) MEDIUM (rule score 80) The sender’s wallet is older than a fossil, but with no activity logs, it’s like showing up to a party with a name tag that says ‘unknown’. This is the kind of move that says, ‘I’m not a big fish, but I’m definitely a fish.’
+
+### 🎯 Verdict & Next Steps
+**MEDIUM risk due to stablecoin mixing activity.**
+
+Flag the transaction for further review and monitor the sender wallet for subsequent activity. MEDIUM (rule score 80)
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $3 total (USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+Transaction: 0xaea929d8a6aea3a75f0dacc128e760c6b444493d → 0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2, amount 3.0017 USDT, block 26665538. MEDIUM (rule score 80) Composite score: 80, indicating moderate risk. Evidence: single transaction to SideShift Hot Wallet, no prior activity, and high mixing pattern score.
+
+</details>
+
+---
+
+## Finding #5: MEDIUM — Score 80
+
+| | |
+|---|---|
+| **Sender** | `0x23b923df952fb42c79da97e3a2d908d7bdca349a` |
+| **Target** | SideShift Hot Wallet (`0xcdd37ada79f589c15b...`) |
+| **Activity** | **1** token transfer totaling **$30** (30 USDT) |
+| **Blocks** | 26665501-26665501 |
+
+### 💬 What Happened
+A user sent about $30 worth of USDT (a type of digital dollar that stays at roughly $1 each) to a hot wallet that belongs to a service called SideShift. Think of it like dropping a small parcel into a box that hides who actually dropped it—there’s no easy way to see where the money originally came from. The transaction was the only one in that block, and the sender’s address doesn’t have a clear history, so the chain of custody is a bit murky.
+
+### 🔥 The Roast
+So our friend 0x23b923df952fb42c79da97e3a2d908d7bdca349a decided to toss $30 of USDT into the SideShift Hot Wallet—basically the digital equivalent of mailing a $30 bill to a dumpster. MEDIUM (rule score 80) MEDIUM (rule score 80) MEDIUM (rule score 80) Who knew $30 could be so dramatic?
+
+### 🎯 Verdict & Next Steps
+**MEDIUM (rule score 80)**
+
+Flag this transaction for manual review to confirm the source of funds and monitor the sender’s subsequent activity. Consider adding the sender address to the watchlist for any future movements.
+
+<details>
+<summary>📊 Wallet Profile & Engine Details (click to expand)</summary>
+
+**Sender Wallet:**
+| Metric | Value |
+|--------|-------|
+| Wallet Age | ? days |
+| Total Transactions | ? |
+| Current Balance | 0.000000 ETH |
+| Days Since Last Activity | ? |
+
+**Rules Triggered** (1 rules, composite score: 80):
+- **stablecoin_mixing** (+80) — 1 stablecoin transfer(s) to SideShift Hot Wallet: $30 total (USDT) from 1 unique sender(s)
+
+**SAR Narrative** *(for compliance teams)*:
+The transaction involves a single stablecoin transfer of USDT 30.0000 to the SideShift Hot Wallet (address 0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2), identified by rule stablecoin_mixing. The sender’s wallet (0x23b923df952fb42c79da97e3a2d908d7bdca349a) has an unknown age and no recorded transaction history, raising concern for potential mixing activity. The composite score of 80 triggers a medium‑risk alert under AML rule stablecoin_mixing, warranting further investigation.
 
 </details>
 
@@ -131,15 +213,17 @@ The sender (0xce37ff3b1626fefa89ada9639ac21c8c52cfe3f0) executed two zero‑valu
 
 ## Scan Summary
 
-**3 suspicious findings** detected across 3 unique wallets. Highest risk score: **75**.
+**5 suspicious findings** detected across 5 unique wallets. Highest risk score: **85**.
 
 | | |
 |---|---|
 | 🔴 CRITICAL | 0 |
 | 🟠 HIGH | 0 |
-| Wallets flagged | 3 |
-| Suspicious value | 0.0000 ETH ($0) |
-| Blocks scanned | 26663961 — 26664160 |
+| Wallets flagged | 5 |
+| Suspicious value | 0.0107 ETH ($17) + $38 in stablecoins |
+| Blocks scanned | 26665467 — 26665666 |
 
 ---
 *AML Roaster v2 — NEXUS Engine · 13 detection rules · automated scan*
+
+Automated commentary unavailable for 1 of 5 attempted analyses this run.

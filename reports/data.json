@@ -1,154 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-28T17:54:44.000684+00:00",
-      "eth_price": 2018.67008060836,
-      "block_range": "24757493 \u2014 24757692",
-      "total_findings": 5,
-      "findings": [
-        {
-          "sender": "0x7cc467458756e7a2629dab0b356b4803ccbf849b",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 570,
-          "risk_level": "CRITICAL",
-          "tx_count": 21,
-          "total_eth": 407.1,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "novel_wallet_dump",
-            "whale_transfer",
-            "structuring",
-            "exit_rush",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "novel_wallet_dump": 100,
-            "whale_transfer": 50,
-            "structuring": 50,
-            "exit_rush": 40,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady money laundering front and handing over nearly a million dollars in cash, but instead of cash, it's cryptocurrency. That's basically what happened here, as someone sent a huge amount of Ethereum (over $821,000) to a service called Tornado Cash, which is like a digital laundry machine for money. This service was even sanctioned by the U.S. government for helping bad actors clean their dirty money, so it's a major red flag.",
-          "roast": "Wow, this sender is either incredibly naive or downright nefarious, scoring 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist, like a 'most wanted' list for financial criminals). They also got a perfect score of 100 for directly depositing into a sanctioned mixer, Tornado Cash, which is like walking into a known money laundering operation and asking for a 'deluxe wash cycle'. And let's not forget the 100 points for novel wallet dump, because who needs a wallet with a history, right? It's like they took every red flag, threw it in a blender, and hit puree.",
-          "risk_verdict": "CRITICAL \u2014 the transaction involves a sanctioned entity and exhibits patterns consistent with money laundering and threshold avoidance, posing a significant risk to the integrity of the financial system.",
-          "recommended_action": "Immediately flag this transaction and the involved parties for further investigation, and consider filing a Suspicious Activity Report (SAR) with FinCEN. It's also crucial to monitor any subsequent transactions related to this wallet and the sanctioned service for any signs of continued suspicious activity."
-        },
-        {
-          "sender": "0xd04e9f0945dea8373d882c730e2c93a74b591796",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 530,
-          "risk_level": "CRITICAL",
-          "tx_count": 6,
-          "total_eth": 0.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "mixer_contract_call",
-            "structuring",
-            "peel_chain_linear",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "mixer_contract_call": 70,
-            "structuring": 70,
-            "peel_chain_linear": 60,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a store that's known for helping bad guys launder their dirty money, and then trying to make it look like nothing's going on by breaking up your transactions into tiny, identical pieces. That's basically what's happening here - someone is sending money to a service called Tornado Cash, which is like a money-laundering machine, and they're doing it in a way that tries to avoid detection. It's like trying to sneak past a security guard by pretending you're just a harmless tourist.",
-          "roast": "This guy scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big, fat, red flag waving over their head saying 'I'm a bad guy!' They're also using a mixer (think of it like a washing machine for dirty money) to try and clean their cash, and they're doing it in a super suspicious way - all 6 deposits are identical, which is like trying to sneak a cookie by breaking it into tiny pieces and hoping no one notices. And let's not forget the structuring (basically, breaking up transactions into smaller pieces to avoid detection) and the peel chain linear (a fancy way of saying they're trying to layer their transactions to hide the origin of the money) - this guy's got all the hallmarks of a money launderer!",
-          "risk_verdict": "CRITICAL \u2014 the sender's interactions with a sanctioned entity and suspicious transaction patterns pose a significant risk of money laundering and terrorist financing.",
-          "recommended_action": "Immediately flag this transaction and the sender's wallet for further review, and consider reporting this activity to the relevant authorities. It's also a good idea to monitor this wallet's activity closely for any future suspicious transactions."
-        },
-        {
-          "sender": "0xd0b9b6674b77befd88884d2bdeea979c023938e8",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 400,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 0.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "mixer_contract_call",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "mixer_contract_call": 70,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady money laundering front, but instead of cash, it's a crypto transaction. That's basically what happened here, as someone sent a tiny amount of crypto to a place called Tornado Cash, which is like a secret laundry service for dirty money. It's a big red flag because Tornado Cash has been banned by the U.S. government for helping bad guys like North Korea's hackers",
-          "roast": "This sender scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big neon sign saying 'I'm a money launderer'. They also got a high score for using a mixer (think of it like a crypto washing machine for dirty money) and trying to avoid regular exchanges where people have to show their IDs. It's like they're trying to sneak around the system, but our AML engine caught them red-handed. And with a wallet age of over 2.5 years and nearly 2000 transactions, this isn't their first rodeo",
-          "risk_verdict": "CRITICAL \u2014 the transaction involves a direct interaction with a sanctioned entity, posing a significant risk of money laundering and terrorist financing",
-          "recommended_action": "Immediately freeze any assets associated with the sender's wallet and conduct a thorough investigation into the source of funds and the intent behind the transaction. File a Suspicious Activity Report (SAR) with the Financial Crimes Enforcement Network (FinCEN) as soon as possible"
-        },
-        {
-          "sender": "0xf0f0125ea0802ff1f4f9b964cafe070bdf3fe7c6",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 392,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 1.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "novel_wallet_dump",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "novel_wallet_dump": 62,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady store that's known for helping bad people hide their money, and putting a large sum of cash into a machine that mixes it with other money to disguise where it came from. That's basically what happened here, but with cryptocurrency instead of cash. Someone sent a significant amount of cryptocurrency, about $2,019 worth, to a service called Tornado Cash, which is like a digital laundry machine for money, and it's been flagged by the U.S. government for helping criminals.",
-          "roast": "This guy just scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist, like a 'most wanted' list for bad guys), and 100 on the mixer_touch (basically, they directly deposited into a known money-laundering service, Tornado Cash). They also got 62 points for novel_wallet_dump, which is like a 'burner wallet' - a brand new wallet used just once, probably to try and stay under the radar. And to top it all off, they avoided using a legitimate exchange, which is like trying to sneak into a party without checking in at the door, scoring 30 on exchange_avoidance. Yeah, this doesn't look suspicious at all.",
-          "risk_verdict": "CRITICAL \u2014 The direct interaction with a sanctioned entity and the use of a cryptocurrency mixer pose a significant risk of money laundering and terrorist financing.",
-          "recommended_action": "Immediately flag this transaction for further review and consider reporting it to the relevant authorities, such as the Financial Crimes Enforcement Network (FinCEN), as it may indicate a serious attempt to launder funds or evade sanctions. Additionally, monitor the sender's wallet and related transactions for any further suspicious activity."
-        },
-        {
-          "sender": "0x922812f6b1e28ce92c7bef07091b21c8b85692fa",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 360,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 10.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "high_value",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "high_value": 30,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady store that's known for helping bad people hide their dirty money, and then handing them a briefcase full of cash. That's basically what happened here, but instead of a store, it's a crypto mixing service called Tornado Cash, and instead of cash, it's a large amount of cryptocurrency worth over $20,000. This service was even sanctioned by the U.S. government for helping launder billions of dollars, including money stolen by hackers from North Korea.",
-          "roast": "This sender scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big red flag waving over their head saying 'I'm involved in some shady stuff'. They also got a 100 on the mixer_touch score, which is like a badge of honor for trying to hide their tracks by using a sanctioned crypto mixer. And to top it all off, they got a 30 on the high_value score for transferring a whopping $20,000 worth of ETH, which is like throwing a big party and inviting all the regulatory agencies to come and take a closer look.",
-          "risk_verdict": "CRITICAL \u2014 The transaction involves a direct interaction with a sanctioned entity, indicating a high risk of money laundering and potential support of illicit activities.",
-          "recommended_action": "Immediately flag this transaction for further review and consider filing a Suspicious Activity Report (SAR) with the Financial Crimes Enforcement Network (FinCEN). It's also recommended to freeze any related assets and conduct a thorough investigation into the sender's wallet and transaction history to determine the source and intended use of the funds."
-        }
-      ]
-    },
-    {
       "timestamp": "2026-03-28T18:35:25.847915+00:00",
       "eth_price": 2020.63956276572,
       "block_range": "24757698 \u2014 24757897",
@@ -139274,16 +139126,124 @@
           "recommended_action": "Review the sender\u2019s prior transaction history for a legitimate source of funds, confirm the purpose of the Railgun deposit, and monitor subsequent activity for patterns of layering or obfuscation."
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-19T16:41:31.558724+00:00",
+      "eth_price": 1562.41,
+      "block_range": "26665467 \u2014 26665666",
+      "total_findings": 5,
+      "findings": [
+        {
+          "sender": "0x190a92406d4bddbc5c7a16e6a87c270f2d9e3971",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.005751137392145907,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "MEDIUM (rule score 85) The sender had no previous activity and only one transaction, so it\u2019s like a new person dropping a small package into a mysterious box that hides who sent it.",
+          "roast": "So we have a fresh wallet that just decided to play hide\u2011and\u2011seek with 9 bucks worth of crypto. It sent the coins straight to SideShift, the on\u2011chain version of a shady laundromat. No KYC? That\u2019s like sending cash to a bank that doesn\u2019t even ask for your ID. The engine gave it an 85 because it\u2019s a classic \u2018no\u2011KYC off\u2011ramp\u2019 pattern \u2013 basically the blockchain equivalent of a \u2018no\u2011ID, no\u2011question\u2019 sign. If you\u2019re looking for drama, this is the kind of move that makes regulators squint.",
+          "risk_verdict": "MEDIUM \u2013 the transaction exhibits a high\u2011risk no\u2011KYC off\u2011ramp pattern with a new wallet and minimal prior activity, but lacks direct evidence of illicit intent.",
+          "recommended_action": "Flag the transaction for manual review, verify the source of the 0.0058 ETH, and monitor the receiving SideShift address for subsequent activity."
+        },
+        {
+          "sender": "0x6f24d910dfd2c9847eba88cde1ac66111ef891ca",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.00492143934995092,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xb3a583b6fd589eb0e66e2c6496f5af4920e3b94f",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 4.777238,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) Think of it like dropping a small parcel into a slot that scrambles its origin so no one can trace who sent it.",
+          "roast": "So we have a $5 tip for SideShift Hot Wallet. That's like giving your neighbor a $5 pizza bill and hoping the receipt is lost in a laundromat. MEDIUM (rule score 80) MEDIUM (rule score 80) Maybe the sender is trying to hide the fact that they just got a new crypto wallet and forgot their last activity date. Or maybe they\u2019re just playing hide\u2011and\u2011seek with their funds.",
+          "risk_verdict": "MEDIUM \u2014 the transaction matches a stablecoin mixing pattern with no additional red flags, indicating a moderate risk of layering but lacking corroborating evidence of illicit activity.",
+          "recommended_action": "Flag the transaction for internal review and monitor the sender wallet for additional transfers. Consider adding the address to a watchlist for future monitoring."
+        },
+        {
+          "sender": "0xaea929d8a6aea3a75f0dacc128e760c6b444493d",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 3.001741,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) Think of it as sending a tiny package into a mysterious drop box that hides who actually dropped it. The transaction was simple, just one movement of stablecoin, and the sender\u2019s history is basically a blank slate.",
+          "roast": "MEDIUM (rule score 80) MEDIUM (rule score 80) The sender\u2019s wallet is older than a fossil, but with no activity logs, it\u2019s like showing up to a party with a name tag that says \u2018unknown\u2019. This is the kind of move that says, \u2018I\u2019m not a big fish, but I\u2019m definitely a fish.\u2019",
+          "risk_verdict": "MEDIUM risk due to stablecoin mixing activity.",
+          "recommended_action": "Flag the transaction for further review and monitor the sender wallet for subsequent activity. MEDIUM (rule score 80)"
+        },
+        {
+          "sender": "0x23b923df952fb42c79da97e3a2d908d7bdca349a",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 30.0,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A user sent about $30 worth of USDT (a type of digital dollar that stays at roughly $1 each) to a hot wallet that belongs to a service called SideShift. Think of it like dropping a small parcel into a box that hides who actually dropped it\u2014there\u2019s no easy way to see where the money originally came from. The transaction was the only one in that block, and the sender\u2019s address doesn\u2019t have a clear history, so the chain of custody is a bit murky.",
+          "roast": "So our friend 0x23b923df952fb42c79da97e3a2d908d7bdca349a decided to toss $30 of USDT into the SideShift Hot Wallet\u2014basically the digital equivalent of mailing a $30 bill to a dumpster. MEDIUM (rule score 80) MEDIUM (rule score 80) MEDIUM (rule score 80) Who knew $30 could be so dramatic?",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag this transaction for manual review to confirm the source of funds and monitor the sender\u2019s subsequent activity. Consider adding the sender address to the watchlist for any future movements."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
     "total_findings": 6445,
-    "unique_senders": 4590,
+    "unique_senders": 4593,
     "highest_score": 660,
-    "critical_count": 1481,
+    "critical_count": 1476,
     "high_count": 719,
-    "first_scan": "2026-03-28T17:54:44.000684+00:00",
-    "last_scan": "2026-12-19T11:39:52.331350+00:00"
+    "first_scan": "2026-03-28T18:35:25.847915+00:00",
+    "last_scan": "2026-12-19T16:41:31.558724+00:00"
   }
 }
