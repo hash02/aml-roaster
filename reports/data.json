@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-28T16:29:18.737809+00:00",
-      "eth_price": 2027.78831818546,
-      "block_range": "24757069 \u2014 24757268",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-28T17:02:15.355688+00:00",
       "eth_price": 2023.6796958496,
       "block_range": "24757232 \u2014 24757431",
@@ -139217,16 +139210,98 @@
       "block_range": "26659788 \u2014 26659987",
       "total_findings": 0,
       "findings": []
+    },
+    {
+      "timestamp": "2026-12-19T04:22:53.962856+00:00",
+      "eth_price": 1557.91,
+      "block_range": "26661786 \u2014 26661985",
+      "total_findings": 3,
+      "findings": [
+        {
+          "sender": "0x000000cd6521ed1a65fae0678ea15af4eead74fe",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 330,
+          "risk_level": "CRITICAL",
+          "tx_count": 6,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "structuring",
+            "peel_chain_linear",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The wallet sent six tiny, identical packets of nothing (zero ETH) into a special mixing service that scrambles who sent the money, like putting six identical envelopes into a slot that hides the sender\u2019s name. Even though nothing was actually transferred, the pattern of the deposits looks like someone is trying to hide the origin of money in a very precise way.",
+          "roast": "So this guy decided to play hide\u2011and\u2011seek with his ETH by dropping six identical zero\u2011value packets into a mixer. It\u2019s like showing up to a party with six empty boxes and hoping nobody notices you\u2019re the one bringing them. The mixer_touch rule hit 100 (meaning the wallet touched a known mixer), mixer_contract_call scored 70 (a zero\u2011value call to the router, probably a stealthy withdrawal), structuring also 70 (all the same amount, textbook smurfing), peel_chain_linear 60 (six in a row, like a conveyor belt of empty packets), and exchange_avoidance 30 (choosing the mixer over a legit exchange). Basically, he\u2019s doing the \u201cI have nothing, but I\u2019m still a bad guy\u201d routine.",
+          "risk_verdict": "CRITICAL \u2014 the combination of zero\u2011value mixer deposits, identical amounts, sequential pattern, and use of a known mixer signals a high likelihood of layering and structuring activity requiring immediate review.",
+          "recommended_action": "CRITICAL (rule score 330)"
+        },
+        {
+          "sender": "0x03392600086874456e08d2bac104380bcdebcfc0",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A wallet sent a tiny, zero\u2011value transaction to a privacy service called Tornado Cash, which is like dropping a note into a black box that scrambles who you are. The note never actually moved any money, but it still went through the mixer\u2019s router, hiding the source of any future funds that might come out of it.",
+          "roast": "So our friend 0x033926\u2026 decided to play hide and seek with a mixer. The first rule hit (mixer_touch, score 100) says the wallet touched the Tornado Cash router, a known privacy blackhole. Then we get a second hit (mixer_contract_call, score 70) \u2013 a zero\u2011value contract call, basically shouting into the void with no money. And the cherry on top: exchange_avoidance (score 30) \u2013 the wallet is skipping the normal exchange lane, probably to dodge KYC. In plain English, this wallet is basically saying, \"I don\u2019t care about being tracked, just send me to the privacy party!\"",
+          "risk_verdict": "CRITICAL \u2014 the composite score of 200 and multiple high\u2011risk mixer rule triggers warrant immediate manual review.",
+          "recommended_action": "Flag this transaction for AML review and monitor the wallet for future high\u2011value movements. If the wallet re\u2011enters the network with substantial funds, consider escalating to the compliance team for deeper investigation."
+        },
+        {
+          "sender": "0xcd61b593b1e6540e19a126e19b072dc367327d39",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 130,
+          "risk_level": "HIGH",
+          "tx_count": 2,
+          "total_eth": 2.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A user sent 2 ETH, split into two equal parts, straight into a privacy service that scrambles who sent the money, like putting a package in a box and sending it to a drop box with no trace of the sender.",
+          "roast": "Looks like the wallet decided to play hide\u2011and\u2011seek with the regulators by slipping 2 ETH into a mixer. That\u2019s a 100\u2011point mixer_touch hit, meaning the engine is basically shouting, \"Hey, you\u2019re using a known privacy tool!\" The 30\u2011point exchange_avoidance says the user is steering clear of any exchange that would ask for ID, which is like going to a secret club where you can\u2019t show your ID. Bottom line: this is a red flag faster than a spam email.",
+          "risk_verdict": "HIGH \u2014 the combination of mixer usage and avoidance of regulated exchanges, along with a high composite score, indicates significant risk.",
+          "recommended_action": "Flag the transaction for manual review by the compliance team and request additional context on the source and intended use of the funds. Consider monitoring the wallet for future activity and cross\u2011checking against known suspicious patterns."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6442,
-    "unique_senders": 4588,
+    "total_findings": 6445,
+    "unique_senders": 4589,
     "highest_score": 660,
-    "critical_count": 1482,
-    "high_count": 718,
-    "first_scan": "2026-03-28T16:29:18.737809+00:00",
-    "last_scan": "2026-12-18T21:41:32.142234+00:00"
+    "critical_count": 1484,
+    "high_count": 719,
+    "first_scan": "2026-03-28T17:02:15.355688+00:00",
+    "last_scan": "2026-12-19T04:22:53.962856+00:00"
   }
 }
