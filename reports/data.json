@@ -1,64 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-28T20:26:03.674558+00:00",
-      "eth_price": 2022.22208542321,
-      "block_range": "24758250 \u2014 24758449",
-      "total_findings": 2,
-      "findings": [
-        {
-          "sender": "0x000000cd6521ed1a65fae0678ea15af4eead74fe",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 400,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 0.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "mixer_contract_call",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "mixer_contract_call": 70,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady store that's known for helping bad guys launder their dirty money, and you're essentially handing them a briefcase full of cash. That's what happened here, but instead of a store, it's a crypto mixing service called Tornado Cash, which is like a digital laundry machine for money. The person sending the money is basically using this service to mix their funds with others, making it hard to track where the money came from or where it's going.",
-          "roast": "This sender is either really bad at hiding their tracks or they're trying to win an award for 'most obvious money laundering attempt'. They scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big red flag waving over their head saying 'I'm involved in some shady stuff'. And to make matters worse, they're using a mixer (think of it like a washing machine for dirty money) to try and cover their tracks, which earned them a mixer_touch score of 100. It's like they're trying to scream 'I'm laundering money!' without actually saying it out loud.",
-          "risk_verdict": "CRITICAL \u2014 the transaction involves a direct interaction with a sanctioned entity, indicating a high risk of money laundering or terrorist financing activity.",
-          "recommended_action": "Immediately flag this transaction for further review and consider filing a Suspicious Activity Report (SAR) with the Financial Crimes Enforcement Network (FinCEN). It's also recommended to freeze any related assets and conduct a thorough investigation into the sender's wallet activity to determine the source and destination of the funds."
-        },
-        {
-          "sender": "0xc49415493eb3ec64a0f13d8aa5056f1cfc4ce35c",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 330,
-          "risk_level": "CRITICAL",
-          "tx_count": 1,
-          "total_eth": 1.0,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine you're trying to deposit money into a bank, but instead of going to a real bank, you're putting it into a shady laundry service that's known for helping bad people clean their dirty money. That's basically what happened here - someone sent a bunch of cryptocurrency to a service called Tornado Cash, which is like a digital laundry for money. This service was specifically flagged by the US government for helping bad actors, like North Korean hackers, clean their stolen funds.",
-          "roast": "Wow, it looks like someone scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist) - that's like getting a golden ticket to the 'I'm a potential money launderer' club. And with a mixer_touch score of 100, it's clear they're trying to mix their dirty ETH with other people's clean money, like a digital game of dirty laundry bingo. They also got a 30 for exchange_avoidance, because who needs legitimate exchanges with pesky KYC/AML controls when you can just use a shady mixer instead?",
-          "risk_verdict": "CRITICAL - this transaction involves a direct interaction with a sanctioned entity, posing a significant risk of money laundering and terrorist financing.",
-          "recommended_action": "Immediately freeze the sender's assets and conduct a thorough investigation into their wallet activity to determine the source and intended use of the funds. Additionally, consider reporting this transaction to the relevant authorities, such as FinCEN, for further review and potential action."
-        }
-      ]
-    },
-    {
       "timestamp": "2026-03-28T20:55:43.451743+00:00",
       "eth_price": 2022.80657482412,
       "block_range": "24758399 \u2014 24758598",
@@ -142007,16 +141949,46 @@
       "block_range": "26671180 \u2014 26671379",
       "total_findings": 0,
       "findings": []
+    },
+    {
+      "timestamp": "2026-12-20T16:59:16.956673+00:00",
+      "eth_price": 1542.78,
+      "block_range": "26672737 \u2014 26672936",
+      "total_findings": 1,
+      "findings": [
+        {
+          "sender": "0xcb6992ef1c90674f1cffb834ef785617424afafa",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 150,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 100.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "whale_transfer",
+            "mixer_touch"
+          ],
+          "rule_scores": {
+            "whale_transfer": 50,
+            "mixer_touch": 100
+          },
+          "what_happened": "A single Ethereum transfer of 100 ETH (about $154,000) was sent from a wallet to the Tornado Cash Router, a service that mixes coins to hide their origin. It's like dropping a big package into a slot that scrambles its sender before it gets delivered. The sender's wallet is empty now and we don't know how long it has been around.",
+          "roast": "So, this wallet decided to play a game of hide-and-seek with 100 ETH\u2014like a billionaire tiptoeing into a secret club. The address hit the mixer (Tornado Cash, a service that scrambles coins so you can\u2019t tell where they came from). The engine gave it a 150/200 score, meaning the whale hit the mixer like a fish in a net\u2014big fish, big mixer, big risk. It's like someone tried to smuggle a $154k pizza delivery through a tunnel that was shut down years ago\u2014just in case you missed the fact the tunnel was closed, but it's still a red flag. The system is saying: 'Stop, this is suspicious, check the logs, or else.'",
+          "risk_verdict": "CRITICAL \u2014 The transaction combines a high-value transfer with direct use of a known mixer, yielding a composite score of 150, which exceeds the internal threshold for high\u2011risk activity.",
+          "recommended_action": "Flag the transaction for manual review by the AML compliance team. CRITICAL (rule score 150)"
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6581,
-    "unique_senders": 4661,
+    "total_findings": 6580,
+    "unique_senders": 4662,
     "highest_score": 660,
-    "critical_count": 1495,
+    "critical_count": 1494,
     "high_count": 733,
-    "first_scan": "2026-03-28T20:26:03.674558+00:00",
-    "last_scan": "2026-12-20T11:46:30.590820+00:00"
+    "first_scan": "2026-03-28T20:55:43.451743+00:00",
+    "last_scan": "2026-12-20T16:59:16.956673+00:00"
   }
 }
