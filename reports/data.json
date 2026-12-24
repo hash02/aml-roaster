@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-29T07:32:56.089427+00:00",
-      "eth_price": 2002.70809159538,
-      "block_range": "24761573 \u2014 24761772",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-29T08:36:11.614165+00:00",
       "eth_price": 2004.0199278777,
       "block_range": "24761887 \u2014 24762086",
@@ -149774,16 +149767,48 @@
           "recommended_action": "Flag for manual review."
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-24T13:28:03.730590+00:00",
+      "eth_price": 1566.33,
+      "block_range": "26700328 \u2014 26700527",
+      "total_findings": 1,
+      "findings": [
+        {
+          "sender": "0x6e10f271733b7cdb758e611008b21775262f0530",
+          "receiver": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+          "receiver_label": "Tornado Cash (1 ETH Pool)",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet (created today) sent a single, empty transaction to Tornado Cash\u2019s 1 ETH mixer pool. It\u2019s like dropping a blank envelope into a black\u2011hole mailbox that hides who sent it and why, with no money actually moving. The wallet has no balance and only one transaction, but it still used a known mixer to obscure its identity.",
+          "roast": "This wallet scored a 200 on the AML engine\u2014100 from the mixer_touch (meaning it touched a known mixer) and 70 from mixer_contract_call (a zero\u2011value call that\u2019s probably a stealth withdrawal or a vote in the mixer\u2019s secret club). The 30 from exchange_avoidance says the sender is playing hide\u2011and\u2011seek with KYC checks, sending a ghost transaction to a mixer instead of a legit exchange. In plain terms, the wallet is like a magician who pulls a card out of a hat that nobody can see\u2014except the hat is a black box that pretends to be a normal bank. The engine\u2019s high score warns us that this isn\u2019t just a harmless prank; it\u2019s a red flag for potential obfuscation. If this were a circus, this act would get the ringmaster\u2019s eye, not the applause.",
+          "risk_verdict": "CRITICAL \u2014 the transaction shows high\u2011risk mixer activity and potential KYC evasion, warranting immediate human review.",
+          "recommended_action": "Initiate a detailed manual review of the sender wallet\u2019s subsequent activity, cross\u2011reference with known suspicious patterns, and flag the wallet for ongoing monitoring. Consider submitting the case to regulatory authorities if further illicit activity is uncovered."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6963,
-    "unique_senders": 4877,
+    "total_findings": 6964,
+    "unique_senders": 4878,
     "highest_score": 660,
-    "critical_count": 1579,
+    "critical_count": 1580,
     "high_count": 770,
-    "first_scan": "2026-03-29T07:32:56.089427+00:00",
-    "last_scan": "2026-12-24T05:26:09.769540+00:00"
+    "first_scan": "2026-03-29T08:36:11.614165+00:00",
+    "last_scan": "2026-12-24T13:28:03.730590+00:00"
   }
 }
