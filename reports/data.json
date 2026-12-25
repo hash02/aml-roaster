@@ -1,70 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-29T10:29:34.740184+00:00",
-      "eth_price": 1992.96395614574,
-      "block_range": "24762448 \u2014 24762647",
-      "total_findings": 2,
-      "findings": [
-        {
-          "sender": "0x40b0b80c8385add548a5dbf529a1b79067af11c3",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 560,
-          "risk_level": "CRITICAL",
-          "tx_count": 6,
-          "total_eth": 50.1,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "novel_wallet_dump",
-            "high_value",
-            "structuring",
-            "velocity",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "novel_wallet_dump": 100,
-            "high_value": 30,
-            "structuring": 50,
-            "velocity": 50,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Someone just sent a huge amount of money, about $99,847, to a place called Tornado Cash, which is like a shady laundry service for cryptocurrencies. This is like walking into a known money laundering front and handing over a briefcase full of cash. The person doing this is using a brand new wallet, which is suspicious because it's like creating a new email address just to send a single suspicious email.",
-          "roast": "This guy scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big red flag waving over their head saying 'I'm laundering money'. They also got a high score for using a mixer (think of it like a washing machine for dirty money), and for making a huge transaction in a really short amount of time, which is like trying to sneak a lot of cash through a border crossing really quickly. And to top it all off, they're using a wallet that's basically a burner phone, created just for this one transaction. Oh, and they're avoiding legitimate exchanges, which is like trying to buy a house without telling anyone who you are or where you got the money.",
-          "risk_verdict": "CRITICAL \u2014 the transaction involves a sanctioned entity and exhibits multiple indicators of money laundering, including the use of a mixer service and structuring of transactions to avoid detection.",
-          "recommended_action": "Immediately freeze the sender's wallet and report the transaction to the relevant authorities, and conduct a thorough review of the wallet's activity to identify potential co-conspirators or related suspicious transactions."
-        },
-        {
-          "sender": "0x33a0aab2642c78729873786e5903cc30f9a94be2",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 330,
-          "risk_level": "CRITICAL",
-          "tx_count": 2,
-          "total_eth": 0.2,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine you're trying to wash your dirty laundry, but instead of using a regular washing machine, you're using a secret machine that mixes your dirty clothes with everyone else's to hide the stains. That's basically what's happening here - someone is sending money to a service called Tornado Cash, which is like a big mixing bowl for dirty money. This service was shut down by the government because it was helping bad people, like hackers, hide their stolen money.",
-          "roast": "This sender scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big red flag waving over their head saying 'I'm involved in some shady stuff'. They also got a 100 on the mixer_touch score, because who needs clean money when you can just mix it with everyone else's dirty money? And let's not forget the 30 points for exchange_avoidance (basically, they're trying to avoid the usual checks and balances that legitimate exchanges have in place to prevent money laundering). It's like they're trying to win an award for 'most creative way to launder money'",
-          "risk_verdict": "CRITICAL \u2014 the transaction involves a direct interaction with a sanctioned entity, indicating a high risk of money laundering and potential support of illicit activities",
-          "recommended_action": "Immediately flag and freeze the sender's account, and file a Suspicious Activity Report (SAR) with the Financial Crimes Enforcement Network (FinCEN), as the transaction poses a significant risk of money laundering and potential ties to sanctioned entities"
-        }
-      ]
-    },
-    {
       "timestamp": "2026-03-29T11:02:03.035329+00:00",
       "eth_price": 1994.43617375929,
       "block_range": "24762612 \u2014 24762811",
@@ -149856,16 +149792,444 @@
           "recommended_action": "Flag the wallet for enhanced due diligence; request additional context from the sender and monitor future activity for further suspicious patterns."
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-25T13:22:05.306908+00:00",
+      "eth_price": 1588.16,
+      "block_range": "26707412 \u2014 26707611",
+      "total_findings": 21,
+      "findings": [
+        {
+          "sender": "0x7aa9ca2cd37d9463cfdd8f2fbfc5cd08a186c10b",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1.74075,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A person sent about $2 worth of USDT to a special address that is used to hide the source of funds, like dropping a package into a mailbox that doesn\u2019t keep a record of who mailed it.",
+          "roast": "MEDIUM (rule score 80) It\u2019s like mailing a letter to a post office that only knows the address but not the sender. MEDIUM (rule score 80) That\u2019s the kind of move that makes compliance folks raise an eyebrow and a coffee mug at the same time.",
+          "risk_verdict": "MEDIUM \u2014 the transaction meets the stablecoin_mixing pattern with a high score but involves a small value.",
+          "recommended_action": "MEDIUM (rule score 80)"
+        },
+        {
+          "sender": "0xdce47110a1c1e23f93648b403c7aa57df96b8b70",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 2.405075,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) The transaction is tiny, but the pattern matches a known technique used by people who want to make it hard to trace the money. Nothing here proves wrongdoing, just that the path is suspicious.",
+          "roast": "So someone decided to play hide\u2011and\u2011seek with $2 USDT, sending it straight into Railgun's treasure chest. The AML engine gave it a solid 80 on stablecoin_mixing (meaning the system thinks this is a mixing act). That score is higher than most random grocery\u2011store purchases, so the bot is basically yelling 'I see you, little piggy!' in a whisper. MEDIUM (rule score 80) Better call the detective than the bank teller.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag the transaction for manual compliance review, gather additional context on the sender (wallet activity, possible KYC links), and consider monitoring future activity to detect larger or repeated patterns."
+        },
+        {
+          "sender": "0xf3d0c8925bcd4290ec743500bfc8efd00ea60303",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 2.49,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) Think of it like dropping a $2 bill into a slot that sends it through a secret tunnel before it reappears somewhere else. No other transactions were involved, so it's a very small, one\u2011off transfer.",
+          "roast": "MEDIUM (rule score 80) MEDIUM (rule score 80) With just one tiny transfer, it's basically a one\u2011shot \"I don't want to be tracked\" experiment. If you think a single $2 is big, remember the rest of the blockchain is full of $1,000,000 blips. Looks like the user is just trying to be mysterious without actually doing anything.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag the transaction for manual review by the compliance team and monitor the sender's address for additional activity. Consider requesting additional information if future transactions exceed $10,000."
+        },
+        {
+          "sender": "0x4945858e9ef4f0cdb8fd0cf351ba5536641c08ea",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1.8906,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A person sent about $2 worth of a stablecoin called USDT into a special account that hides where the money comes from, like slipping a package into a box that only the receiver knows the origin of.",
+          "roast": "MEDIUM (rule score 80) The sender\u2019s wallet had practically no balance, like a bank account with a zero balance but still used to move money. The transaction is tiny, just $2, so it might be a test run, but the fact that it hits the mixing pattern makes the engine raise a flag. If you\u2019re looking for a thrill, you\u2019ll need to put more pizza in the order.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review; verify sender\u2019s source of funds and confirm whether the transfer is part of a legitimate activity or an attempt to conceal origin. Consider additional monitoring of the sender\u2019s address for future activity."
+        },
+        {
+          "sender": "0x0128482154bc293be50f40eb6f04824e24679c76",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 2.1978,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet we don\u2019t know much about sent about $2 worth of USDT to a special address that acts like a mixing service. It\u2019s like dropping a small package into a mysterious slot that hides who actually sent it.",
+          "roast": "MEDIUM (rule score 80) MEDIUM (rule score 80) 2.1978 USDT is a very specific amount, almost like a secret handshake. If you were looking for a big score, you\u2019d need a bigger envelope. MEDIUM (rule score 80)",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag the wallet for further manual review and investigate the origin of the USDT. MEDIUM (rule score 80)"
+        },
+        {
+          "sender": "0x4001925d4abf9e6614d3fad6927668bf98ffb538",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 2.111294,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) Think of it as someone dropping a $2 bill into a locked box that hides who put it there. The transaction only happened once and there are no other records of activity from that address.",
+          "roast": "Looks like someone tried to do a 'stablecoin mix' on a $2 bill\u2014because who needs $2, right? MEDIUM (rule score 80) Even though the amount is tiny, the system is like a hyperactive spam filter that thinks every $2 is a threat. At least the sender didn't bring any ETH, so it's probably not a fancy crypto millionaire.",
+          "risk_verdict": "MEDIUM \u2014 the transaction matches a known mixing pattern with a high score, but the low value and lack of additional context moderate the risk.",
+          "recommended_action": "Flag the sender address for manual review and monitor for subsequent high\u2011value transfers. Consider cross\u2011checking with AML databases for any related entities."
+        },
+        {
+          "sender": "0x90c0c7d624144168742258ff36d8a4f5d6d8af5a",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1.411075,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) Think of it like someone dropping a $1 bill into a bank\u2019s secret box that hides who put it there.",
+          "roast": "Looks like a wallet tried to play hide-and-seek with $1 USDT. MEDIUM (rule score 80) Even the tiniest dollar can raise eyebrows when it lands in a vault that\u2019s designed to obfuscate the source. MEDIUM (rule score 80)",
+          "risk_verdict": "MEDIUM \u2014 The transaction triggers the stablecoin_mixing rule with a score of 80, indicating moderate suspicion but no definitive evidence of wrongdoing.",
+          "recommended_action": "Flag the transaction for manual review by compliance. MEDIUM (rule score 80)"
+        },
+        {
+          "sender": "0xe4653174b640683b99972b2861816671c56d16c0",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1.820675,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Railgun Treasury. Our engine flagged it at score 80.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x827ac685d9057ff86f44aa978fae0b9ac6030dee",
+          "receiver": "0xe8a8b458bcd1ececc6b6b58f80929b29ccecff40",
+          "receiver_label": "Railgun Treasury",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 1.810675,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "MEDIUM (rule score 80) It's like dropping a small parcel into a black box that hides who sent it, then the box sends it somewhere else. The transfer happened in a single block and is the only transaction we see from this sender.",
+          "roast": "Looks like someone decided to play hide\u2011and\u2011seek with their $2. MEDIUM (rule score 80) 1.8107 USDT slipped into Railgun's vault while the rest stayed in the sender's wallet like a guilty conscience. If this was a pizza delivery, it would be the tip that disappears. MEDIUM (rule score 80) MEDIUM (rule score 80)",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "MEDIUM (rule score 80)"
+        },
+        {
+          "sender": "0x7aa9ca2cd37d9463cfdd8f2fbfc5cd08a186c10b",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "The sender\u2019s wallet sent an ETH transaction that ended up in a Railgun Relay, a service that hides where the money goes. Think of it like dropping a package into a secret mailbox that doesn\u2019t show who put it in. No actual value was transferred, so it looks like a test or a zero\u2011amount transaction.",
+          "roast": "Looks like our friend decided to play hide\u2011and\u2011seek with their ETH, sending it into the Railgun Relay. That\u2019s the same kind of privacy protocol that makes regulators go \"What did we just sign up for?\" The engine gave it a 75 score, which is like saying \"You\u2019re a medium\u2011risk party animal\"\u2014not a party but a party. It\u2019s basically like sending a note through a secret tunnel, but the note says \"Nothing inside\". With a wallet only 104 days old and only ten moves, it\u2019s probably just a newbie experimenting.",
+          "risk_verdict": "MEDIUM \u2014 use of a privacy protocol with no other red flags but the transaction is zero\u2011value and the sender wallet is relatively new.",
+          "recommended_action": "MEDIUM (rule score 75) If no legitimate explanation is found, consider filing a SAR."
+        },
+        {
+          "sender": "0xdce47110a1c1e23f93648b403c7aa57df96b8b70",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A user sent a negligible amount of ETH (essentially zero) to a Railgun Relay, a service that mixes transactions to hide origins. It's like dropping a tiny piece of paper into a black box that keeps the sender\u2019s identity secret. MEDIUM (rule score 75)",
+          "roast": "Score 75 on the privacy_protocol (meaning this transaction is using a privacy protocol that masks the sender). The sender's wallet is 116 days old and has done 21 moves, but the last one was this zero\u2011eth whisper. It's as if someone tried to play hide\u2011and\u2011seek with their own coins, but forgot to bring any money. Railgun Relay is basically a fancy name for a secret box that even the blockchain can't peek into. If this were a pizza delivery, it would be a delivery of an empty box.",
+          "risk_verdict": "MEDIUM \u2014 the transaction uses a privacy protocol with a high score (75) and involves recent activity from a wallet with limited balance, indicating moderate risk of layering.",
+          "recommended_action": "Flag the sender wallet for manual review and monitor for subsequent higher\u2011value transactions. MEDIUM (rule score 75)"
+        },
+        {
+          "sender": "0xf3d0c8925bcd4290ec743500bfc8efd00ea60303",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "The sender\u2019s wallet moved a negligible amount of ETH (essentially nothing) into a Railgun Relay, which is like dropping a package into a secure dropbox that hides the sender\u2019s identity. No other coins were involved and the transaction was recorded in a single block. The wallet is still active and holds a small balance.",
+          "roast": "Looks like someone decided to play hide\u2011and\u2011seek with their ETH. 0.0000 ETH? That\u2019s like sending a grain of sand to a black hole. The sender\u2019s 126\u2011day\u2011old wallet has 19 moves but still thinks it\u2019s a good idea to go \u201cprivacy mode.\u201d Rule [privacy_protocol] (meaning the transaction is a deposit into a privacy\u2011enhancing protocol like Railgun, which obfuscates the trail) gave a 75 score, so the system thinks this is a pretty convincing attempt at anonymity.",
+          "risk_verdict": "MEDIUM (rule score 75)",
+          "recommended_action": "Flag the wallet for further monitoring and consider a manual review of subsequent transactions, especially those involving larger amounts or repeated mixing attempts."
+        },
+        {
+          "sender": "0xe770ef6350dd7a1dddcffb4778c798fe8f039698",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "The sender\u2019s brand\u2011new wallet just moved a tiny amount of ETH (essentially zero) into a Railgun Relay, which is a privacy tool that scrambles transaction trails so people can\u2019t tell where the coins came from. It\u2019s like dropping a note into a sealed envelope and sending it through a post office that erases the address, so the original sender stays hidden.",
+          "roast": "Congrats on the brand\u2011new wallet, you\u2019ve just scored a 75 on the privacy_protocol radar\u2014like a gold star from a kindergarten teacher who thinks you\u2019re doing something clever. MEDIUM (rule score 75) If you\u2019re planning to hide your money, maybe start by actually putting something in it first. The engine\u2019s saying you\u2019re in the \u201cprivacy club\u201d, which is a fancy way of saying we\u2019re suspicious because privacy tools are often used to cover illicit moves.",
+          "risk_verdict": "MEDIUM (rule score 75)",
+          "recommended_action": "Review the sender\u2019s transaction history and wallet activity for any subsequent links to suspicious addresses or high\u2011value movements. If no further red flags appear, consider monitoring for future activity; otherwise, proceed with a full compliance investigation."
+        },
+        {
+          "sender": "0x4c4f94b2fa81bac3e33849686f3907d440abf2d2",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A wallet was caught interacting with Railgun Relay. Our engine flagged it at score 75.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 75)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x4945858e9ef4f0cdb8fd0cf351ba5536641c08ea",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A wallet sent a tiny amount of ETH to a Railgun Relay, a privacy service that hides who sent the money. Think of it like dropping a postcard into a mailbox that doesn\u2019t show who mailed it. MEDIUM (rule score 75)",
+          "roast": "So this wallet decided to play hide-and-seek with 0.004473 ETH, slipping it into a Railgun Relay (the crypto version of a secret Santa box that nobody knows who signed the card). MEDIUM (rule score 75) Even though the ETH amount is zero, the privacy protocol flag is like a red flag on a tiny, suspicious postcard. It\u2019s like someone whispering to a secret service: \"I\u2019d like my money to be invisible, please.\"",
+          "risk_verdict": "MEDIUM \u2014 the use of a privacy protocol by a new, low\u2011volume wallet is a recognized suspicious pattern but not a confirmed illicit activity.",
+          "recommended_action": "Flag the transaction for manual review, request additional transaction history and source\u2011of\u2011funds information, and monitor the wallet for any further activity involving privacy services."
+        },
+        {
+          "sender": "0xd6986e4e1d58da18594da75838741bec70cc0799",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A wallet was caught interacting with Railgun Relay. Our engine flagged it at score 75.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 75)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x0128482154bc293be50f40eb6f04824e24679c76",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A wallet was caught interacting with Railgun Relay. Our engine flagged it at score 75.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 75)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x4001925d4abf9e6614d3fad6927668bf98ffb538",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A wallet was caught interacting with Railgun Relay. Our engine flagged it at score 75.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "MEDIUM (rule score 75)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x90c0c7d624144168742258ff36d8a4f5d6d8af5a",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "MEDIUM (rule score 75) It's like dropping a blank envelope into a secret drop box that hides who sent it. No actual money was moved, so the net effect was zero.",
+          "roast": "Looks like someone tried to play hide\u2011and\u2011seek with their ETH, but ended up with nothing to hide. Scored a 75 on the privacy_protocol rule \u2013 basically a 'nice try, but you used a privacy protocol' score. Railgun Relay is a privacy protocol that mixes transactions, so it's the crypto equivalent of a laundromat for coins. If you wanted to actually move money, you might want to check that the dryer was turned on.",
+          "risk_verdict": "MEDIUM \u2014 the transaction involves a privacy protocol deposit with a moderate score, but the zero value reduces immediate concern.",
+          "recommended_action": "The compliance team should flag the wallet for monitoring and consider a deeper review of its activity, especially any future transfers from this address."
+        },
+        {
+          "sender": "0xe4653174b640683b99972b2861816671c56d16c0",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "A user moved a tiny, practically invisible amount of ETH into a special relay that hides where the money came from, like dropping a note into a secret envelope that only the recipient can open. The transaction was a single, zero\u2011value transfer, so it looks like a test run or a prank, but the address is still actively using a privacy\u2011enhancing service.",
+          "roast": "So someone decided to play hide\u2011and\u2011seek with a $0 transaction, because apparently \"nothing is better than nothing\". MEDIUM (rule score 75) It\u2019s like sending a letter with a blank envelope\u2014no idea where it came from, and the amount is so small you could almost miss it. Maybe they\u2019re just trying to see if the relay will accept a zero\u2011value deposit, or they\u2019re practicing for a future big move. MEDIUM (rule score 75)",
+          "risk_verdict": "MEDIUM \u2014 the use of a privacy protocol with a recent, low-value transaction indicates potential layering activity, but no clear illicit intent.",
+          "recommended_action": "Flag the transaction for manual review, request additional context on the source of the funds, and monitor the wallet for future activity that may build a more complete transaction pattern."
+        },
+        {
+          "sender": "0x827ac685d9057ff86f44aa978fae0b9ac6030dee",
+          "receiver": "0xfa7093cdd9ee6932b4eb2c9e1cde7ce00b1fa4b9",
+          "receiver_label": "Railgun Relay",
+          "risk_score": 75,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "privacy_protocol"
+          ],
+          "rule_scores": {
+            "privacy_protocol": 75
+          },
+          "what_happened": "The user sent a tiny, almost invisible amount of Ethereum into a privacy tool called Railgun, which is like putting a note into a mysterious box that hides who wrote it. No real money moved (the transaction was worth zero dollars), so it\u2019s just a test or a way to keep the trail hidden. Think of it as dropping a crumb into a secret pantry that only the pantry knows about.",
+          "roast": "Looks like someone decided to play hide\u2011and\u2011seek with their ETH. They dropped a micro\u2011amount into Railgun Relay (meaning they\u2019re using a privacy protocol, not a salad bar) \u2013 that\u2019s the 75 score on the privacy_protocol rule (so they\u2019re basically whispering to the blockchain). It\u2019s like sending a postcard to a dead drop with a zero dollar envelope. If you\u2019re looking for drama, this is the quietest thing you\u2019ll find. Better keep an eye on that tiny, invisible stash.",
+          "risk_verdict": "MEDIUM \u2014 the use of a privacy protocol without additional red flags suggests potential layering, but the zero\u2011value nature and low wallet activity keep the risk from being high.",
+          "recommended_action": "Flag the address for manual review, monitor any subsequent transactions for signs of layering or wash trades, and consider adding it to a watchlist if further activity escalates."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6966,
-    "unique_senders": 4880,
+    "total_findings": 6985,
+    "unique_senders": 4887,
     "highest_score": 660,
-    "critical_count": 1582,
+    "critical_count": 1580,
     "high_count": 770,
-    "first_scan": "2026-03-29T10:29:34.740184+00:00",
-    "last_scan": "2026-12-25T05:02:12.898389+00:00"
+    "first_scan": "2026-03-29T11:02:03.035329+00:00",
+    "last_scan": "2026-12-25T13:22:05.306908+00:00"
   }
 }
