@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-29T09:33:37.671158+00:00",
-      "eth_price": 2001.9112391442,
-      "block_range": "24762174 \u2014 24762373",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-29T10:29:34.740184+00:00",
       "eth_price": 1992.96395614574,
       "block_range": "24762448 \u2014 24762647",
@@ -149799,16 +149792,80 @@
       "block_range": "26703046 \u2014 26703245",
       "total_findings": 0,
       "findings": []
+    },
+    {
+      "timestamp": "2026-12-25T05:02:12.898389+00:00",
+      "eth_price": 1563.61,
+      "block_range": "26704963 \u2014 26705162",
+      "total_findings": 2,
+      "findings": [
+        {
+          "sender": "0xa3748b9782431aaaaf0254bd2f240dd82c143519",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 460,
+          "risk_level": "CRITICAL",
+          "tx_count": 7,
+          "total_eth": 700.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "novel_wallet_dump",
+            "whale_transfer",
+            "structuring",
+            "peel_chain_linear",
+            "velocity",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "novel_wallet_dump": 100,
+            "whale_transfer": 50,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "velocity": 50,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet (just 1 day old) sent 700 ETH in 7 equal slices of 100 ETH each straight into a service that mixes coins to hide who owns them. Imagine dropping a dozen identical packages into a box that scrambles the labels\u2014now the money\u2019s identity is gone. The whole operation happened in just a few minutes, so the sender was moving a lot of cash very quickly.",
+          "roast": "So this guy\u2019s wallet is like a fresh\u2011minted pizza order: 7 slices, same size, all delivered to a shady pizza joint (Tornado Cash) that promises anonymity. The engine gave it a 100 on the mixer_touch score\u2014because we all know that router is the crypto equivalent of a black\u2011market smuggler\u2019s hideout. And with a 100 on novel_wallet_dump, it\u2019s clear the guy\u2019s using a burner wallet like a disposable phone to avoid being traced. Add a 70 for structuring (all the 100 ETH chunks) and 60 for peel_chain_linear (the orderly queue of deposits), and you\u2019ve got a recipe for \u201cstructured layering\u201d that would make even the most seasoned accountant blush. Bottom line: the wallet\u2019s doing a perfect \u201csmurfing\u201d dance that even a toddler could mimic\u2014just not a good thing.",
+          "risk_verdict": "CRITICAL (rule score 460)",
+          "recommended_action": "Flag the transaction for enhanced due diligence and consider freezing the involved addresses pending further investigation. Request source\u2011of\u2011funds documentation from the wallet owner and monitor for additional related activity."
+        },
+        {
+          "sender": "0xba90ddd34e5c180eb3e28b8f6a73804b35b40729",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The new wallet just sent a tiny, zero\u2011value message to a known privacy tool, like dropping a note into a black box that scrambles who sent it. It did it twice in a very short time, but nothing of value actually moved.",
+          "roast": "So this brand\u2011new wallet decided to play hide\u2011and\u2011seek with its own coins\u2014except it sent none at all, like a kid promising to bring cookies and then showing up empty\u2011handed. The mixer touched the router with a 0\u2011ETH whisper, a classic \u201cI\u2019m here, but I\u2019m not really here\u201d move. And then it tried a contract call with the same empty gesture, probably hoping the system would think it was a vote or something. Looks like a beginner\u2019s attempt at the \u201cI don\u2019t want to be traced\u201d club. Good luck staying anonymous with zero ETH, buddy.",
+          "risk_verdict": "CRITICAL \u2014 the transaction pattern triggers high\u2011risk mixer and exchange avoidance rules, indicating potential obfuscation of source and destination.",
+          "recommended_action": "Flag the wallet for enhanced due diligence; request additional context from the sender and monitor future activity for further suspicious patterns."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6964,
-    "unique_senders": 4878,
+    "total_findings": 6966,
+    "unique_senders": 4880,
     "highest_score": 660,
-    "critical_count": 1580,
+    "critical_count": 1582,
     "high_count": 770,
-    "first_scan": "2026-03-29T09:33:37.671158+00:00",
-    "last_scan": "2026-12-24T22:35:06.242298+00:00"
+    "first_scan": "2026-03-29T10:29:34.740184+00:00",
+    "last_scan": "2026-12-25T05:02:12.898389+00:00"
   }
 }
