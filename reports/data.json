@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-29T11:02:03.035329+00:00",
-      "eth_price": 1994.43617375929,
-      "block_range": "24762612 \u2014 24762811",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-29T11:51:46.725237+00:00",
       "eth_price": 2002.22409705456,
       "block_range": "24762858 \u2014 24763057",
@@ -150220,16 +150213,1462 @@
           "recommended_action": "Flag the address for manual review, monitor any subsequent transactions for signs of layering or wash trades, and consider adding it to a watchlist if further activity escalates."
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-25T22:47:53.944500+00:00",
+      "eth_price": 1593.25,
+      "block_range": "26710182 \u2014 26710381",
+      "total_findings": 67,
+      "findings": [
+        {
+          "sender": "0x4c1ac17a8dfebc9ca2820132a6d9c03af70a4288",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 7,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A brand\u2011new wallet sent money to a cross\u2011chain bridge, but the amounts were all the same tiny 0.0000 ETH chunks\u2014like a kid putting the same toy into a toy box over and over. The sender\u2019s account is only three days old and has already made 318 moves, so it\u2019s a fast\u2011moving, low\u2011balance wallet. All of the transfers hit the same destination on Across SpokePool V2, and none of the money actually moved in value\u2014just a bunch of empty packets.",
+          "roast": "So this wallet decided to practice its version of a game of hide\u2011and\u2011seek, dropping identical zero\u2011value packets into the same bridge like a bored magician with a trick that never changes. The AML engine slapped a 70 on structuring\u2014because who doesn\u2019t love a good smurfing story? Then it gave a 60 for peel_chain_linear, basically saying it\u2019s layering the same empty deposit in a straight line like a conveyor belt of nothing. And 65 for bridge_hop, because crossing chains is like hopping over a fence to avoid the neighbors\u2019 lawn gnomes. Bottom line: the engine sees a pattern that looks suspiciously like a \u201clet\u2019s see if the system catches me\u201d experiment.",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag the wallet for enhanced monitoring, and request additional context from the sender, such as source of funds and intended destination, before proceeding with any further transactions."
+        },
+        {
+          "sender": "0xd94e5264cb3af8b9255fff5af6cb89ade2f29e04",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 9,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet that\u2019s been around for about a month sent nine tiny, identical amounts of ETH\u2014each one so small it\u2019s practically invisible\u2014to a bridge that moves coins between blockchains. It\u2019s like someone dropping nine identical envelopes into a slot that hides who they\u2019re from, but the envelopes are all empty. The sender\u2019s account is very active (over five thousand transactions) and still has a tiny balance, so it\u2019s looking like a pattern of trying to hide the trail of a few coins.",
+          "roast": "So we\u2019ve got a 36\u2011day-old wallet that\u2019s been doing the 5208\u2011transaction version of the \u2018I\u2019m just a small\u2011talker\u2019 meme, sending nine 0\u2011ETH packets. That\u2019s the structuring rule in action (meaning the engine thinks the sender is trying to break up a single transaction into many tiny ones). The peel_chain_linear rule caught the chain of nine identical deposits\u2014like a line of dominoes all falling the same way. And the bridge_hop rule flagged the use of Across SpokePool V2, a cross\u2011chain bridge, because that\u2019s the high\u2011speed train that can take you from one bank to another without a ticket. CRITICAL (rule score 195)",
+          "risk_verdict": "CRITICAL (rule score 195)",
+          "recommended_action": "Flag the sender wallet for enhanced due diligence, request source\u2011of\u2011funds documentation, and monitor subsequent transactions for further structuring or layering patterns."
+        },
+        {
+          "sender": "0xfd0aa7548823c40be6dd85682f0342f35dee121a",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 19,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender sent 19 tiny, identical zero\u2011ETH transfers into a bridge contract that moves assets between blockchains. It\u2019s like someone repeatedly dropping empty bottles into a recycling bin that hides where they came from, just to make the trail look messy and hard to follow.",
+          "roast": "Looks like the wallet decided to play a game of \u2018copycat\u2019 with 19 zero\u2011ETH moves \u2013 structuring (splitting a single big transaction into a bunch of tiny ones) for the win. The peel chain (a straight line of identical deposits) shows they\u2019re layering their activity, like a chef layering pancakes but with crypto. And then there\u2019s the bridge hop \u2013 sending the money through Across SpokePool V2, because why not add a cross\u2011chain hop to make the trail look like a maze? It\u2019s basically a crypto version of a paper trail that\u2019s harder to read than a toddler\u2019s doodle. The engine gave it a 195 score, so it\u2019s not just a prank, it\u2019s a red flag on steroids.",
+          "risk_verdict": "CRITICAL \u2013 the combination of structuring, peel chain layering, and bridge hop indicates a high\u2011risk attempt to obscure the source of funds.",
+          "recommended_action": "Flag the wallet for manual review, place it on a watchlist, and monitor subsequent activity for further suspicious patterns. Consider correlating with other accounts and layers to build a fuller picture."
+        },
+        {
+          "sender": "0x07ae8551be970cb1cca11dd7a11f47ae82e70e67",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 27,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender made 27 tiny, identical ETH transfers\u2014each exactly 0.0000 ETH\u2014to a bridge called Across SpokePool V2, like dropping the same grain of rice into a bucket 27 times. The total value was effectively zero, so the activity looks like an attempt to layer or structure funds, but no actual money moved.",
+          "roast": "Looks like someone decided to play a game of \"I spy with my tiny eye\" with 27 identical packets of zero ETH\u2014structuring (splitting big amounts into a bunch of little ones) and peel_chain_linear (a straight line of similar moves) are the rule names, and bridge_hop (jumping across chains like a bad magician) is the third act. CRITICAL (rule score 195) If you\u2019re wondering why this matters, it\u2019s because even a zero\u2011value chain can be a smurfing playground for a larger scheme.",
+          "risk_verdict": "CRITICAL \u2014 the structured, linear peel chain pattern with cross\u2011chain bridge activity raises a high suspicion flag.",
+          "recommended_action": "Flag the wallet for manual review and request source\u2011of\u2011funds documentation. CRITICAL (rule score 195)"
+        },
+        {
+          "sender": "0x78523764b9ab9d04145d50a51e1d9b2d615250af",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 9,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet made nine very small deposits of zero ETH each into a cross\u2011chain bridge called Across SpokePool V2. Imagine someone repeatedly pressing the same button on a vending machine that never actually gives you a snack, but you keep doing it because the machine thinks you\u2019re trying to sneak something in. The sender\u2019s account is only 35 days old, has done thousands of other transactions, and still has a small ETH balance left over.",
+          "roast": "You think sending nine zeros is a joke? It's like a kid dropping the same empty bottle into a slot on a vending machine over and over, hoping the machine will think it's a free snack. The AML engine gave the deposit a 70\u2011point score for structuring (splitting up identical tiny amounts to dodge detection) and 60 points for peel_chain_linear (making a straight line of identical deposits). Plus 65 points for bridge_hop (moving the money across a chain border). The composite score of 195 is basically the AML equivalent of a red\u2011flag emoji. If you\u2019re trying to play hide\u2011and\u2011seek with regulators, you\u2019re not very good at it.",
+          "risk_verdict": "CRITICAL \u2014 the nine identical zero\u2011value deposits across a cross\u2011chain bridge represent a high\u2011risk layering and structuring pattern that requires immediate human review.",
+          "recommended_action": "Flag the transaction set for manual review, investigate the source and purpose of the deposits, and monitor the sender wallet for additional suspicious activity."
+        },
+        {
+          "sender": "0x3cc14937c8b861a9ea42c5cd5631f1002fbd0bb6",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 4,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "A user sent four tiny, identical Ethereum transfers of 0 ETH to a bridge contract. It's like dropping four empty boxes into a slot that hides who sent them\u2014no value moved, but the pattern looks suspicious. The sender is still active and has a decent balance, so the activity might be trying to mix funds or layer them through a bridge.",
+          "roast": "Looks like someone decided to play the 'zero-sum game' on Ethereum\u2014four empty packets to the Across SpokePool V2, because who needs real money when you can just test the system? The structuring score of 70 means the engine thinks this is a textbook smurfing move (splitting a deposit into tiny ones to slip under the radar). And with a peel_chain_linear of 60, it\u2019s basically a relay race: the same empty transfers keep getting passed along. The bridge_hop score of 65 shows they\u2019re using a cross-chain bridge, which is great if you want to hide where the real cash came from. All in all, this is a perfect recipe for a red flag\u2014like a magician\u2019s trick that\u2019s actually just a con.",
+          "risk_verdict": "CRITICAL \u2013 the combination of structuring, peel chain layering, and bridge hop indicates a high\u2011risk pattern that requires immediate review.",
+          "recommended_action": "Open a SAR with the compliance team, flag the wallet for enhanced monitoring, and consider blocking future transactions to the bridge until a thorough investigation is completed."
+        },
+        {
+          "sender": "0xef1ec136931ab5728b0783fd87d109c9d15d31f1",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 195,
+          "risk_level": "CRITICAL",
+          "tx_count": 6,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "structuring",
+            "peel_chain_linear",
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "bridge_hop": 65
+          },
+          "what_happened": "The sender's address sent six identical tiny packets of ETH (each 0.0000 ETH) into a cross-chain bridge (a service that moves tokens between blockchains) all within the same block range. It's like someone dropping six empty boxes into a slot that hides who sent them, hoping to hide the pattern. The total value was zero, so no money actually moved, but the pattern of identical tiny deposits raises eyebrows.",
+          "roast": "Looks like this wallet decided to play a game of \u2018who can make the smallest deposit the most times\u2019\u2014and it won, 6 times in a row. The structuring rule (meaning the system flagged it because all deposits are the same size, a textbook smurfing pattern) gave it a 70. Then the peel_chain_linear rule (detecting a linear chain of similar deposits, like a conveyor belt of identical packages) added another 60, and the bridge_hop rule (the wallet hopped through a cross-chain bridge, which is a red flag for layering) scored 65. CRITICAL (rule score 195)",
+          "risk_verdict": "CRITICAL \u2013 the combination of structuring, peel_chain_linear, and bridge_hop indicators signals a high-risk layering attempt.",
+          "recommended_action": "Flag the wallet for manual review, investigate the source of funds and any subsequent activity, and monitor for further bridge transactions."
+        },
+        {
+          "sender": "0x1d06d95440d33324c598dcb407752daf6d815de4",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 187,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 1.3716742769867842,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "novel_wallet_dump",
+            "no_kyc_offramp",
+            "exit_rush"
+          ],
+          "rule_scores": {
+            "novel_wallet_dump": 62,
+            "no_kyc_offramp": 85,
+            "exit_rush": 40
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 187.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "CRITICAL (rule score 187)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xd6c43bf446321e4c22173bfbb4c92fa5dadfef3b",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 187,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 1.41999643,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "novel_wallet_dump",
+            "no_kyc_offramp",
+            "exit_rush"
+          ],
+          "rule_scores": {
+            "novel_wallet_dump": 62,
+            "no_kyc_offramp": 85,
+            "exit_rush": 40
+          },
+          "what_happened": "A brand\u2011new wallet sent 1.42 ETH to a FixedFloat address, a service that turns crypto into cash without asking for ID. The wallet had no prior history and ended up empty afterward, like dropping a package in a slot that hides who sent it.",
+          "roast": "Looks like a fresh burner wallet decided to play hide\u2011and\u2011seek with a cash\u2011out service. It scored 62 on novel_wallet_dump (meaning it dumped cash like a new burner), 85 on no_kyc_offramp (meaning the money went through a no\u2011identity exit), and 40 on exit_rush (meaning it left in a hurry). The total of 187 points is louder than a crowd at a concert\u2014time to check if this is a legitimate tourist or a shady tourist guide.",
+          "risk_verdict": "CRITICAL: the composite score of 187 and the burner\u2011wallet\u2011to\u2011fiat pattern indicate a high likelihood of suspicious activity.",
+          "recommended_action": "Flag the transaction for manual review, request source\u2011of\u2011funds information, and monitor the wallet for any further activity."
+        },
+        {
+          "sender": "0xc74a7a1e937b743300dd82d98d51a80410ff9324",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 187,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 1.39999685,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "novel_wallet_dump",
+            "no_kyc_offramp",
+            "exit_rush"
+          ],
+          "rule_scores": {
+            "novel_wallet_dump": 62,
+            "no_kyc_offramp": 85,
+            "exit_rush": 40
+          },
+          "what_happened": "Someone just created a brand\u2011new crypto wallet and sent all the money they had (1.4 ETH, about $2,200) to a service called FixedFloat 1, which lets people move their money without giving the service any identity information. The sender\u2019s wallet was empty before and empty after, meaning they moved everything in one go and then never used it again, like dropping a package into a slot that hides who sent it. Because it\u2019s a fresh wallet, no records of who owns it, and the money disappeared quickly, regulators flag it as suspicious.",
+          "roast": "Looks like a fresh\u2011from\u2011the\u2011oven burner wallet decided to throw a one\u2011night stand with 1.4 ETH. The wallet was born that very day (0 days old) and is now a ghost (balance 0.000000 ETH). CRITICAL (rule score 187) The engine even gave it a 62 on novel_wallet_dump, 85 on no_kyc_offramp, and 40 on exit_rush \u2013 a perfect scorecard for a quick exit. If this were a movie, it\u2019d be called \"The Great ETH Heist: The Day the Wallet Disappeared.\"",
+          "risk_verdict": "CRITICAL \u2013 the transaction shows a brand-new wallet dumping funds to a no\u2011KYC off\u2011ramp with an exit rush, meeting high\u2011risk AML criteria.",
+          "recommended_action": "CRITICAL (rule score 187) Consider placing a temporary hold on any subsequent activity from the sender\u2019s address pending investigation."
+        },
+        {
+          "sender": "0xa732c233fe891b5162b8b939b69c1e34d5e35896",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000161583415819207,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand-new wallet (0 days old) sent a tiny amount of Ether to a smart contract that immediately moves the funds to another address. This is like dropping a small package into a vending machine that instantly redirects it to another slot, hiding the sender\u2019s identity. The transaction involved only 0.0002 ETH, the smallest coin you can practically notice.",
+          "roast": "Looks like someone just opened a fresh wallet and thought, \u201cLet\u2019s throw a penny into the crypto wishing well and see where it lands!\u201d The no\u2011KYC off\u2011ramp rule scored 85\u2014meaning this wallet can slip money into a contract that doesn\u2019t ask for any identity (so, basically a cloak\u2011and\u2011dagger for your ETH). And the sybil_fan_in rule hit 70, so we\u2019re seeing a whole fan club of similar wallets all sending about 0.0002 ETH\u2014like a choir of tiny coins trying to blend into the crowd. If this were a party, it\u2019d be the one where everyone shows up with identical umbrellas and nobody knows who brought the rain. Good luck keeping that mystery alive, folks!",
+          "risk_verdict": "CRITICAL \u2014 The combination of a brand\u2011new wallet, no\u2011KYC off\u2011ramp, and Sybil fan\u2011in pattern indicates high risk of illicit activity.",
+          "recommended_action": "Flag the transaction for manual investigation and request additional KYC or transaction context. Consider blocking the sender wallet or requiring further compliance checks before allowing subsequent transfers."
+        },
+        {
+          "sender": "0x56c82d6ea2296bae9627d63fe25b24bce68683a4",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000121260686011375,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand\u2011new wallet just sent a tiny 0.0001 ETH (about zero dollars) to a service called FixedFloat 1, which is like dropping a very small package into a slot that hides who sent it. The sender\u2019s address has only existed for a day and has no money left after the send, so it\u2019s basically a fresh, empty shell that just made one move.",
+          "roast": "So this newbie wallet decided to play hide\u2011and\u2011seek with a 0.0001 ETH. It\u2019s like dropping a single penny into a black hole and hoping it disappears. The engine gave it a whopping 155 points, because it\u2019s basically a no\u2011KYC off\u2011ramp (rule no_kyc_offramp, meaning the wallet didn\u2019t go through any identity check) and a sybil fan\u2011in pattern (rule sybil_fan_in, meaning this is one of many tiny deposits from a bunch of fake\u2011looking accounts). In short, the wallet is a fresh\u2011to\u2011death, zero\u2011balance, \u201cI\u2019m a ghost\u201d type of account, and the system is yelling at us like a spam filter on steroids.",
+          "risk_verdict": "CRITICAL \u2014 the combination of a no\u2011KYC off\u2011ramp and sybil fan\u2011in pattern yields a composite score of 155, indicating a high potential for illicit layering.",
+          "recommended_action": "Flag the transaction for manual review; investigate the source of the funds and monitor the wallet for further activity or clustering with other suspicious accounts."
+        },
+        {
+          "sender": "0xd398483f953c957fa6eb66282aa860e265a384f1",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000104918376407568,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "The sender, a brand\u2011new wallet with only two tiny transactions, moved 0.0001 ETH (essentially nothing) into a FixedFloat pool. It\u2019s like dropping a single drop of water into a big bucket that hides where the water came from. The move happened in the same block it was created, so it\u2019s a one\u2011off transfer.",
+          "roast": "This wallet is fresher than a new roll of paper towels. He sent a teeny\u2011tiny 0.0001 ETH to a FixedFloat pool that is basically a \"no\u2011KYC off\u2011ramp\" (meaning you can\u2019t trace the money back to a real person). The engine gave him a 85 on the no_kyc_offramp rule, like he tried to hide his money in a \"no\u2011identity\" parking lot. On top of that, the engine flagged a Sybil fan\u2011in (score 70) \u2013 1 of 29 senders with almost identical amounts, like a group of people all buying the same tiny snack at the same time. In short, it looks like a bunch of new wallets are trying the same trick.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag the transaction for enhanced due\u2011diligence and forward to the AML team for manual review of the sender\u2019s origin and subsequent movements. Consider monitoring the FixedFloat pool for related inflows and outflows."
+        },
+        {
+          "sender": "0xdc6728772aac5da8fdedb363a371825b0b0de53b",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000104909945781402,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand-new wallet just sent a tiny amount of Ethereum to a FixedFloat 1 address, like dropping a single coin into a mystery slot that hides who the sender is. The sender account was created just now and has made only two transactions, ending up with no balance left. The transaction is so small that it\u2019s almost like a whisper, but the pattern of many new wallets sending similar amounts to the same address raises red flags.",
+          "roast": "This new wallet was fresher than a donut on a Sunday morning, so it got a big ol\u2019 85 points for the [no_kyc_offramp] rule (meaning it dumped crypto into an address that doesn\u2019t ask for your ID\u2014like a shady bar that never checks IDs). Then the system noticed that 28 other brand\u2011new wallets were doing the same, scoring another 70 on the [sybil_fan_in] rule (basically a Sybil party where the host wants everyone to RSVP with the same tiny amount). In other words, it\u2019s a classic \u201ceveryone\u2019s sending 0.0001 ETH to the same address\u201d plot, which is as suspicious as a bunch of strangers all tipping the same tip jar. CRITICAL (rule score 155) If you\u2019re the compliance officer, put on your detective hat and start tracing the money trail.",
+          "risk_verdict": "CRITICAL \u2013 the transaction shows high risk due to no\u2011KYC off\u2011ramp activity and Sybil fan\u2011in behavior.",
+          "recommended_action": "Flag this transaction for manual review and initiate enhanced due diligence on both sender and receiver addresses. CRITICAL (rule score 155)"
+        },
+        {
+          "sender": "0x72067d4d6a776540adb524faaec6d0cd4c5d02ce",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000114508126215164,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand\u2011new wallet (created today) sent a tiny 0.0001 ETH to a FixedFloat 1 address. That\u2019s like dropping a single grain of rice into a vending machine that lets you take it out without showing your ID. The transaction is so small it\u2019s almost invisible, but it\u2019s the first step in a pattern that could hide who actually owns the money.",
+          "roast": "So we have a wallet that\u2019s brand new, like a fresh\u2011out-of\u2011box phone, and it just sent a teeny\u2011tiny amount of ETH to a place that doesn\u2019t ask for your ID (that\u2019s the no\u2011KYC off\u2011ramp rule, meaning you can deposit but not prove who you are). On top of that, this is one of 29 similar accounts pouring in almost the same amount\u2014classic fan\u2011in Sybil pattern (think of 29 people each dropping a single cookie into the same cookie jar, making it hard to tell who really owns the cookies). CRITICAL (rule score 155) It\u2019s basically the crypto version of a secret Santa who only gives out anonymous gifts. Watch this, folks\u2014someone\u2019s trying to hide their trail, and we\u2019re the detectives with a magnifying glass that\u2019s actually a spreadsheet.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag this transaction for manual review, request source\u2011of\u2011funds documentation, and consider blocking further activity until KYC verification is completed."
+        },
+        {
+          "sender": "0x5809a824dfcda7d5bb4f54fb3de361610741c11b",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000123172090059993,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand-new wallet sent a minuscule amount of 0.0001 ETH to a service that lets people move money without identity checks. The service is like a secret dropbox that hides who sent the coins. Because the sender is brand-new and the amount matches many other tiny deposits, the system flagged it as suspicious.",
+          "roast": "Looks like a brand-new wallet just decided to play hide-and-seek with 0.0001 ETH. It slid that tiny coin into FixedFloat 1\u2014think of it as dropping a note into a mailbox with no return address (no-KYC off-ramp). And guess what? 29 other wallets did the same, like a synchronized swim of small coins\u2014Sybil fan-in, which is basically the blockchain version of a group chat where everyone is sending the same meme. The engine gave it a 155, so it\u2019s basically yelling 'Hey, you\u2019re a red flag!' at the regulator. CRITICAL (rule score 155)",
+          "risk_verdict": "CRITICAL \u2014 the transaction's composite score of 155, driven by a no-KYC off-ramp and Sybil fan-in pattern, signifies a high-risk activity.",
+          "recommended_action": "Flag the transaction for manual review. Verify the source of funds and monitor the wallet for subsequent activity."
+        },
+        {
+          "sender": "0x93bf9af1544199c29bcd718b040417cd98fb035d",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000132931455457504,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand-new wallet just sent a tiny 0.0001 ETH to a service that doesn't do identity checks, like dropping a tiny package into a black box that hides the sender. The sender has only made two transactions in its first day and has no remaining balance, so it looks like a quick, anonymous move. Think of it as someone taking a very small pizza slice and tossing it into a mystery box.",
+          "roast": "Well, congratulations, new wallet! You just sent 0.0001 ETH to FixedFloat 1 \u2013 that\u2019s like sending a single grain of sand to a black hole that doesn\u2019t care about your ID. The AML engine gave you a whopping 85 on no_KYC_offramp (meaning the service refuses to ask who you are) and a 70 on sybil_fan_in (because you\u2019re one of 29 similar wallets all doing the same tiny deposit). With a composite score of 155, this is the kind of transaction that makes regulators raise an eyebrow like a detective spotting a suspicious receipt at a coffee shop.",
+          "risk_verdict": "CRITICAL \u2014 the combined score of 155 from no_KYC_offramp and sybil_fan_in indicates a high risk of layering or source-of-funds obfuscation.",
+          "recommended_action": "Flag the transaction for manual review, verify the source of funds, and consider freezing the wallet if additional suspicious activity is identified."
+        },
+        {
+          "sender": "0x7129e8b0fca6efe65e75d38ceb1271e84f8f2759",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000132173255884733,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand\u2011new wallet just sent a tiny amount of ETH to a service called FixedFloat\u202f1, which is like dropping a single grain of sand into a mysterious chute that hides where it goes. The sender had no previous activity, so the system flags it as fresh and potentially suspicious. The transfer is very small\u2014just 0.0001 ETH\u2014so it\u2019s like sending a whisper, but the pattern and the destination raise red flags.",
+          "roast": "This new wallet just tried to play hide\u2011and\u2011seek by sending 0.0001 ETH to FixedFloat\u202f1 (a known off\u2011ramp, think of it as a secret mailbox that doesn\u2019t ask for your ID). The engine slapped on an 85\u2011point score for the no\u2011KYC\u2011offramp rule (meaning the wallet didn\u2019t have any KYC check before leaving the chain) and a 70\u2011point score for sybil_fan_in (lots of other wallets sending almost identical amounts\u2014like a fan club of copycats). Together they hit 155, which is like the AML equivalent of a red\u2011flag banner. Even though the amount is tiny, it\u2019s the suspicious pattern that makes the engine scream louder than a toddler at a birthday party. Bottom line: this is a classic \u201cnew wallet, big pattern, off\u2011ramp\u201d combo that deserves a closer look.",
+          "risk_verdict": "CRITICAL \u2014 the composite score of 155, driven by the no_KYC_offramp and sybil_fan_in patterns, indicates a high likelihood of suspicious activity.",
+          "recommended_action": "Flag this transaction for manual review, verify the sender\u2019s intent, and monitor any further activity from this wallet. CRITICAL (rule score 155)"
+        },
+        {
+          "sender": "0x8cbd04b52e289a08ba0ee5858cfaa4da490115d7",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000122784940379157,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand-new wallet just dropped a tiny 0.0001 ETH (about nothing to buy a coffee) into a special address called FixedFloat 1. It\u2019s like someone tossing a single coin into a slot machine that hides who the coin came from. The wallet had only two tiny transactions, no money left, and it was active today\u2014no sign of a real user profile.",
+          "roast": "Looks like someone just tried to do a \u2018quick and dirty\u2019 crypto drop and hoped nobody would notice. The engine gave it a whopping 85 on no_kyc_offramp (meaning the funds are sent to an address that lets you offload without any identity check, like a secret alley that only the shady crowd knows). Then it slapped a 70 on sybil_fan_in (many identical little wallets are all sending the same tiny amount to the same place\u2014think a choir of parrots all tweeting the same song). Together that\u2019s a 155 score, so the system is screaming red. CRITICAL (rule score 155) It\u2019s the kind of pattern that makes compliance fire up their alert system faster than a pizza delivery guy on a Friday night.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag the transaction for manual compliance review, investigate the source of funds and the purpose of the FixedFloat 1 address, and consider placing a temporary hold if further suspicious activity is confirmed."
+        },
+        {
+          "sender": "0xf24a5448bba141d4ef38198924960274421c4108",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0001316870353424,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "The sender is a brand\u2011new wallet that sent a tiny 0.0001 ETH to a FixedFloat 1 address. It's like dropping a single penny into a vending machine that has no receipt, so you can't tell who bought the snack. This move makes it hard to track who actually owns the money.",
+          "roast": "We got a brand\u2011new wallet that sent a teeny\u2011tiny 0.0001 ETH to FixedFloat 1. That\u2019s like a toddler dropping a single marble into a black hole that\u2019s also a bank\u2014no KYC, no trace. The engine gave it a whopping 85 on no_kyc_offramp (meaning no Know\u2011Your\u2011Customer check on the receiver side) and 70 on sybil_fan_in (meaning it\u2019s part of a bunch of wallets doing the same thing). If this was a party, it\u2019d be the guy who shows up with a new phone, no ID, and a group of friends all doing the same weird dance. Basically, it looks like a Sybil fan\u2011in pattern trying to hide in plain sight.",
+          "risk_verdict": "CRITICAL \u2014 the new wallet, no\u2011KYC off\u2011ramp, and Sybil fan\u2011in pattern combine to produce a high\u2011risk transaction.",
+          "recommended_action": "Flag the transaction for manual review and request source\u2011of\u2011funds information while monitoring subsequent activity."
+        },
+        {
+          "sender": "0x90adfcd94e39bf08b02f3137e07144c03a62cefc",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000131726425067456,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand\u2011new wallet (created today) just sent a tiny amount of ETH\u2014about 0.0001\u2014to a service that lets you deposit and later withdraw the same amount. Think of it like dropping a dollar into a slot machine that promises to return the same dollar, but you never know who will collect it.",
+          "roast": "Looks like a fresh\u2011out\u2011of\u2011the\u2011box wallet playing hide\u2011and\u2011seek with a deposit box that doesn't ask for ID. With a score of 85 on the no\u2011KYC off\u2011ramp rule, it\u2019s basically a \u2018no ID, no problem\u2019 flag. CRITICAL (rule score 155) If this were a grocery store, they\u2019d call it a \u2018bulk buy of invisible cash\u2019\u2014but here the only thing invisible is the identity of the sender. Bottom line: it\u2019s a suspicious little packet of ETH that might be trying to stay under the radar.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag the transaction for manual compliance review, verify the source of funds, and consider restricting or blocking the wallet from further activity pending investigation."
+        },
+        {
+          "sender": "0xd8165d09f097c1c36c1a791e024953072cc0cff3",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000140793959564063,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "Someone just dropped a tiny bag of ETH (0.0001, practically nothing) into a special wallet that turns it into a different token. The sender's wallet was brand new, had only two transactions, and has no money left. Think of it like a freshly opened envelope being tossed into a mysterious dropbox that immediately reshuffles its contents.",
+          "roast": "So the new kid on the block decided to play a game of \"Who can send the least amount of ETH to a wallet that pretends to be a bank?\u201d (no\u2011KYC off\u2011ramp = the bank that doesn\u2019t ask for ID). He\u2019s joined a squad of 28 other fresh faces all sending about the same minuscule amount\u2014looks like a Sybil fan\u2011in, like a crowd of people all showing up to the same coffee shop with the same order. CRITICAL (rule score 155) Good luck hiding that you\u2019re just buying a single cup of espresso with a sliver of change.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag this transaction for manual review, request source\u2011of\u2011funds documentation, and monitor the wallet for additional deposits or withdrawals."
+        },
+        {
+          "sender": "0xfa0eae767d29585a12dec5422b272a9c0d8d96b5",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000149793959564063,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand\u2011new wallet just dropped a tiny amount of crypto (0.0001 ETH, practically nothing) into a special \u201cFixedFloat 1\u201d address that\u2019s like a one\u2011way ticket to a secret club. Think of it as a kid slipping a single dollar bill into a piggy bank that only accepts bills of that exact denomination, but nobody can see who the kid is or where the money will go next.",
+          "roast": "So we\u2019ve got a freshly minted wallet (0\u2011day old, like a newborn) sending 0.0001 ETH to a FixedFloat 1 address. That\u2019s basically the crypto equivalent of a toddler throwing a single penny into a mystery box that guarantees no change back. The engine\u2019s yelling at us because (no_kyc_offramp \u2013 meaning there\u2019s no way to cash out without identity verification) and (sybil_fan_in \u2013 the same tiny amount is coming from 29 similar fresh wallets). It\u2019s like a group of kids all throwing the same size marbles into the same sandpit and hoping the sand will hide who they are.",
+          "risk_verdict": "CRITICAL \u2013 the combination of a brand\u2011new wallet, no\u2011KYC off\u2011ramp deposit, and a Sybil fan\u2011in pattern signals a high probability of anonymization activity requiring immediate investigation.",
+          "recommended_action": "CRITICAL (rule score 155)"
+        },
+        {
+          "sender": "0xdd9eb930688cb94e3fd5b4890292edab8fc2f609",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00014969409829139,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand-new wallet (just created today) sent a tiny amount of ETH\u20140.0001\u2014to a FixedFloat 1 address. Think of it like dropping a small package into a locked box that hides who sent it. The wallet has only had two transactions, no balance left, and no KYC verification, so it looks like a quick, anonymous off\u2011ramp.",
+          "roast": "The sender\u2019s wallet is brand new\u2014like a fresh bank account created at 3\u202fa.m. and immediately used to drop a coin into a \"FixedFloat 1\" address, which is basically a magic hat that takes coins but never shows the source. The engine flagged a \"no-kyc-offramp\" (meaning the user never verified their identity before moving money out, like a bank account without a selfie) and a \"sybil-fan-in\" (many fake wallets sending similar amounts to the same place). The composite score of 155 is a red traffic light for compliance. CRITICAL (rule score 155)",
+          "risk_verdict": "CRITICAL \u2014 the transaction triggers high\u2011risk patterns including no\u2011KYC off\u2011ramp and Sybil fan\u2011in, warranting immediate investigation.",
+          "recommended_action": "Flag the transaction for manual review, verify the source of funds, and assess whether the destination address is linked to known mixers or other suspicious activity."
+        },
+        {
+          "sender": "0x14653b17b16228412a3a8cc9387c4be86e3f6a6b",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00014969305920983,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A brand\u2011new wallet just sent a tiny amount of ETH (0.0001, basically nothing) to a fixed\u2011float service. Think of it like dropping a single grain of sand into a slot that hides where it came from. The wallet only had two transactions and hasn't held any ETH yet.",
+          "roast": "So, a brand new wallet, zero balance, and the only thing it can do is drop a pinch of ETH into a fixed\u2011float. It's like a toddler trying to play Monopoly but only has a single penny. The engine gave it a 155 composite score \u2013 that\u2019s the kind of score you get when you try to buy a house with a 155\u2011point credit check. The \u2018no_KYC_offramp\u2019 rule is basically saying \u2018you can\u2019t get out of here without a KYC card\u2019, and the \u2018sybil_fan_in\u2019 rule says \u2018hey, this guy is just one of many clones sending the same tiny amount\u2019.",
+          "risk_verdict": "CRITICAL \u2014 the combination of a new wallet, zero balance, no KYC off\u2011ramp and a Sybil fan\u2011in pattern flags this as a high\u2011risk activity that requires immediate review.",
+          "recommended_action": "Flag the transaction for manual compliance review and consider adding the sender address to a watchlist. Monitor for any subsequent activity to that FixedFloat address and evaluate if further investigation or reporting is warranted."
+        },
+        {
+          "sender": "0x2de0688b7f92f865309fea5f4889f356f2e28134",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000149315773129333,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x9c97812b2b596d45c07dbdb3431e5275c3102102",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00015819717540772,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xcf4c1518ad8ce728065e9e0145b03a4ff13b8e02",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000147540641587243,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xfa4322d80c8f29358b0ba79bd7a2dae5c556e39a",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00015644296605572,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xc62ea059e89949cde9f7d58c976e2106cb373d42",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000165654386386196,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x87d6a88b6c8fb9b07524e079c315b3b9d53f5a05",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000120312178897132,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x6956db0cb7290fc2f5a38829f73e1170c5eecc8a",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00011110059433324,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xa5c49aa4292ef76ad6f291b292a0335e24a69eb3",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00011550712745958,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xebbb5d0b7f0503de9d31aaaf093e312bd78c7a75",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00012383890755948,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x274ff7f22335cc62db4d95fcd57a9ee09c88c8c6",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000132683811328607,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xd63289164bcc75a4e2d9bfb8f9d524153d654903",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.00015014331426701,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xff3a310549671d1c411c512a55ea67c7327d95d9",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000159482667521666,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xdc9429a9ad12e5201d93dcc6210e26cced86980a",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000176115681001384,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x1d861b01261fe467152411bd41c6a5404689032c",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 155,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.000176401766905052,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp",
+            "sybil_fan_in"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85,
+            "sybil_fan_in": 70
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 155.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "CRITICAL (rule score 155)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 130,
+          "risk_level": "HIGH",
+          "tx_count": 19,
+          "total_eth": 0,
+          "total_token_usd": 49910.859678999994,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 130
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 130.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "HIGH (rule score 130)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x9e64d18073cd8ec20e2680124d0551ba1629fa20",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 110,
+          "risk_level": "HIGH",
+          "tx_count": 59,
+          "total_eth": 0,
+          "total_token_usd": 83321.7402996137,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 110
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 110.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "HIGH (rule score 110)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x08c660d8b2c2d11724db27a56e64ef3ade11136e",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0179961549399945,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x19774a8219e9232468cae1a580e167e8dbc64be0",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.007500133396385105,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x43d9c2f6b032ad476f921ae9d340831fffa32720",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0099965033759215,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xaef0e87f58e1a6bbac250b809d07f2ec87aaa424",
+          "receiver": "0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2",
+          "receiver_label": "SideShift Hot Wallet",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.002556615068790704,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with SideShift Hot Wallet. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x42988037173e53612ea22e7e08048f1eab9cefda",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.14999727,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xc3faa7ce0af2b6cf2b94f1f61f19819a60bd70f7",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.10045202,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xdf9a79566a2251b007508f8ef62c8674f5fb8f91",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.010004256809468712,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xdc23a1b816ef95b7e1e754365acc7158c7cb19c1",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0.00028917234414636,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x8b40bdeffa5ea3ca64f595423ed48b87035b6412",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.30299643,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x4f94c3711799f98a8e00883e506d4a4a99210d32",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.09999769,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xbc7be5355d69f6984c41439b175851075d26ec9e",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.000211724988447692,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xe6cadf17d09c848616036eed293744a5a33deca2",
+          "receiver": "0x4e5b2e1dc63f6b91cb6cd759936495434c7e972f",
+          "receiver_label": "FixedFloat 1",
+          "risk_score": 85,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.00026393230461548,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "no_kyc_offramp"
+          ],
+          "rule_scores": {
+            "no_kyc_offramp": 85
+          },
+          "what_happened": "A wallet was caught interacting with FixedFloat 1. Our engine flagged it at score 85.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 85)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x97ccdbea4632140639ad5ea9b944aa034eb15fd4",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 23,
+          "total_eth": 0,
+          "total_token_usd": 3988.3156790000003,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xfa1b28052bd8087b1cf64ee9429feb324e95b0ff",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 6,
+          "total_eth": 0,
+          "total_token_usd": 448.36827099999994,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xdea957f7db053b2d7093fa7ad9381c3b4d0911df",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 7.793349,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x50cfe7c1938db66a1a6d2e86d36f39fbef3d5c4a",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 3,
+          "total_eth": 0,
+          "total_token_usd": 75.01365721268726,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x3d2d2538b2dde72ac9f2730afe1799040f08f4f0",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 4,
+          "total_eth": 0,
+          "total_token_usd": 26.648924,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x8d04cc7e86e687854eb41d9d43512b655b93184b",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 6534.540567,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x3f7f1e06d4a6ec3fe44d5d30174931d41c910913",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 30.008757,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x69460570c93f9de5e2edbc3052bf10125f0ca22d",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 80,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0,
+          "total_token_usd": 29.057304,
+          "rules_triggered": [
+            "stablecoin_mixing"
+          ],
+          "rule_scores": {
+            "stablecoin_mixing": 80
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 80.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 80)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0xe78174eaece112b563472d9a1ab65d0f79c7f992",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x511e6fd8c87e617575e3778ec068fc6fccd47450",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x6cd1b8cfcd2ca2bcdb46a2d96bd22b92e16ba427",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x09fac217f9a9f47b50651fb8c7c641dd0d39efc8",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x1006b9ffec24755594452afc02b9dbb62116f7c6",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        },
+        {
+          "sender": "0x2b659ac8a4aaea196e2a29028e766152d1185771",
+          "receiver": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+          "receiver_label": "Across SpokePool V2",
+          "risk_score": 65,
+          "risk_level": "MEDIUM",
+          "tx_count": 2,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "bridge_hop"
+          ],
+          "rule_scores": {
+            "bridge_hop": 65
+          },
+          "what_happened": "A wallet was caught interacting with Across SpokePool V2. Our engine flagged it at score 65.",
+          "roast": "No automated commentary for this finding: per-finding analysis is capped per run and goes to the highest scores first.",
+          "risk_verdict": "MEDIUM (rule score 65)",
+          "recommended_action": "Flag for manual review."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 6985,
-    "unique_senders": 4887,
+    "total_findings": 7052,
+    "unique_senders": 4937,
     "highest_score": 660,
-    "critical_count": 1580,
-    "high_count": 770,
-    "first_scan": "2026-03-29T11:02:03.035329+00:00",
-    "last_scan": "2026-12-25T13:22:05.306908+00:00"
+    "critical_count": 1619,
+    "high_count": 772,
+    "first_scan": "2026-03-29T11:51:46.725237+00:00",
+    "last_scan": "2026-12-25T22:47:53.944500+00:00"
   }
 }
