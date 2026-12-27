@@ -1,13 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-29T14:31:16.364145+00:00",
-      "eth_price": 1991.11166541171,
-      "block_range": "24763652 \u2014 24763851",
-      "total_findings": 0,
-      "findings": []
-    },
-    {
       "timestamp": "2026-03-29T15:29:11.216130+00:00",
       "eth_price": 1987.43660494509,
       "block_range": "24763936 \u2014 24764135",
@@ -153927,16 +153920,72 @@
       "block_range": "26717012 \u2014 26717211",
       "total_findings": 0,
       "findings": []
+    },
+    {
+      "timestamp": "2026-12-27T04:50:20.618602+00:00",
+      "eth_price": 1577.47,
+      "block_range": "26719189 \u2014 26719388",
+      "total_findings": 2,
+      "findings": [
+        {
+          "sender": "0x4750bcfcc340aa4b31be7e71fa072716d28c29c5",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The sender\u2019s wallet sent a packet of zero-value ETH to the Tornado Cash Router, which is like dropping a silent, empty envelope into a mailbox that hides who mailed it. Even though nothing moved, the transaction was still recorded as a direct hit on a known mixer service. The action happened in a single block, with the sender\u2019s wallet active and holding a decent ETH balance.",
+          "roast": "So the guy just hit the \"Send 0 ETH\" button on a mixer, because apparently he thinks a zero-eth deposit is a good way to make a bank feel like it\u2019s losing money. Mixer_touch scored 100\u2014 that\u2019s the rule that says, \u201cHey, you just deposited into a known anonymizing service.\u201d mixer_contract_call gave 70, meaning he\u2019s trying the fancy zero-value trick that might be a withdrawal relay or a secret vote. exchange_avoidance added 30 because he chose the secret tunnel over the public highway (no KYC). All together, a composite score of 200\u2014like a perfect score on a test you didn\u2019t even take.",
+          "risk_verdict": "The transaction\u2019s composite score of 200 and associated mixer activity rules classify it as a CRITICAL risk, requiring immediate review.",
+          "recommended_action": "Flag the wallet for manual investigation, cross\u2011reference with internal watchlists, and monitor subsequent activity for repeat mixer patterns or attempts to re\u2011enter the blockchain with the same address."
+        },
+        {
+          "sender": "0x4af043aca08bbe1fa2ac78eb205ea353327aa5ce",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A wallet was caught interacting with Tornado Cash Router. Our engine flagged it at score 200.",
+          "roast": "Even our AI refused to look at this transaction.",
+          "risk_verdict": "CRITICAL (rule score 200)",
+          "recommended_action": "Flag for manual review."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 7160,
+    "total_findings": 7162,
     "unique_senders": 4989,
     "highest_score": 660,
-    "critical_count": 1643,
+    "critical_count": 1645,
     "high_count": 784,
-    "first_scan": "2026-03-29T14:31:16.364145+00:00",
-    "last_scan": "2026-12-26T21:30:30.301972+00:00"
+    "first_scan": "2026-03-29T15:29:11.216130+00:00",
+    "last_scan": "2026-12-27T04:50:20.618602+00:00"
   }
 }
