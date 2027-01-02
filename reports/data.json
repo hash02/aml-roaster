@@ -1,40 +1,6 @@
 {
   "scans": [
     {
-      "timestamp": "2026-03-30T08:54:41.276236+00:00",
-      "eth_price": 2065.33550552558,
-      "block_range": "24769152 \u2014 24769351",
-      "total_findings": 1,
-      "findings": [
-        {
-          "sender": "0x4e479f01802fb9113981551a6282f258616461b1",
-          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
-          "receiver_label": "Tornado Cash (0.1 ETH Pool)",
-          "risk_score": 405,
-          "risk_level": "CRITICAL",
-          "tx_count": 13,
-          "total_eth": 7.6,
-          "total_token_usd": 0,
-          "rules_triggered": [
-            "mixer_touch",
-            "ofac_hit",
-            "novel_wallet_dump",
-            "exchange_avoidance"
-          ],
-          "rule_scores": {
-            "mixer_touch": 100,
-            "ofac_hit": 200,
-            "novel_wallet_dump": 75,
-            "exchange_avoidance": 30
-          },
-          "what_happened": "Imagine walking into a shady bar that's known for helping criminals wash their dirty money, and you see someone making multiple large transactions with the owner of that bar. That's basically what happened here, but instead of a bar, it's a cryptocurrency mixer service called Tornado Cash, which was shut down by the U.S. government for helping bad guys like North Korean hackers. This person sent a bunch of money to Tornado Cash, which is like a big red flag waving in the air.",
-          "roast": "This guy scored 200 on the OFAC hit (meaning this address is literally on the U.S. Treasury's sanctions blacklist), which is like having a big 'I'm a naughty boy' stamp on their forehead. They also got a 100 on the mixer_touch score, because who needs clean money when you can just throw it in a dirty laundry mixer like Tornado Cash? And with a novel_wallet_dump score of 75, it's clear they're trying to get rid of their crypto cash quickly, like a thief trying to fence stolen goods. They're basically shouting 'I'm laundering money!' from the rooftops.",
-          "risk_verdict": "CRITICAL \u2014 the transactions involve a sanctioned entity and demonstrate a clear intent to launder money, posing a significant risk to the integrity of the financial system.",
-          "recommended_action": "Immediately freeze the sender's wallet and report this activity to the relevant authorities, as it may be connected to larger money laundering schemes. Conduct further investigation to identify the source of the funds and potential connections to other illicit activities."
-        }
-      ]
-    },
-    {
       "timestamp": "2026-03-30T10:14:42.610610+00:00",
       "eth_price": 2051.48225641276,
       "block_range": "24769551 \u2014 24769750",
@@ -164681,16 +164647,146 @@
       "block_range": "26762217 \u2014 26762416",
       "total_findings": 0,
       "findings": []
+    },
+    {
+      "timestamp": "2027-01-02T13:15:30.742951+00:00",
+      "eth_price": 1525.85,
+      "block_range": "26764575 \u2014 26764774",
+      "total_findings": 5,
+      "findings": [
+        {
+          "sender": "0xc5afa5e65833a9a042f6c17e28f5d44a10cab1d9",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 260,
+          "risk_level": "CRITICAL",
+          "tx_count": 8,
+          "total_eth": 0.7999999999999999,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "structuring",
+            "peel_chain_linear",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "structuring": 70,
+            "peel_chain_linear": 60,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet just sent eight identical little packets of ETH, each 0.1 ETH, to a special address that scrambles the money so nobody can trace where it came from. It's like a new kid dropping the same size pizza slices into a mystery box every time you go to the cafeteria\u2014no one knows who\u2019s feeding it.",
+          "roast": "This wallet's got more habits than a cat on a laser pointer\u2014eight 0.1 ETH payments to the same mixer, like a vending machine that only accepts 10\u2011cent coins. The mixer\u2019s name? Tornado Cash, the party planner that throws your money into a pot so you can never find the bartender again. CRITICAL (rule score 260)",
+          "risk_verdict": "CRITICAL \u2014 the composite score of 260 indicates high-likelihood of layering and structuring to obfuscate funds.",
+          "recommended_action": "Flag this transaction for manual review and request source-of-funds and beneficiary details. Consider placing the wallet on a watchlist pending further investigation."
+        },
+        {
+          "sender": "0xc0f12799b8d3fa8810dfe1616095170c72117f8f",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "Someone from a wallet that's been around for almost five years (that's 1966 days) just sent a zero\u2011value message to a well\u2011known mixer called Tornado Cash Router. Imagine dropping a package into a slot that hides who sent it \u2013 the transaction itself carried no money, but it still tells regulators a story. The sender was active just now, so this is a fresh attempt to use a mixer to blur the trail of funds.",
+          "roast": "Score 200 on the AML radar\u2014like getting a gold star for trying to sneak past the guard. The wallet hit 100 on mixer_touch (meaning it touched a known mixer), 70 on mixer_contract_call (so it probably tried to trick the system with a zero\u2011value call), and 30 on exchange_avoidance (because it sidestepped a legit exchange). It's like showing up to a party with a zero\u2011dollar bill and a suspicious receipt; regulators already see the trick. Even a zero\u2011value message can be a red flag if it lands in the wrong hands. If you think this is harmless, just remember: a zero\u2011value transaction to a mixer is like a silent alarm that goes off anyway.",
+          "risk_verdict": "CRITICAL \u2014 the transaction demonstrates a high\u2011risk mixer usage pattern warranting immediate review.",
+          "recommended_action": "Flag the wallet for manual compliance review and investigate potential linkages to other mixer or suspicious activity. Monitor subsequent transactions for further red flags."
+        },
+        {
+          "sender": "0xd7a1cdea95b40a99f05120f71c1a094e1dc56895",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "A brand\u2011new wallet sent a zero\u2011value amount of ETH straight to the Tornado Cash router. Think of it like dropping a note into a slot that instantly scrambles who wrote it and where it ends up, so no one can trace the sender. The transaction happened in a single block and had no actual value transferred.",
+          "roast": "Looks like someone tried to use the \"invisible ink\" feature of crypto \u2013 they sent nothing and still managed to hit a mixer. The engine gave a 100 for mixer_touch (meaning the transaction hit the mixer contract directly), a 70 for mixer_contract_call (they called the router with zero value, maybe trying to vote or just obfuscate), and a 30 for exchange_avoidance (they steered the funds away from a regulated exchange). The total score of 200 is higher than my grandma\u2019s bingo card, so this is definitely not a random typo.",
+          "risk_verdict": "CRITICAL \u2013 the transaction demonstrates high risk of anonymity service usage and potential KYC/AML avoidance.",
+          "recommended_action": "CRITICAL (rule score 200)"
+        },
+        {
+          "sender": "0x5555555731006f71f121144534ca7c8799f66aa3",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "The sender\u2019s wallet sent a tiny, invisible packet of ETH to a mixer contract, like dropping a letter into a mailbox that hides the sender\u2019s name. No money actually changed hands\u2014it's a zero-value transaction\u2014but the action itself is enough to raise flags because it uses a known privacy tool.",
+          "roast": "So this guy decided to play hide-and-seek with his ETH, sending a zero-value packet straight to the Tornado Cash Router. It\u2019s like trying to hide a $0 bill in a safe that no one can see\u2014mixer_touch (score: 100) says, \u201cHey, you\u2019re touching a mixer!\u201d And mixer_contract_call (score: 70) is like a silent alarm saying, \u201cYou called the mixer, but didn\u2019t bring the cash.\u201d Plus exchange_avoidance (score: 30) is the fancy way of saying, \u201cNice try, you\u2019re avoiding the KYC gate.\u201d All in all, it\u2019s a perfect recipe for a \u201cwhat\u2019s the point?\u201d scenario.",
+          "risk_verdict": "CRITICAL: The transaction triggers high-risk mixer and exchange avoidance patterns, necessitating immediate review.",
+          "recommended_action": "Flag the transaction for manual AML review and monitor the sender address for further suspicious activity. CRITICAL (rule score 200)"
+        },
+        {
+          "sender": "0x4af043aca08bbe1fa2ac78eb205ea353327aa5ce",
+          "receiver": "0xd90e2f925da726b50c4ed8d0fb90ad053324f31b",
+          "receiver_label": "Tornado Cash Router",
+          "risk_score": 200,
+          "risk_level": "CRITICAL",
+          "tx_count": 1,
+          "total_eth": 0.0,
+          "total_token_usd": 0,
+          "rules_triggered": [
+            "mixer_touch",
+            "mixer_contract_call",
+            "exchange_avoidance"
+          ],
+          "rule_scores": {
+            "mixer_touch": 100,
+            "mixer_contract_call": 70,
+            "exchange_avoidance": 30
+          },
+          "what_happened": "An Ethereum wallet sent a zero\u2011value transaction to the address of a known crypto mixer called Tornado Cash. The transaction was a contract call, not a transfer of money, but it still indicates an attempt to use the mixer to hide the source of funds. Think of it like dropping a blank envelope into a mailbox that only the recipient can open, leaving the sender anonymous.",
+          "roast": "CRITICAL (rule score 200) It\u2019s the kind of transaction that makes compliance teams pull out their magnifying glasses. The fact that it\u2019s a zero\u2011value call is just the mixer\u2019s way of saying \u2018I\u2019m not spending anything, just messing with the system.\u2019 If this were a real person, they\u2019d be the kind who goes to the bank, pays $0, and then asks for a loan.",
+          "risk_verdict": "CRITICAL (rule score 200)",
+          "recommended_action": "Flag the wallet for further monitoring and investigate any subsequent activity. Consider sending the wallet to the AML team for manual review and potential listing."
+        }
+      ]
     }
   ],
   "stats": {
     "total_scans": 500,
-    "total_findings": 7685,
-    "unique_senders": 5265,
+    "total_findings": 7689,
+    "unique_senders": 5266,
     "highest_score": 660,
-    "critical_count": 1731,
+    "critical_count": 1735,
     "high_count": 868,
-    "first_scan": "2026-03-30T08:54:41.276236+00:00",
-    "last_scan": "2027-01-02T05:18:10.680389+00:00"
+    "first_scan": "2026-03-30T10:14:42.610610+00:00",
+    "last_scan": "2027-01-02T13:15:30.742951+00:00"
   }
 }
